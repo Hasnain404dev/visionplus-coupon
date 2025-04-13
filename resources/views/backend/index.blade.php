@@ -14,14 +14,10 @@
         <div class="col-lg-3">
             <div class="card card-body mb-4">
                 <article class="icontext">
-                    <span class="icon icon-sm rounded-circle bg-primary-light"><i
-                            class="text-primary material-icons md-monetization_on"></i></span>
+                    <span class="icon icon-sm rounded-circle bg-warning-light"><i
+                            class="text-warning material-icons md-qr_code"></i></span>
                     <div class="text">
-                        <h6 class="mb-1 card-title">Revenue</h6>
-                        <span>$13,456.5</span>
-                        <span class="text-sm">
-                            Shipping fees are not included
-                        </span>
+                        <h6 class="mb-1 card-title">Products</h6> <span>9.856</span>
                     </div>
                 </article>
             </div>
@@ -33,9 +29,6 @@
                             class="text-success material-icons md-local_shipping"></i></span>
                     <div class="text">
                         <h6 class="mb-1 card-title">Orders</h6> <span>53.668</span>
-                        <span class="text-sm">
-                            Excluding orders in transit
-                        </span>
                     </div>
                 </article>
             </div>
@@ -43,13 +36,11 @@
         <div class="col-lg-3">
             <div class="card card-body mb-4">
                 <article class="icontext">
-                    <span class="icon icon-sm rounded-circle bg-warning-light"><i
-                            class="text-warning material-icons md-qr_code"></i></span>
+                    <span class="icon icon-sm rounded-circle bg-primary-light"><i
+                            class="text-primary material-icons md-monetization_on"></i></span>
                     <div class="text">
-                        <h6 class="mb-1 card-title">Products</h6> <span>9.856</span>
-                        <span class="text-sm">
-                            In 19 Categories
-                        </span>
+                        <h6 class="mb-1 card-title">Users</h6>
+                        <span>456</span>
                     </div>
                 </article>
             </div>
@@ -61,10 +52,6 @@
                             class="text-info material-icons md-shopping_basket"></i></span>
                     <div class="text">
                         <h6 class="mb-1 card-title">Monthly Earning</h6> <span>$6,982</span>
-                        <span class="text-sm">
-                            Based in your local time.
-                        </span>
-                    </div>
                 </article>
             </div>
         </div>
@@ -87,5 +74,4 @@
             </div>
         </div>
     </div>
-
 @endsection

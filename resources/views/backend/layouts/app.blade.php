@@ -14,14 +14,14 @@
     <!-- Favicon -->
     <link rel="shortcut icon" type="image/x-icon" href="assets/imgs/theme/favicon.svg">
     <!-- Template CSS -->
-        <link href="{{ asset('backend/assets/css/main.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('backend/assets/css/main.css') }}" rel="stylesheet" type="text/css" />
 </head>
 
 <body>
     <div class="screen-overlay"></div>
     <aside class="navbar-aside" id="offcanvas_aside">
         <div class="aside-top">
-            <a href="{{route('admin.dashboard')}}" class="brand-wrap">
+            <a href="{{ route('admin.dashboard') }}" class="brand-wrap">
                 <img src="/backend/assets/imgs/theme/logo.svg" class="logo" alt="Evara Dashboard">
             </a>
             <div>
@@ -32,42 +32,42 @@
         <nav>
             <ul class="menu-aside">
                 <li class="menu-item active">
-                    <a class="menu-link" href="{{route('admin.dashboard')}}"> <i class="icon material-icons md-home"></i>
+                    <a class="menu-link" href="{{ route('admin.dashboard') }}"> <i
+                            class="icon material-icons md-home"></i>
                         <span class="text">Dashboard</span>
                     </a>
                 </li>
                 <li class="menu-item">
-                    <a class="menu-link" href="page-products-list.html"> <i
+                    <a class="menu-link" href="{{ route('admin.products') }}"> <i
                             class="icon material-icons md-shopping_bag"></i>
                         <span class="text">Products</span>
                     </a>
-
+                </li>
+                <li class="menu-item">
+                    <a class="menu-link" href="{{ route('admin.customersData') }}"> <i
+                            class="icon material-icons md-person"></i>
+                        <span class="text">Customers</span>
+                    </a>
                 </li>
                 <li class="menu-item ">
-                    <a class="menu-link" href="page-orders-1.html"> <i class="icon material-icons md-shopping_cart"></i>
+                    <a class="menu-link" href="{{ route('admin.orders') }}"> <i
+                            class="icon material-icons md-shopping_cart"></i>
                         <span class="text">Orders</span>
                     </a>
                 </li>
-
                 <li class="menu-item">
-                    <a class="menu-link" href="page-form-product-1.html"> <i class="icon material-icons md-add_box"></i>
-                        <span class="text">Add product</span>
+                    <a class="menu-link" href="{{ route('admin.reviews') }}"> <i
+                            class="icon material-icons md-comment"></i>
+                        <span class="text">Reviews</span>
                     </a>
                 </li>
-                <li class="menu-item">
+                {{-- <li class="menu-item">
                     <a class="menu-link" href="page-transactions-1.html"> <i
                             class="icon material-icons md-monetization_on"></i>
                         <span class="text">Transactions</span>
                     </a>
 
-                </li>
-
-                <li class="menu-item">
-                    <a class="menu-link" href="page-reviews.html"> <i class="icon material-icons md-comment"></i>
-                        <span class="text">Reviews</span>
-                    </a>
-                </li>
-
+                </li> --}}
             </ul>
             <br>
             <br>
@@ -94,12 +94,12 @@
                 <button class="btn btn-icon btn-mobile me-auto" data-trigger="#offcanvas_aside"> <i
                         class="material-icons md-apps"></i> </button>
                 <ul class="nav">
-                    <li class="nav-item">
+                    {{-- <li class="nav-item">
                         <a class="nav-link btn-icon" href="#">
                             <i class="material-icons md-notifications animation-shake"></i>
                             <span class="badge rounded-pill">3</span>
                         </a>
-                    </li>
+                    </li> --}}
                     <li class="nav-item">
                         <a class="nav-link btn-icon darkmode" href="#"> <i
                                 class="material-icons md-nights_stay"></i> </a>
@@ -127,19 +127,13 @@
                             aria-expanded="false"> <img class="img-xs rounded-circle"
                                 src="/backend/assets/imgs/people/avatar2.jpg" alt="User"></a>
                         <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownAccount">
-                            <a class="dropdown-item" href="#"><i
-                                    class="material-icons md-perm_identity"></i>Edit Profile</a>
-                            <a class="dropdown-item" href="#"><i class="material-icons md-settings"></i>Account
-                                Settings</a>
-                            <a class="dropdown-item" href="#"><i
-                                    class="material-icons md-account_balance_wallet"></i>Wallet</a>
-                            <a class="dropdown-item" href="#"><i
-                                    class="material-icons md-receipt"></i>Billing</a>
-                            <a class="dropdown-item" href="#"><i
-                                    class="material-icons md-help_outline"></i>Help center</a>
-                            <div class="dropdown-divider"></div>
-                            <a class="dropdown-item text-danger" href="#"><i
+                            <a class="dropdown-item text-danger" href="{{ route('logout') }}"
+                                onclick="event.preventDefault();
+                                                     document.getElementById('logout-form').submit();"><i
                                     class="material-icons md-exit_to_app"></i>Logout</a>
+                            <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                                @csrf
+                            </form>
                         </div>
                     </li>
                 </ul>

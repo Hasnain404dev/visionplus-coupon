@@ -4,6 +4,9 @@ use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\OrderController;
+
 
 Route::get('/', function () {
     return view('welcome');
@@ -30,5 +33,15 @@ Route::middleware(['auth', 'user-access:admin'])->group(function () {
 
     Route::get('/admin/home', [HomeController::class, 'adminHome'])->name('admin.home');
     Route::get('/admin/dashboard', [DashboardController::class, 'dashboard'])->name('admin.dashboard');
+    Route::get('/admin/customer', [DashboardController::class, 'customerData'])->name('admin.customersData');
+    Route::get('/admin/products', [ProductController::class, 'products'])->name('admin.products');
+    Route::get('/admin/product/create', [ProductController::class, 'createProduct'])->name('admin.product.create');
+    Route::get('/admin/product/edit', [ProductController::class, 'editProduct'])->name('admin.product.edit');
+
+    Route::get('/admin/orders', [OrderController::class, 'orders'])->name('admin.orders');
+    Route::get('/admin/order/detail', [OrderController::class, 'orderDetail'])->name('admin.orders.orderDetail');
+
+    Route::get('/admin/reviews', [DashboardController::class, 'reviews'])->name('admin.reviews');
+
 });
 
