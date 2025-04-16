@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="utf-8">
-    <title>Evara Dashboard</title>
+    <title>vision-plus-optical-dashboard</title>
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="description" content="">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -31,31 +31,31 @@
         </div>
         <nav>
             <ul class="menu-aside">
-                <li class="menu-item active">
+                <li class="menu-item {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
                     <a class="menu-link" href="{{ route('admin.dashboard') }}"> <i
                             class="icon material-icons md-home"></i>
                         <span class="text">Dashboard</span>
                     </a>
                 </li>
-                <li class="menu-item">
+                <li class="menu-item {{ request()->routeIs('admin.products') ? 'active' : '' }}">
                     <a class="menu-link" href="{{ route('admin.products') }}"> <i
                             class="icon material-icons md-shopping_bag"></i>
                         <span class="text">Products</span>
                     </a>
                 </li>
-                <li class="menu-item">
+                <li class="menu-item {{ request()->routeIs('admin.customersData') ? 'active' : '' }}">
                     <a class="menu-link" href="{{ route('admin.customersData') }}"> <i
                             class="icon material-icons md-person"></i>
                         <span class="text">Customers</span>
                     </a>
                 </li>
-                <li class="menu-item ">
+                <li class="menu-item {{ request()->routeIs('admin.orders') ? 'active' : '' }}">
                     <a class="menu-link" href="{{ route('admin.orders') }}"> <i
                             class="icon material-icons md-shopping_cart"></i>
                         <span class="text">Orders</span>
                     </a>
                 </li>
-                <li class="menu-item">
+                <li class="menu-item {{ request()->routeIs('admin.reviews') ? 'active' : '' }}">
                     <a class="menu-link" href="{{ route('admin.reviews') }}"> <i
                             class="icon material-icons md-comment"></i>
                         <span class="text">Reviews</span>
@@ -146,9 +146,8 @@
         <footer class="main-footer font-xs">
             <div class="row pb-30 pt-15">
                 <div class="col-sm-6">
-                    <script>
-                        document.write(new Date().getFullYear())
-                    </script> ©, Evara - HTML Ecommerce Template .
+                     <script>
+                    </script> ©, vision plus optical.
                 </div>
                 <div class="col-sm-6">
                     <div class="text-sm-end">

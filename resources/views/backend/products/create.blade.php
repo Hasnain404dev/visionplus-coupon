@@ -1,143 +1,146 @@
 @extends('backend.layouts.app')
-
 @section('content')
     <div class="row">
+        <div class="col-12">
+            @if (session('success'))
+                <div class="alert alert-success">{{ session('success') }}</div>
+            @endif
+        </div>
         <div class="col-9">
-            <div class="content-header">
+            <div class="content-header d-flex justify-content-between align-items-center">
                 <h2 class="content-title">Add New Product</h2>
-                <div>
-                    {{-- <button class="btn btn-light rounded font-sm mr-5 text-body hover-up">Save to draft</button> --}}
-                    <button class="btn btn-md rounded font-sm hover-up">Publich</button>
-                </div>
+                <button type="submit" form="productForm" class="btn btn-md rounded font-sm hover-up">Publish</button>
             </div>
         </div>
-        <div class="col-lg-6">
-            <div class="card mb-4">
-                <div class="card-header">
-                    <h4>Basic</h4>
-                </div>
-                <div class="card-body">
-                    <form>
-                        <div class="mb-4">
-                            <label for="product_name" class="form-label">Product title</label>
-                            <input type="text" placeholder="Type here" class="form-control" id="product_name">
+        <form action="{{ route('admin.product.store') }}" method="POST" enctype="multipart/form-data" id="productForm">
+            @csrf
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h4>Product Details</h4>
                         </div>
-                        <div class="mb-4">
-                            <label class="form-label">Full description</label>
-                            <textarea placeholder="Type here" class="form-control" rows="4"></textarea>
-                        </div>
-                        <div class="row">
-                            <div class="col-lg-4">
-                                <div class="mb-4">
-                                    <label class="form-label">Regular price</label>
-                                    <div class="row gx-2">
-                                        <input placeholder="$" type="text" class="form-control">
-                                    </div>
+                        <div class="card-body">
+                            <div class="mb-4">
+                                <label for="name" class="form-label">Product Name</label>
+                                <input type="text" name="name" class="form-control" placeholder="Type here" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label">Product Description</label>
+                                <textarea name="description" class="form-control" rows="4" placeholder="Type here"></textarea>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-6 mb-4">
+                                    <label class="form-label">Product Price</label>
+                                    <input type="number" name="price" class="form-control" step="0.01" required>
                                 </div>
-                            </div>
-                            <div class="col-lg-4">
-                                <div class="mb-4">
-                                    <label class="form-label">Promotional price</label>
-                                    <input placeholder="$" type="text" class="form-control">
+                                <div class="col-lg-6 mb-4">
+                                    <label class="form-label">Product Size</label>
+                                    <input type="text" name="size" class="form-control">
                                 </div>
-                            </div>
-                            <div class="col-lg-4">
-                                <label class="form-label">Currency</label>
-                                <select class="form-select">
-                                    <option> USD </option>
-                                    <option> EUR </option>
-                                    <option> RUBL </option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="mb-4">
-                            <label class="form-label">Tax rate</label>
-                            <input type="text" placeholder="%" class="form-control" id="product_name">
-                        </div>
-                        <label class="form-check mb-4">
-                            <input class="form-check-input" type="checkbox" value="">
-                            <span class="form-check-label"> Make a template </span>
-                        </label>
-                    </form>
-                </div>
-            </div> <!-- card end// -->
-            <div class="card mb-4">
-                <div class="card-header">
-                    <h4>Shipping</h4>
-                </div>
-                <div class="card-body">
-                    <form>
-                        <div class="row">
-                            <div class="col-lg-6">
-                                <div class="mb-4">
-                                    <label for="product_name" class="form-label">Width</label>
-                                    <input type="text" placeholder="inch" class="form-control" id="product_name">
+                                <div class="col-lg-6 mb-4">
+                                    <label class="form-label">Product Color</label>
+                                    <input type="text" name="color" class="form-control">
                                 </div>
-                            </div>
-                            <div class="col-lg-6">
-                                <div class="mb-4">
-                                    <label for="product_name" class="form-label">Height</label>
-                                    <input type="text" placeholder="inch" class="form-control" id="product_name">
+                                <div class="col-lg-6 mb-4">
+                                    <label class="form-label">Product Material</label>
+                                    <input type="text" name="material" class="form-control">
+                                </div>
+                                <div class="col-lg-6 mb-4">
+                                    <label class="form-label">Product Shape</label>
+                                    <input type="text" name="shape" class="form-control">
+                                </div>
+                                <div class="col-lg-6 mb-4">
+                                    <label class="form-label">Product Rim</label>
+                                    <input type="text" name="rim" class="form-control">
+                                </div>
+                                <div class="col-sm-6 mb-3">
+                                    <label class="form-label">Product Category</label>
+                                    <select name="category" class="form-select">
+                                        <option value="New">New</option>
+                                        <option value="Hot Selling">Hot Selling</option>
+                                    </select>
+                                </div>
+                                <div class="col-sm-6 mb-3">
+                                    <label class="form-label">Tags</label>
+                                    <input type="text" name="tags" class="form-control" placeholder="Comma separated">
                                 </div>
                             </div>
                         </div>
-                        <div class="mb-4">
-                            <label for="product_name" class="form-label">Weight</label>
-                            <input type="text" placeholder="gam" class="form-control" id="product_name">
-                        </div>
-                        <div class="mb-4">
-                            <label for="product_name" class="form-label">Shipping fees</label>
-                            <input type="text" placeholder="$" class="form-control" id="product_name">
-                        </div>
-                    </form>
+                    </div> <!-- card end// -->
                 </div>
-            </div> <!-- card end// -->
-        </div>
-        <div class="col-lg-3">
-            <div class="card mb-4">
-                <div class="card-header">
-                    <h4>Media</h4>
-                </div>
-                <div class="card-body">
-                    <div class="input-upload">
-                        <img src="/backend/assets/imgs/theme/upload.svg" alt="">
-                        <input class="form-control" type="file">
+                <div class="col-lg-3">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h4>Upload Product Image</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label class="form-label">Main Image</label>
+                                <input type="file" name="main_image" id="mainImage" class="form-control">
+                                <div class="mt-2">
+                                    <img id="mainImagePreview" src="#" alt="Preview"
+                                        style="max-width: 100%; display: none;" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h4>Upload Product Images</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label class="form-label">Gallery Images</label>
+                                <input type="file" name="images[]" id="galleryImages" class="form-control" multiple>
+                                <div class="row mt-2" id="galleryPreview"></div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div> <!-- card end// -->
-            <div class="card mb-4">
-                <div class="card-header">
-                    <h4>Organization</h4>
-                </div>
-                <div class="card-body">
-                    <div class="row gx-2">
-                        <div class="col-sm-6 mb-3">
-                            <label class="form-label">Category</label>
-                            <select class="form-select">
-                                <option> Automobiles </option>
-                                <option> Home items </option>
-                                <option> Electronics </option>
-                                <option> Smartphones </option>
-                                <option> Sport items </option>
-                                <option> Baby and Tous </option>
-                            </select>
-                        </div>
-                        <div class="col-sm-6 mb-3">
-                            <label class="form-label">Sub-category</label>
-                            <select class="form-select">
-                                <option> Nissan </option>
-                                <option> Honda </option>
-                                <option> Mercedes </option>
-                                <option> Chevrolet </option>
-                            </select>
-                        </div>
-                        <div class="mb-4">
-                            <label for="product_name" class="form-label">Tags</label>
-                            <input type="text" class="form-control">
-                        </div>
-                    </div> <!-- row.// -->
-                </div>
-            </div> <!-- card end// -->
-        </div>
+
+            </div>
+        </form>
     </div>
+    <script>
+        // Preview Main Image
+        document.getElementById("mainImage").addEventListener("change", function(event) {
+            const input = event.target;
+            const preview = document.getElementById("mainImagePreview");
+
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.style.display = "block";
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        });
+
+        // Preview Multiple Images
+        document.getElementById("galleryImages").addEventListener("change", function(event) {
+            const input = event.target;
+            const previewContainer = document.getElementById("galleryPreview");
+            previewContainer.innerHTML = ""; // Clear existing previews
+
+            if (input.files) {
+                Array.from(input.files).forEach(file => {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const col = document.createElement("div");
+                        col.classList.add("col-4", "mb-2");
+                        const img = document.createElement("img");
+                        img.src = e.target.result;
+                        img.style.maxWidth = "100%";
+                        img.style.borderRadius = "6px";
+                        col.appendChild(img);
+                        previewContainer.appendChild(col);
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+        });
+    </script>
 @endsection

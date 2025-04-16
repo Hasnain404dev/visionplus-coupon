@@ -36,7 +36,10 @@ Route::middleware(['auth', 'user-access:admin'])->group(function () {
     Route::get('/admin/customer', [DashboardController::class, 'customerData'])->name('admin.customersData');
     Route::get('/admin/products', [ProductController::class, 'products'])->name('admin.products');
     Route::get('/admin/product/create', [ProductController::class, 'createProduct'])->name('admin.product.create');
-    Route::get('/admin/product/edit', [ProductController::class, 'editProduct'])->name('admin.product.edit');
+    Route::post('admin/products/store', [ProductController::class, 'productStore'])->name('admin.product.store');
+
+    Route::get('/admin/product/edit/{id}', [ProductController::class, 'editProduct'])->name('admin.product.edit');
+    Route::put('/admin/products/update/{id}', [ProductController::class, 'updateProduct'])->name('admin.product.update');
 
     Route::get('/admin/orders', [OrderController::class, 'orders'])->name('admin.orders');
     Route::get('/admin/order/detail', [OrderController::class, 'orderDetail'])->name('admin.orders.orderDetail');

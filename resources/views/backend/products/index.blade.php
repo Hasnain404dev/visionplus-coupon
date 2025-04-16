@@ -4,13 +4,18 @@
     <div class="content-header">
         <div>
             <h2 class="content-title card-title">Products List</h2>
-            <p>Lorem ipsum dolor sit amet.</p>
+            {{-- <p>Lorem ipsum dolor sit amet.</p> --}}
         </div>
         <div>
             <a href="#" class="btn btn-light rounded font-md">Export</a>
             {{-- <a href="#" class="btn btn-light rounded  font-md">Import</a> --}}
-            <a href="{{route('admin.product.create')}}" class="btn btn-primary btn-sm rounded">Create new</a>
+            <a href="{{ route('admin.product.create') }}" class="btn btn-primary btn-sm rounded">Create new</a>
         </div>
+    </div>
+    <div class="col-12">
+        @if (session('success'))
+            <div class="alert alert-success">{{ session('success') }}</div>
+        @endif
     </div>
     <div class="card mb-4">
         <header class="card-header">
@@ -42,346 +47,52 @@
             </div>
         </header> <!-- card-header end// -->
         <div class="card-body">
-            <article class="itemlist">
-                <div class="row align-items-center">
-                    <div class="col col-check flex-grow-0">
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox">
+            @forelse($products as $key => $product)
+                <article class="itemlist">
+                    <div class="row align-items-center">
+                        <div class="col col-check flex-grow-0">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox">
+                            </div>
                         </div>
-                    </div>
-                    <div class="col-lg-4 col-sm-4 col-8 flex-grow-1 col-name">
-                        <a class="itemside" href="#">
-                            <div class="left">
-                                <img src="/backend/assets/imgs/items/1.jpg" class="img-sm img-thumbnail" alt="Item">
-                            </div>
-                            <div class="info">
-                                <h6 class="mb-0">T-shirt for men medium size</h6>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="col-lg-2 col-sm-2 col-4 col-price"> <span>$34.50</span> </div>
-                    <div class="col-lg-2 col-sm-2 col-4 col-status">
-                        <span class="badge rounded-pill alert-success">Active</span>
-                    </div>
-                    <div class="col-lg-1 col-sm-2 col-4 col-date">
-                        <span>02.11.2022</span>
-                    </div>
-                    <div class="col-lg-2 col-sm-2 col-4 col-action text-end">
-                        <a href="{{route('admin.product.edit')}}" class="btn btn-sm font-sm rounded btn-brand">
-                            <i class="material-icons md-edit"></i> Edit
-                        </a>
-                        <a href="#" class="btn btn-sm font-sm btn-light rounded">
-                            <i class="material-icons md-delete_forever"></i> Delete
-                        </a>
-                    </div>
-                </div> <!-- row .// -->
-            </article> <!-- itemlist  .// -->
-            <article class="itemlist">
-                <div class="row align-items-center">
-                    <div class="col col-check flex-grow-0">
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" value="">
+                        <div class="col-lg-4 col-sm-4 col-8 flex-grow-1 col-name">
+                            <a class="itemside" href="#">
+                                <div class="left">
+                                    @if ($product->main_image)
+                                    <img src="{{ asset('uploads/products/' . $product->main_image) }}" class="img-sm img-thumbnail">
+                                        {{-- <img src="/backend/assets/imgs/items/1.jpg" class="img-sm img-thumbnail"
+                                            alt="Item"> --}}
+                                    @else
+                                        <span class="text-muted">No image</span>
+                                    @endif
+                                </div>
+                                <div class="info">
+                                    <h6 class="mb-0">{{ $product->name }}</h6>
+                                </div>
+                            </a>
                         </div>
-                    </div>
-                    <div class="col-lg-4 col-sm-4 col-8 flex-grow-1 col-name">
-                        <a class="itemside" href="#">
-                            <div class="left">
-                                <img src="/backend/assets/imgs/items/2.jpg" class="img-sm img-thumbnail" alt="Item">
-                            </div>
-                            <div class="info">
-                                <h6 class="mb-0">Helionic Hooded Down Jacket</h6>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="col-lg-2 col-sm-2 col-4 col-price"> <span>$990.99</span> </div>
-                    <div class="col-lg-2 col-sm-2 col-4 col-status">
-                        <span class="badge rounded-pill alert-success">Active</span>
-                    </div>
-                    <div class="col-lg-1 col-sm-2 col-4 col-date">
-                        <span>02.11.2022</span>
-                    </div>
-                    <div class="col-lg-2 col-sm-2 col-4 col-action text-end">
-                        <a href="{{route('admin.product.edit')}}" class="btn btn-sm font-sm rounded btn-brand">
-                            <i class="material-icons md-edit"></i> Edit
-                        </a>
-                        <a href="#" class="btn btn-sm font-sm btn-light rounded">
-                            <i class="material-icons md-delete_forever"></i> Delete
-                        </a>
-                    </div>
-                </div> <!-- row .// -->
-            </article> <!-- itemlist  .// -->
-            <article class="itemlist">
-                <div class="row align-items-center">
-                    <div class="col col-check flex-grow-0">
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" value="">
+                        <div class="col-lg-2 col-sm-2 col-4 col-price"> <span>{{ $product->price }} PKR</span> </div>
+                        <div class="col-lg-2 col-sm-2 col-4 col-status">
+                            <span class="badge rounded-pill alert-success">{{ $product->category }}</span>
                         </div>
-                    </div>
-                    <div class="col-lg-4 col-sm-4 col-8 flex-grow-1 col-name">
-                        <a class="itemside" href="#">
-                            <div class="left">
-                                <img src="/backend/assets/imgs/items/3.jpg" class="img-sm img-thumbnail" alt="Item">
-                            </div>
-                            <div class="info">
-                                <h6 class="mb-0">Lace mini dress with faux leather</h6>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="col-lg-2 col-sm-2 col-4 col-price"> <span>$76.99</span> </div>
-                    <div class="col-lg-2 col-sm-2 col-4 col-status">
-                        <span class="badge rounded-pill alert-warning">Archived</span>
-                    </div>
-                    <div class="col-lg-1 col-sm-2 col-4 col-date">
-                        <span>02.11.2022</span>
-                    </div>
-                    <div class="col-lg-2 col-sm-2 col-4 col-action text-end">
-                        <a href="#" class="btn btn-sm font-sm rounded btn-brand">
-                            <i class="material-icons md-edit"></i> Edit
-                        </a>
-                        <a href="#" class="btn btn-sm font-sm btn-light rounded">
-                            <i class="material-icons md-delete_forever"></i> Delete
-                        </a>
-                    </div>
-                </div> <!-- row .// -->
-            </article> <!-- itemlist  .// -->
-            <article class="itemlist">
-                <div class="row align-items-center">
-                    <div class="col col-check flex-grow-0">
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" value="">
+                        <div class="col-lg-1 col-sm-2 col-4 col-date">
+                            <span>{{ $product->tags }}</span>
                         </div>
-                    </div>
-                    <div class="col-lg-4 col-sm-4 col-8 flex-grow-1 col-name">
-                        <a class="itemside" href="#">
-                            <div class="left">
-                                <img src="/backend/assets/imgs/items/4.jpg" class="img-sm img-thumbnail" alt="Item">
-                            </div>
-                            <div class="info">
-                                <h6 class="mb-0">Fanmis Men's Travel Bag</h6>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="col-lg-2 col-sm-2 col-4 col-price"> <span>$18.00</span> </div>
-                    <div class="col-lg-2 col-sm-2 col-4 col-status">
-                        <span class="badge rounded-pill alert-success">Active</span>
-                    </div>
-                    <div class="col-lg-1 col-sm-2 col-4 col-date">
-                        <span>02.11.2022</span>
-                    </div>
-                    <div class="col-lg-2 col-sm-2 col-4 col-action text-end">
-                        <a href="#" class="btn btn-sm font-sm rounded btn-brand">
-                            <i class="material-icons md-edit"></i> Edit
-                        </a>
-                        <a href="#" class="btn btn-sm font-sm btn-light rounded">
-                            <i class="material-icons md-delete_forever"></i> Delete
-                        </a>
-                    </div>
-                </div> <!-- row .// -->
-            </article> <!-- itemlist  .// -->
-            <article class="itemlist">
-                <div class="row align-items-center">
-                    <div class="col col-check flex-grow-0">
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" value="">
+                        <div class="col-lg-2 col-sm-2 col-4 col-action text-end">
+                            <a href="{{ route('admin.product.edit', $product->id) }}" class="btn btn-sm font-sm rounded btn-brand">
+                                <i class="material-icons md-edit"></i> Edit
+                            </a>
+                            <a href="#" class="btn btn-sm font-sm btn-light rounded">
+                                <i class="material-icons md-delete_forever"></i> Delete
+                            </a>
                         </div>
-                    </div>
-                    <div class="col-lg-4 col-sm-4 col-8 flex-grow-1 col-name">
-                        <a class="itemside" href="#">
-                            <div class="left">
-                                <img src="/backend/assets/imgs/items/3.jpg" class="img-sm img-thumbnail" alt="Item">
-                            </div>
-                            <div class="info">
-                                <h6 class="mb-0">Jeans Shorts for Men</h6>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="col-lg-2 col-sm-2 col-4 col-price"> <span>$76.99</span> </div>
-                    <div class="col-lg-2 col-sm-2 col-4 col-status">
-                        <span class="badge rounded-pill alert-danger">Disabled</span>
-                    </div>
-                    <div class="col-lg-1 col-sm-2 col-4 col-date">
-                        <span>02.11.2022</span>
-                    </div>
-                    <div class="col-lg-2 col-sm-2 col-4 col-action text-end">
-                        <a href="#" class="btn btn-sm font-sm rounded btn-brand">
-                            <i class="material-icons md-edit"></i> Edit
-                        </a>
-                        <a href="#" class="btn btn-sm font-sm btn-light rounded">
-                            <i class="material-icons md-delete_forever"></i> Delete
-                        </a>
-                    </div>
-                </div> <!-- row .// -->
-            </article> <!-- itemlist  .// -->
-            <article class="itemlist">
-                <div class="row align-items-center">
-                    <div class="col col-check flex-grow-0">
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" value="">
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-sm-4 col-8 flex-grow-1 col-name">
-                        <a class="itemside" href="#">
-                            <div class="left">
-                                <img src="/backend/assets/imgs/items/5.jpg" class="img-sm img-thumbnail" alt="Item">
-                            </div>
-                            <div class="info">
-                                <h6 class="mb-0">Wallet made of leather brown color</h6>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="col-lg-2 col-sm-2 col-4 col-price"> <span>$18.00</span> </div>
-                    <div class="col-lg-2 col-sm-2 col-4 col-status">
-                        <span class="badge rounded-pill alert-warning">Archived</span>
-                    </div>
-                    <div class="col-lg-1 col-sm-2 col-4 col-date">
-                        <span>02.11.2022</span>
-                    </div>
-                    <div class="col-lg-2 col-sm-2 col-4 col-action text-end">
-                        <a href="#" class="btn btn-sm font-sm rounded btn-brand">
-                            <i class="material-icons md-edit"></i> Edit
-                        </a>
-                        <a href="#" class="btn btn-sm font-sm btn-light rounded">
-                            <i class="material-icons md-delete_forever"></i> Delete
-                        </a>
-                    </div>
-                </div> <!-- row .// -->
-            </article> <!-- itemlist  .// -->
-            <article class="itemlist">
-                <div class="row align-items-center">
-                    <div class="col col-check flex-grow-0">
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" value="">
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-sm-4 col-8 flex-grow-1 col-name">
-                        <a class="itemside" href="#">
-                            <div class="left">
-                                <img src="/backend/assets/imgs/items/6.jpg" class="img-sm img-thumbnail" alt="Item">
-                            </div>
-                            <div class="info">
-                                <h6 class="mb-0">Modern Armchair for home interiors</h6>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="col-lg-2 col-sm-2 col-4 col-price"> <span>$76.99</span> </div>
-                    <div class="col-lg-2 col-sm-2 col-4 col-status">
-                        <span class="badge rounded-pill alert-success">Active</span>
-                    </div>
-                    <div class="col-lg-1 col-sm-2 col-4 col-date">
-                        <span>02.11.2022</span>
-                    </div>
-                    <div class="col-lg-2 col-sm-2 col-4 col-action text-end">
-                        <a href="#" class="btn btn-sm font-sm rounded btn-brand">
-                            <i class="material-icons md-edit"></i> Edit
-                        </a>
-                        <a href="#" class="btn btn-sm font-sm btn-light rounded">
-                            <i class="material-icons md-delete_forever"></i> Delete
-                        </a>
-                    </div>
-                </div> <!-- row .// -->
-            </article> <!-- itemlist  .// -->
-            <article class="itemlist">
-                <div class="row align-items-center">
-                    <div class="col col-check flex-grow-0">
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" value="">
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-sm-4 col-8 flex-grow-1 col-name">
-                        <a class="itemside" href="#">
-                            <div class="left">
-                                <img src="/backend/assets/imgs/items/4.jpg" class="img-sm img-thumbnail" alt="Item">
-                            </div>
-                            <div class="info">
-                                <h6 class="mb-0">Lace mini dress with faux leather</h6>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="col-lg-2 col-sm-2 col-4 col-price"> <span>$18.00</span> </div>
-                    <div class="col-lg-2 col-sm-2 col-4 col-status">
-                        <span class="badge rounded-pill alert-success">Active</span>
-                    </div>
-                    <div class="col-lg-1 col-sm-2 col-4 col-date">
-                        <span>02.11.2022</span>
-                    </div>
-                    <div class="col-lg-2 col-sm-2 col-4 col-action text-end">
-                        <a href="#" class="btn btn-sm font-sm rounded btn-brand">
-                            <i class="material-icons md-edit"></i> Edit
-                        </a>
-                        <a href="#" class="btn btn-sm font-sm btn-light rounded">
-                            <i class="material-icons md-delete_forever"></i> Delete
-                        </a>
-                    </div>
-                </div> <!-- row .// -->
-            </article> <!-- itemlist  .// -->
-            <article class="itemlist">
-                <div class="row align-items-center">
-                    <div class="col col-check flex-grow-0">
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" value="">
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-sm-4 col-8 flex-grow-1 col-name">
-                        <a class="itemside" href="#">
-                            <div class="left">
-                                <img src="/backend/assets/imgs/items/3.jpg" class="img-sm img-thumbnail" alt="Item">
-                            </div>
-                            <div class="info">
-                                <h6 class="mb-0">Lace mini dress with faux leather</h6>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="col-lg-2 col-sm-2 col-4 col-price"> <span>$76.99</span> </div>
-                    <div class="col-lg-2 col-sm-2 col-4 col-status">
-                        <span class="badge rounded-pill alert-success">Active</span>
-                    </div>
-                    <div class="col-lg-1 col-sm-2 col-4 col-date">
-                        <span>02.11.2022</span>
-                    </div>
-                    <div class="col-lg-2 col-sm-2 col-4 col-action text-end">
-                        <a href="#" class="btn btn-sm font-sm rounded btn-brand">
-                            <i class="material-icons md-edit"></i> Edit
-                        </a>
-                        <a href="#" class="btn btn-sm font-sm btn-light rounded">
-                            <i class="material-icons md-delete_forever"></i> Delete
-                        </a>
-                    </div>
-                </div> <!-- row .// -->
-            </article> <!-- itemlist  .// -->
-            <article class="itemlist">
-                <div class="row align-items-center">
-                    <div class="col col-check flex-grow-0">
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" value="">
-                        </div>
-                    </div>
-                    <div class="col-lg-3 col-sm-4 col-8 flex-grow-1 col-name">
-                        <a class="itemside" href="#">
-                            <div class="left">
-                                <img src="/backend/assets/imgs/items/4.jpg" class="img-sm img-thumbnail" alt="Item">
-                            </div>
-                            <div class="info">
-                                <h6 class="mb-0">Lace mini dress with faux leather</h6>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="col-lg-2 col-sm-2 col-4 col-price"> <span>$180.99</span> </div>
-                    <div class="col-lg-2 col-sm-2 col-4 col-status">
-                        <span class="badge rounded-pill alert-success">Active</span>
-                    </div>
-                    <div class="col-lg-1 col-sm-2 col-4 col-date">
-                        <span>02.11.2022</span>
-                    </div>
-                    <div class="col-lg-2 col-sm-2 col-4 col-action text-end">
-                        <a href="#" class="btn btn-sm font-sm rounded btn-brand">
-                            <i class="material-icons md-edit"></i> Edit
-                        </a>
-                        <a href="#" class="btn btn-sm font-sm btn-light rounded">
-                            <i class="material-icons md-delete_forever"></i> Delete
-                        </a>
-                    </div>
-                </div> <!-- row .// -->
-            </article> <!-- itemlist  .// -->
+                    </div> <!-- row .// -->
+                </article> <!-- itemlist  .// -->
+            @empty
+                <tr>
+                    <td colspan="7" class="text-center">No products found.</td>
+                </tr>
+            @endforelse
         </div> <!-- card-body end// -->
     </div> <!-- card end// -->
     <div class="pagination-area mt-30 mb-50">
