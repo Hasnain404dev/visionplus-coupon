@@ -1,0 +1,1 @@
+npm install @mediapipe/face_mesh @tensorflow/tfjs @tensorflow-models/face-landmarks-detection three.js

@@ -7,8 +7,24 @@ use Illuminate\Http\Request;
 class ProductController extends Controller
 {
 
-    public function products( ){
-        $products = Product::latest()->get(); // Or use paginate if needed
+    public function products(Request $request)
+    {
+        $query = Product::latest();
+
+        // Status filter
+        if ($request->has('status') && !empty($request->status)) {
+            $query->where('category', $request->status);
+        }
+
+        // Date filter
+        if ($request->has('date_filter') && !empty($request->date_filter)) {
+            $date = $request->date_filter;
+            $query->whereMonth('created_at', date('m', strtotime($date)))
+                  ->whereYear('created_at', date('Y', strtotime($date)));
+        }
+
+        $products = $query->paginate(10);
+
         return view('backend.products.index', compact('products'));
     }
 
@@ -139,4 +155,28 @@ class ProductController extends Controller
 
         return redirect()->route('admin.products')->with('success', 'Product updated successfully.');
     }
+
+    public function deleteProduct($id)
+    {
+        $product = Product::findOrFail($id);
+
+        // Delete main image if exists
+        if ($product->main_image && file_exists(public_path('uploads/products/' . $product->main_image))) {
+            unlink(public_path('uploads/products/' . $product->main_image));
+        }
+
+        // Delete gallery images if exist
+        if ($product->images && is_array($product->images)) {
+            foreach ($product->images as $image) {
+                if (file_exists(public_path('uploads/products/' . $image))) {
+                    unlink(public_path('uploads/products/' . $image));
+                }
+            }
+        }
+
+        $product->delete();
+
+        return redirect()->route('admin.products')->with('success', 'Product deleted successfully.');
+    }
 }
+

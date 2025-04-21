@@ -6,7 +6,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\OrderController;
-
+use App\Http\Controllers\VirtualTryOnController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -46,5 +46,10 @@ Route::middleware(['auth', 'user-access:admin'])->group(function () {
 
     Route::get('/admin/reviews', [DashboardController::class, 'reviews'])->name('admin.reviews');
 
+    Route::delete('/admin/products/{id}', [ProductController::class, 'deleteProduct'])->name('admin.product.delete');
+
 });
+
+Route::get('/virtual-try-on/{product_id}', [VirtualTryOnController::class, 'index'])->name('virtual.try.on');
+
 

@@ -1,3 +1,5 @@
+
+
 @extends('backend.layouts.app')
 
 @section('content')
@@ -20,29 +22,29 @@
     <div class="card mb-4">
         <header class="card-header">
             <div class="row align-items-center">
-                <div class="col col-check flex-grow-0">
-                    <div class="form-check ms-2">
-                        <input class="form-check-input" type="checkbox" value="">
-                    </div>
-                </div>
-                <div class="col-md-3 col-12 me-auto mb-md-0 mb-3">
-                    <select class="form-select">
-                        <option selected>All category</option>
-                        <option>Electronics</option>
-                        <option>Clothes</option>
-                        <option>Automobile</option>
-                    </select>
-                </div>
                 <div class="col-md-2 col-6">
-                    <input type="date" value="2022-12-24" class="form-control">
+                    <form action="{{ route('admin.products') }}" method="GET" id="dateFilterForm">
+                        <input
+                            type="date"
+                            name="date_filter"
+                            class="form-control"
+                            value="{{ request('date_filter', date('Y-m-d')) }}"
+                            onchange="this.form.submit()"
+                        >
+                        @if(request('status'))
+                            <input type="hidden" name="status" value="{{ request('status') }}">
+                        @endif
+                    </form>
                 </div>
+                <div class="col-md-3 col-12 me-auto mb-md-0 mb-3"></div>
                 <div class="col-md-2 col-6">
-                    <select class="form-select">
-                        <option selected>Status</option>
-                        <option>Active</option>
-                        <option>Disabled</option>
-                        <option>Show all</option>
-                    </select>
+                    <form action="{{ route('admin.products') }}" method="GET">
+                        <select class="form-select" name="status" onchange="this.form.submit()">
+                            <option value="">All Products</option>
+                            <option value="Hot Selling" {{ request('status') == 'Hot Selling' ? 'selected' : '' }}>Hot Selling</option>
+                            <option value="New" {{ request('status') == 'New' ? 'selected' : '' }}>New</option>
+                        </select>
+                    </form>
                 </div>
             </div>
         </header> <!-- card-header end// -->
@@ -60,8 +62,6 @@
                                 <div class="left">
                                     @if ($product->main_image)
                                     <img src="{{ asset('uploads/products/' . $product->main_image) }}" class="img-sm img-thumbnail">
-                                        {{-- <img src="/backend/assets/imgs/items/1.jpg" class="img-sm img-thumbnail"
-                                            alt="Item"> --}}
                                     @else
                                         <span class="text-muted">No image</span>
                                     @endif
@@ -82,9 +82,16 @@
                             <a href="{{ route('admin.product.edit', $product->id) }}" class="btn btn-sm font-sm rounded btn-brand">
                                 <i class="material-icons md-edit"></i> Edit
                             </a>
-                            <a href="#" class="btn btn-sm font-sm btn-light rounded">
-                                <i class="material-icons md-delete_forever"></i> Delete
+                            <a href="{{ route('virtual.try.on', $product->id) }}" class="btn btn-sm btn-primary">
+                                <i class="material-icons md-camera_front"></i> Virtual Try-On
                             </a>
+                            <form action="{{ route('admin.product.delete', $product->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this product?')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-sm font-sm btn-light rounded">
+                                    <i class="material-icons md-delete_forever"></i> Delete
+                                </button>
+                            </form>
                         </div>
                     </div> <!-- row .// -->
                 </article> <!-- itemlist  .// -->
@@ -96,16 +103,11 @@
         </div> <!-- card-body end// -->
     </div> <!-- card end// -->
     <div class="pagination-area mt-30 mb-50">
-        <nav aria-label="Page navigation example">
-            <ul class="pagination justify-content-start">
-                <li class="page-item active"><a class="page-link" href="#">01</a></li>
-                <li class="page-item"><a class="page-link" href="#">02</a></li>
-                <li class="page-item"><a class="page-link" href="#">03</a></li>
-                <li class="page-item"><a class="page-link dot" href="#">...</a></li>
-                <li class="page-item"><a class="page-link" href="#">16</a></li>
-                <li class="page-item"><a class="page-link" href="#"><i
-                            class="material-icons md-chevron_right"></i></a></li>
-            </ul>
-        </nav>
+        {{ $products->links() }}
     </div>
 @endsection
+
+
+
+
+

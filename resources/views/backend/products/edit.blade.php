@@ -8,7 +8,7 @@
         </div>
         <form id="productForm" action="{{ route('admin.product.update', $product->id) }}" method="POST" enctype="multipart/form-data">
             @csrf
-            @method('PUT')
+            @method('PUT')  
             <div class="col-9">
                 <div class="content-header d-flex justify-content-between align-items-center">
                     <h2 class="content-title">Edit Product</h2>
