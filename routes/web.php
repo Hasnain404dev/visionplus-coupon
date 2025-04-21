@@ -53,3 +53,4 @@ Route::middleware(['auth', 'user-access:admin'])->group(function () {
 Route::get('/virtual-try-on/{product_id}', [VirtualTryOnController::class, 'index'])->name('virtual.try.on');
 
 
+
