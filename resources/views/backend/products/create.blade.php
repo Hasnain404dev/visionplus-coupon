@@ -54,22 +54,47 @@
                                     <label class="form-label">Product Rim</label>
                                     <input type="text" name="rim" class="form-control">
                                 </div>
-                                <div class="col-sm-6 mb-3">
-                                    <label class="form-label">Product Category</label>
-                                    <select name="category" class="form-select">
-                                        <option value="New">New</option>
-                                        <option value="Hot Selling">Hot Selling</option>
-                                    </select>
-                                </div>
-                                <div class="col-sm-6 mb-3">
-                                    <label class="form-label">Tags</label>
-                                    <input type="text" name="tags" class="form-control" placeholder="Comma separated">
-                                </div>
                             </div>
                         </div>
                     </div> <!-- card end// -->
                 </div>
                 <div class="col-lg-3">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h4>Categories</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-4">
+                                <label class="form-label">Product status</label>
+                                <select name="status" class="form-select">
+                                    <option value="New">New</option>
+                                    <option value="Hot Selling">Hot Selling</option>
+                                </select>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label">Product Categories</label>
+                                <div class="card">
+                                    <div class="card-body" style="max-height: 150px; overflow-y: auto;">
+                                        @foreach ($categories as $category)
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" name="categories[]"
+                                                    value="{{ $category->id }}" id="category{{ $category->id }}">
+                                                <label class="form-check-label" for="category{{ $category->id }}">
+                                                    {{ $category->name }}
+                                                </label>
+                                            </div>
+                                        @endforeach
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label">Tags</label>
+                                <input type="text" name="tags" class="form-control" placeholder="Comma separated">
+                            </div>
+                        </div>
+                    </div>
+
+
                     <div class="card mb-4">
                         <div class="card-header">
                             <h4>Upload Product Image</h4>

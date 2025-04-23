@@ -1,8 +1,10 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use App\Models\Product;
 use Illuminate\Http\Request;
+use App\Models\Category;
 
 class ProductController extends Controller
 {
@@ -20,7 +22,7 @@ class ProductController extends Controller
         if ($request->has('date_filter') && !empty($request->date_filter)) {
             $date = $request->date_filter;
             $query->whereMonth('created_at', date('m', strtotime($date)))
-                  ->whereYear('created_at', date('Y', strtotime($date)));
+                ->whereYear('created_at', date('Y', strtotime($date)));
         }
 
         $products = $query->paginate(10);
@@ -28,13 +30,17 @@ class ProductController extends Controller
         return view('backend.products.index', compact('products'));
     }
 
-    public function createProduct(){
-        return view('backend.products.create');
+    public function createProduct()
+    {
+        $categories = Category::all();
+        return view('backend.products.create', compact('categories'));
     }
 
-    public function editProduct($id){
+    public function editProduct($id)
+    {
         $product = Product::findOrFail($id);
-        return view('backend.products.edit', compact('product'));
+        $categories = Category::all();
+        return view('backend.products.edit', compact('product', 'categories'));
     }
 
     public function productStore(Request $request)
@@ -64,7 +70,7 @@ class ProductController extends Controller
             }
         }
 
-        Product::create([
+        $product = Product::create([
             'name' => $request->name,
             'description' => $request->description,
             'price' => $request->price,
@@ -74,10 +80,15 @@ class ProductController extends Controller
             'shape' => $request->shape,
             'rim' => $request->rim,
             'category' => $request->category,
+            'status' => $request->status,
             'tags' => $request->tags,
             'main_image' => $mainImageName,
             'images' => $images,
         ]);
+
+        if ($request->has('categories')) {
+            $product->categories()->attach($request->categories);
+        }
 
         return redirect()->route('admin.products')->with('success', 'Product added successfully!');
     }
@@ -97,34 +108,34 @@ class ProductController extends Controller
             'shape' => 'nullable|string|max:100',
             'rim' => 'nullable|string|max:100',
             'category' => 'nullable|string|max:255',
+            'status' => 'nullable|string|max:255',
             'tags' => 'nullable|string',
             'main_image' => 'nullable|image|mimes:jpg,jpeg,png,gif|max:2048',
             'images.*' => 'nullable|image|mimes:jpg,jpeg,png,gif|max:2048',
         ]);
 
-        // Update basic fields
-        $product->update([
-            'name' => $request->name,
-            'description' => $request->description,
-            'price' => $request->price,
-            'size' => $request->size,
-            'color' => $request->color,
-            'material' => $request->material,
-            'shape' => $request->shape,
-            'rim' => $request->rim,
-            'category' => $request->category,
-            'tags' => $request->tags,
-        ]);
+        // Update base fields
+        $product->name = $request->name;
+        $product->description = $request->description;
+        $product->price = $request->price;
+        $product->size = $request->size;
+        $product->color = $request->color;
+        $product->material = $request->material;
+        $product->shape = $request->shape;
+        $product->rim = $request->rim;
+        $product->category = $request->category;
+        $product->status = $request->status;
+        $product->tags = $request->tags;
 
         // Handle main image upload
         if ($request->hasFile('main_image')) {
-            // Delete old main image if exists
+            // Delete old main image
             if ($product->main_image && file_exists(public_path('uploads/products/' . $product->main_image))) {
                 unlink(public_path('uploads/products/' . $product->main_image));
             }
 
             $image = $request->file('main_image');
-            $imageName = 'product_' . time() . '.' . $image->getClientOriginalExtension();
+            $imageName = 'product_' . time() . '_' . uniqid() . '.' . $image->getClientOriginalExtension();
             $image->move(public_path('uploads/products'), $imageName);
             $product->main_image = $imageName;
         }
@@ -133,11 +144,12 @@ class ProductController extends Controller
         if ($request->hasFile('images')) {
             $galleryImages = [];
 
-            // Delete old gallery images if they exist
+            // Delete old images
             if ($product->images && is_array($product->images)) {
                 foreach ($product->images as $oldImage) {
-                    if (file_exists(public_path('uploads/products/' . $oldImage))) {
-                        unlink(public_path('uploads/products/' . $oldImage));
+                    $imagePath = public_path('uploads/products/' . $oldImage);
+                    if (file_exists($imagePath)) {
+                        unlink($imagePath);
                     }
                 }
             }
@@ -151,10 +163,18 @@ class ProductController extends Controller
             $product->images = $galleryImages;
         }
 
+        // Sync categories
+        if ($request->has('categories')) {
+            $product->categories()->sync($request->categories);
+        } else {
+            $product->categories()->detach();
+        }
+
         $product->save();
 
         return redirect()->route('admin.products')->with('success', 'Product updated successfully.');
     }
+
 
     public function deleteProduct($id)
     {
@@ -179,4 +199,3 @@ class ProductController extends Controller
         return redirect()->route('admin.products')->with('success', 'Product deleted successfully.');
     }
 }
-

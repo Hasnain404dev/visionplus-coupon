@@ -7,6 +7,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\VirtualTryOnController;
+use App\Http\Controllers\CategoryController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -47,6 +48,10 @@ Route::middleware(['auth', 'user-access:admin'])->group(function () {
     Route::get('/admin/reviews', [DashboardController::class, 'reviews'])->name('admin.reviews');
 
     Route::delete('/admin/products/{id}', [ProductController::class, 'deleteProduct'])->name('admin.product.delete');
+
+    Route::get('/admin/categories', [CategoryController::class, 'index'])->name('admin.categories');
+    Route::post('/admin/categories/store', [CategoryController::class, 'store'])->name('admin.categories.store');
+    Route::delete('/admin/categories/{id}', [CategoryController::class, 'destroy'])->name('admin.categories.destroy');
 
 });
 

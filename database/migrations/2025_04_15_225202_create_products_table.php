@@ -22,6 +22,7 @@ return new class extends Migration
             $table->string('shape')->nullable();
             $table->string('rim')->nullable();
             $table->string('category')->nullable();
+            $table->string('status')->nullable();
             $table->string('tags')->nullable();
             $table->string('main_image')->nullable(); // single image
             $table->json('images')->nullable();       // multiple images

@@ -37,6 +37,12 @@
                         <span class="text">Dashboard</span>
                     </a>
                 </li>
+                <li class="menu-item {{ request()->routeIs('admin.categories') ? 'active' : '' }}">
+                    <a class="menu-link" href="{{ route('admin.categories') }}"> <i
+                            class="icon material-icons md-shopping_bag"></i>
+                        <span class="text">Categories</span>
+                    </a>
+                </li>
                 <li class="menu-item {{ request()->routeIs('admin.products') ? 'active' : '' }}">
                     <a class="menu-link" href="{{ route('admin.products') }}"> <i
                             class="icon material-icons md-shopping_bag"></i>
