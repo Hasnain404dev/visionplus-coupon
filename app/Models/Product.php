@@ -10,6 +10,8 @@ class Product extends Model
         'name',
         'description',
         'price',
+        'discountprice',
+        'discount',
         'size',
         'color',
         'material',
@@ -19,18 +21,14 @@ class Product extends Model
         'category',
         'tags',
         'main_image',
-        'images'
     ];
-
-    protected $casts = [
-        'images' => 'array',
-    ];
-
 
     public function categories()
     {
         return $this->belongsToMany(Category::class, 'product_categories');
     }
+    public function colors()
+    {
+        return $this->hasMany(Color::class);
+    }
 }
-
-

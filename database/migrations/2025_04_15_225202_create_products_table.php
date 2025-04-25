@@ -16,6 +16,8 @@ return new class extends Migration
             $table->string('name');
             $table->text('description')->nullable();
             $table->decimal('price', 10, 2);
+            $table->decimal('discountprice', 10, 2)->nullable();
+            $table->decimal('discount', 5, 2)->nullable();
             $table->string('size')->nullable();
             $table->string('color')->nullable();
             $table->string('material')->nullable();
@@ -25,7 +27,6 @@ return new class extends Migration
             $table->string('status')->nullable();
             $table->string('tags')->nullable();
             $table->string('main_image')->nullable(); // single image
-            $table->json('images')->nullable();       // multiple images
             $table->timestamps();
         });
     }

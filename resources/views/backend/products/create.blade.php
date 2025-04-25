@@ -32,15 +32,24 @@
                             <div class="row">
                                 <div class="col-lg-6 mb-4">
                                     <label class="form-label">Product Price</label>
-                                    <input type="number" name="price" class="form-control" step="0.01" required>
+                                    <input type="number" name="price" class="form-control" id="productPrice"
+                                        step="0.01" required>
+                                </div>
+
+                                <div class="col-lg-6 mb-4">
+                                    <label class="form-label">Product Discount Price</label>
+                                    <input type="number" name="discountprice" class="form-control" id="discountPrice"
+                                        step="0.01" required>
+                                </div>
+
+                                <div class="col-lg-6 mb-4">
+                                    <label class="form-label">Discount %</label>
+                                    <input type="number" name="discount" class="form-control" id="discountPercentage"
+                                        step="0.01" readonly>
                                 </div>
                                 <div class="col-lg-6 mb-4">
                                     <label class="form-label">Product Size</label>
                                     <input type="text" name="size" class="form-control">
-                                </div>
-                                <div class="col-lg-6 mb-4">
-                                    <label class="form-label">Product Color</label>
-                                    <input type="text" name="color" class="form-control">
                                 </div>
                                 <div class="col-lg-6 mb-4">
                                     <label class="form-label">Product Material</label>
@@ -54,6 +63,21 @@
                                     <label class="form-label">Product Rim</label>
                                     <input type="text" name="rim" class="form-control">
                                 </div>
+                                <div class="row">
+                                    <div class="col-lg-6 mb-4">
+                                        <label class="form-label">Product Color</label>
+                                        <input type="text" name="color" class="form-control">
+                                    </div>
+                                    <!-- Remove the individual color_name and color_image inputs -->
+                                </div>
+
+                                <!-- Add this container for dynamic color inputs -->
+                                <div id="colorInputs">
+                                    <!-- Initial color input fields will be added here -->
+                                </div>
+
+                                <!-- Move the "Add Another Color" button outside the row -->
+                                <button type="button" class="btn btn-info mb-4" id="addColor">Add Another Color</button>
                             </div>
                         </div>
                     </div> <!-- card end// -->
@@ -110,21 +134,7 @@
                             </div>
                         </div>
                     </div>
-
-                    <div class="card mb-4">
-                        <div class="card-header">
-                            <h4>Upload Product Images</h4>
-                        </div>
-                        <div class="card-body">
-                            <div class="mb-3">
-                                <label class="form-label">Gallery Images</label>
-                                <input type="file" name="images[]" id="galleryImages" class="form-control" multiple>
-                                <div class="row mt-2" id="galleryPreview"></div>
-                            </div>
-                        </div>
-                    </div>
                 </div>
-
             </div>
         </form>
     </div>
@@ -143,27 +153,67 @@
                 reader.readAsDataURL(input.files[0]);
             }
         });
+    </script>
 
-        // Preview Multiple Images
-        document.getElementById("galleryImages").addEventListener("change", function(event) {
-            const input = event.target;
-            const previewContainer = document.getElementById("galleryPreview");
-            previewContainer.innerHTML = ""; // Clear existing previews
+    {{-- discount calculation --}}
+    <script>
+        function calculateDiscount() {
+            const price = parseFloat(document.getElementById('productPrice').value);
+            const discountPrice = parseFloat(document.getElementById('discountPrice').value);
+            const discountField = document.getElementById('discountPercentage');
 
-            if (input.files) {
-                Array.from(input.files).forEach(file => {
-                    const reader = new FileReader();
-                    reader.onload = function(e) {
-                        const col = document.createElement("div");
-                        col.classList.add("col-4", "mb-2");
-                        const img = document.createElement("img");
-                        img.src = e.target.result;
-                        img.style.maxWidth = "100%";
-                        img.style.borderRadius = "6px";
-                        col.appendChild(img);
-                        previewContainer.appendChild(col);
-                    };
-                    reader.readAsDataURL(file);
+            if (!isNaN(price) && !isNaN(discountPrice) && price > 0 && discountPrice <= price) {
+                const discount = ((price - discountPrice) / price) * 100;
+                discountField.value = discount.toFixed(2);
+            } else {
+                discountField.value = '';
+            }
+        }
+
+        document.getElementById('productPrice').addEventListener('input', calculateDiscount);
+        document.getElementById('discountPrice').addEventListener('input', calculateDiscount);
+    </script>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const colorInputsContainer = document.getElementById('colorInputs');
+            const addColorButton = document.getElementById('addColor');
+
+            // Add first color field by default
+            addColorField();
+
+            addColorButton.addEventListener('click', addColorField);
+
+            function addColorField() {
+                const colorFieldId = Date.now(); // Unique ID for each field set
+
+                const colorField = document.createElement('div');
+                colorField.className = 'color-field-group mb-3 p-3 border rounded';
+                colorField.innerHTML = `
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="color_name_${colorFieldId}" class="form-label">Color Name</label>
+                            <input type="text" name="color_name[]" class="form-control"
+                                   placeholder="Enter color name (Red, Green)" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="color_image_${colorFieldId}" class="form-label">Color Image</label>
+                            <input type="file" name="color_image[]" class="form-control" required>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-danger btn-sm remove-color mt-2">Remove</button>
+            `;
+
+                colorInputsContainer.appendChild(colorField);
+
+                // Add event listener for remove button
+                colorField.querySelector('.remove-color').addEventListener('click', function() {
+                    colorInputsContainer.removeChild(colorField);
                 });
             }
         });

@@ -1,5 +1,3 @@
-
-
 @extends('backend.layouts.app')
 
 @section('content')
@@ -24,14 +22,9 @@
             <div class="row align-items-center">
                 <div class="col-md-2 col-6">
                     <form action="{{ route('admin.products') }}" method="GET" id="dateFilterForm">
-                        <input
-                            type="date"
-                            name="date_filter"
-                            class="form-control"
-                            value="{{ request('date_filter', date('Y-m-d')) }}"
-                            onchange="this.form.submit()"
-                        >
-                        @if(request('status'))
+                        <input type="date" name="date_filter" class="form-control"
+                            value="{{ request('date_filter', date('Y-m-d')) }}" onchange="this.form.submit()">
+                        @if (request('status'))
                             <input type="hidden" name="status" value="{{ request('status') }}">
                         @endif
                     </form>
@@ -49,65 +42,70 @@
             </div>
         </header> <!-- card-header end// -->
         <div class="card-body">
-            @forelse($products as $key => $product)
-                <article class="itemlist">
-                    <div class="row align-items-center">
-                        <div class="col col-check flex-grow-0">
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox">
-                            </div>
-                        </div>
-                        <div class="col-lg-4 col-sm-4 col-8 flex-grow-1 col-name">
-                            <a class="itemside" href="#">
-                                <div class="left">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col"><input type="checkbox"></th>
+                            <th scope="col">Image</th>
+                            <th scope="col">Product Name</th>
+                            <th scope="col">Price</th>
+                            <th scope="col">Discount Price</th>
+                            <th scope="col">Statud</th>
+                            <th scope="col">Tags</th>
+                            <th scope="col" class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse($products as $product)
+                            <tr>
+                                <td><input type="checkbox"></td>
+                                <td>
                                     @if ($product->main_image)
-                                    <img src="{{ asset('uploads/products/' . $product->main_image) }}" class="img-sm img-thumbnail">
+                                        <img src="{{ asset('uploads/products/' . $product->main_image) }}"
+                                            class="img-thumbnail" width="60" alt="Product Image">
                                     @else
                                         <span class="text-muted">No image</span>
                                     @endif
-                                </div>
-                                <div class="info">
-                                    <h6 class="mb-0">{{ $product->name }}</h6>
-                                </div>
-                            </a>
-                        </div>
-                        <div class="col-lg-2 col-sm-2 col-4 col-price"> <span>{{ $product->price }} PKR</span> </div>
-                        <div class="col-lg-2 col-sm-2 col-4 col-status">
-                            <span class="badge rounded-pill alert-success">{{ $product->category }}</span>
-                        </div>
-                        <div class="col-lg-1 col-sm-2 col-4 col-date">
-                            <span>{{ $product->tags }}</span>
-                        </div>
-                        <div class="col-lg-2 col-sm-2 col-4 col-action text-end">
-                            <a href="{{ route('admin.product.edit', $product->id) }}" class="btn btn-sm font-sm rounded btn-brand">
-                                <i class="material-icons md-edit"></i> Edit
-                            </a>
-                            <a href="{{ route('virtual.try.on', $product->id) }}" class="btn btn-sm btn-primary">
-                                <i class="material-icons md-camera_front"></i> Virtual Try-On
-                            </a>
-                            <form action="{{ route('admin.product.delete', $product->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this product?')">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-sm font-sm btn-light rounded">
-                                    <i class="material-icons md-delete_forever"></i> Delete
-                                </button>
-                            </form>
-                        </div>
-                    </div> <!-- row .// -->
-                </article> <!-- itemlist  .// -->
-            @empty
-                <tr>
-                    <td colspan="7" class="text-center">No products found.</td>
-                </tr>
-            @endforelse
-        </div> <!-- card-body end// -->
+                                </td>
+                                <td>{{ $product->name }}</td>
+                                <td>{{ $product->price }} PKR</td>
+                                <td>{{ $product->discountprice }} PKR</td>
+                                <td>
+                                    <span class="badge bg-success">{{ $product->status }}</span>
+                                </td>
+                                <td>{{ $product->tags }}</td>
+                                <td class="text-end">
+                                    <a href="{{ route('admin.product.edit', $product->id) }}"
+                                        class="btn btn-sm btn-warning">
+                                        <i class="material-icons md-edit"></i>
+                                    </a>
+                                    <a href="{{ route('virtual.try.on', $product->id) }}" class="btn btn-sm btn-primary">
+                                        <i class="material-icons md-camera_front"></i>
+                                    </a>
+                                    <form action="{{ route('admin.product.delete', $product->id) }}" method="POST"
+                                        class="d-inline"
+                                        onsubmit="return confirm('Are you sure you want to delete this product?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-sm btn-danger">
+                                            <i class="material-icons md-delete_forever"></i>
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="8" class="text-center">No products found.</td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
     </div> <!-- card end// -->
     <div class="pagination-area mt-30 mb-50">
         {{ $products->links() }}
     </div>
 @endsection
-
-
-
-
-

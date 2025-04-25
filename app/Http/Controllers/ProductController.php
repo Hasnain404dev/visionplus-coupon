@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Product;
 use Illuminate\Http\Request;
 use App\Models\Category;
+use App\Models\Color;
+
 
 class ProductController extends Controller
 {
@@ -15,7 +17,7 @@ class ProductController extends Controller
 
         // Status filter
         if ($request->has('status') && !empty($request->status)) {
-            $query->where('category', $request->status);
+            $query->where('status', $request->status);
         }
 
         // Date filter
@@ -48,8 +50,12 @@ class ProductController extends Controller
         $request->validate([
             'name' => 'required',
             'price' => 'required|numeric',
+            'discountprice' => 'nullable|numeric|lte:price',
             'main_image' => 'nullable|image',
-            'images.*' => 'nullable|image',
+            'color_name' => 'array',
+            'color_name.*' => 'required|string',
+            'color_image' => 'array',
+            'color_image.*' => 'required|image',
         ]);
 
         // Upload main image
@@ -60,32 +66,50 @@ class ProductController extends Controller
             $mainImage->move(public_path('uploads/products'), $mainImageName);
         }
 
-        // Upload multiple images
-        $images = [];
-        if ($request->hasFile('images')) {
-            foreach ($request->file('images') as $image) {
-                $imageName = time() . '_' . $image->getClientOriginalName();
-                $image->move(public_path('uploads/products'), $imageName);
-                $images[] = $imageName;
-            }
+        // Calculate discount
+        $price = $request->price;
+        $discountPrice = $request->discountprice;
+        $discount = null;
+
+        if ($price && $discountPrice && $price > 0 && $discountPrice <= $price) {
+            $discount = (($price - $discountPrice) / $price) * 100;
         }
 
+        // Create product
         $product = Product::create([
             'name' => $request->name,
             'description' => $request->description,
-            'price' => $request->price,
+            'price' => $price,
+            'discountprice' => $discountPrice,
+            'discount' => $discount,
             'size' => $request->size,
             'color' => $request->color,
             'material' => $request->material,
             'shape' => $request->shape,
             'rim' => $request->rim,
-            'category' => $request->category,
             'status' => $request->status,
             'tags' => $request->tags,
             'main_image' => $mainImageName,
-            'images' => $images,
         ]);
 
+        // Save colors if they exist
+        if ($request->has('color_name') && $request->has('color_image')) {
+            foreach ($request->color_name as $key => $colorName) {
+                if (isset($request->color_image[$key])) {
+                    $colorImage = $request->file('color_image')[$key];
+                    $colorImageName = time() . '_' . $colorImage->getClientOriginalName();
+                    $colorImage->move(public_path('uploads/products/colors'), $colorImageName);
+
+                    Color::create([
+                        'color_name' => $colorName,
+                        'image' => $colorImageName,
+                        'product_id' => $product->id,
+                    ]);
+                }
+            }
+        }
+
+        // Attach categories
         if ($request->has('categories')) {
             $product->categories()->attach($request->categories);
         }
@@ -94,73 +118,125 @@ class ProductController extends Controller
     }
 
 
-    public function updateProduct(Request $request, $id)
-    {
-        $product = Product::findOrFail($id);
 
+    public function productUpdate(Request $request, $id)
+    {
+        // Validate the request
         $request->validate([
-            'name' => 'required|string|max:255',
-            'description' => 'nullable|string',
-            'price' => 'required|numeric|min:0',
-            'size' => 'nullable|string|max:100',
-            'color' => 'nullable|string|max:100',
-            'material' => 'nullable|string|max:100',
-            'shape' => 'nullable|string|max:100',
-            'rim' => 'nullable|string|max:100',
-            'category' => 'nullable|string|max:255',
-            'status' => 'nullable|string|max:255',
-            'tags' => 'nullable|string',
-            'main_image' => 'nullable|image|mimes:jpg,jpeg,png,gif|max:2048',
-            'images.*' => 'nullable|image|mimes:jpg,jpeg,png,gif|max:2048',
+            'name' => 'required',
+            'price' => 'required|numeric',
+            'discountprice' => 'nullable|numeric|lte:price',
+            'main_image' => 'nullable|image',
+            'existing_color_name' => 'array',
+            'existing_color_name.*' => 'required|string',
+            'existing_color_image' => 'array',
+            'existing_color_image.*' => 'nullable|image',
+            'new_color_name' => 'array',
+            'new_color_name.*' => 'required_with:new_color_image.*|string',
+            'new_color_image' => 'array',
+            'new_color_image.*' => 'required_with:new_color_name.*|image',
         ]);
 
-        // Update base fields
-        $product->name = $request->name;
-        $product->description = $request->description;
-        $product->price = $request->price;
-        $product->size = $request->size;
-        $product->color = $request->color;
-        $product->material = $request->material;
-        $product->shape = $request->shape;
-        $product->rim = $request->rim;
-        $product->category = $request->category;
-        $product->status = $request->status;
-        $product->tags = $request->tags;
+        // Find the product
+        $product = Product::findOrFail($id);
 
-        // Handle main image upload
+        // Upload main image if provided
+        $mainImageName = $product->main_image;
         if ($request->hasFile('main_image')) {
-            // Delete old main image
-            if ($product->main_image && file_exists(public_path('uploads/products/' . $product->main_image))) {
-                unlink(public_path('uploads/products/' . $product->main_image));
+            // Delete old image if exists
+            if ($mainImageName && file_exists(public_path('uploads/products/' . $mainImageName))) {
+                unlink(public_path('uploads/products/' . $mainImageName));
             }
 
-            $image = $request->file('main_image');
-            $imageName = 'product_' . time() . '_' . uniqid() . '.' . $image->getClientOriginalExtension();
-            $image->move(public_path('uploads/products'), $imageName);
-            $product->main_image = $imageName;
+            $mainImage = $request->file('main_image');
+            $mainImageName = time() . '_' . $mainImage->getClientOriginalName();
+            $mainImage->move(public_path('uploads/products'), $mainImageName);
+        } elseif ($request->has('main_image_old')) {
+            $mainImageName = $request->main_image_old;
         }
 
-        // Handle gallery images upload
-        if ($request->hasFile('images')) {
-            $galleryImages = [];
+        // Calculate discount
+        $price = $request->price;
+        $discountPrice = $request->discountprice;
+        $discount = null;
 
-            // Delete old images
-            if ($product->images && is_array($product->images)) {
-                foreach ($product->images as $oldImage) {
-                    $imagePath = public_path('uploads/products/' . $oldImage);
-                    if (file_exists($imagePath)) {
-                        unlink($imagePath);
+        if ($price && $discountPrice && $price > 0 && $discountPrice <= $price) {
+            $discount = (($price - $discountPrice) / $price) * 100;
+        }
+
+        // Update product
+        $product->update([
+            'name' => $request->name,
+            'description' => $request->description,
+            'price' => $price,
+            'discountprice' => $discountPrice,
+            'discount' => $discount,
+            'size' => $request->size,
+            'color' => $request->color,
+            'material' => $request->material,
+            'shape' => $request->shape,
+            'rim' => $request->rim,
+            'status' => $request->status,
+            'tags' => $request->tags,
+            'main_image' => $mainImageName,
+        ]);
+
+        // Handle existing colors
+        if ($request->has('existing_color_name')) {
+            foreach ($request->existing_color_name as $colorId => $colorName) {
+                $color = Color::find($colorId);
+                if ($color) {
+                    $colorData = ['color_name' => $colorName];
+
+                    // Update color image if provided
+                    if (isset($request->existing_color_image[$colorId]) && $request->file('existing_color_image')[$colorId]) {
+                        // Delete old image if exists
+                        if ($color->image && file_exists(public_path('uploads/products/colors/' . $color->image))) {
+                            unlink(public_path('uploads/products/colors/' . $color->image));
+                        }
+
+                        $colorImage = $request->file('existing_color_image')[$colorId];
+                        $colorImageName = time() . '_' . $colorImage->getClientOriginalName();
+                        $colorImage->move(public_path('uploads/products/colors'), $colorImageName);
+                        $colorData['image'] = $colorImageName;
+                    } elseif (isset($request->existing_color_image_old[$colorId])) {
+                        $colorData['image'] = $request->existing_color_image_old[$colorId];
                     }
+
+                    $color->update($colorData);
                 }
             }
+        }
 
-            foreach ($request->file('images') as $image) {
-                $imageName = 'gallery_' . time() . '_' . uniqid() . '.' . $image->getClientOriginalExtension();
-                $image->move(public_path('uploads/products'), $imageName);
-                $galleryImages[] = $imageName;
+        // Handle deleted colors
+        if ($request->has('deleted_color_ids')) {
+            foreach ($request->deleted_color_ids as $colorId) {
+                $color = Color::find($colorId);
+                if ($color) {
+                    // Delete associated image
+                    if ($color->image && file_exists(public_path('uploads/products/colors/' . $color->image))) {
+                        unlink(public_path('uploads/products/colors/' . $color->image));
+                    }
+                    $color->delete();
+                }
             }
+        }
 
-            $product->images = $galleryImages;
+        // Add new colors
+        if ($request->has('new_color_name')) {
+            foreach ($request->new_color_name as $key => $colorName) {
+                if (isset($request->new_color_image[$key])) {
+                    $colorImage = $request->file('new_color_image')[$key];
+                    $colorImageName = time() . '_' . $colorImage->getClientOriginalName();
+                    $colorImage->move(public_path('uploads/products/colors'), $colorImageName);
+
+                    Color::create([
+                        'color_name' => $colorName,
+                        'image' => $colorImageName,
+                        'product_id' => $product->id,
+                    ]);
+                }
+            }
         }
 
         // Sync categories
@@ -170,9 +246,7 @@ class ProductController extends Controller
             $product->categories()->detach();
         }
 
-        $product->save();
-
-        return redirect()->route('admin.products')->with('success', 'Product updated successfully.');
+        return redirect()->route('admin.products')->with('success', 'Product updated successfully!');
     }
 
 
@@ -180,22 +254,25 @@ class ProductController extends Controller
     {
         $product = Product::findOrFail($id);
 
-        // Delete main image if exists
+        // Delete main product image
         if ($product->main_image && file_exists(public_path('uploads/products/' . $product->main_image))) {
             unlink(public_path('uploads/products/' . $product->main_image));
         }
 
-        // Delete gallery images if exist
-        if ($product->images && is_array($product->images)) {
-            foreach ($product->images as $image) {
-                if (file_exists(public_path('uploads/products/' . $image))) {
-                    unlink(public_path('uploads/products/' . $image));
-                }
+        // Delete color variations and their images
+        foreach ($product->colors as $color) {
+            if ($color->image && file_exists(public_path('uploads/products/colors/' . $color->image))) {
+                unlink(public_path('uploads/products/colors/' . $color->image));
             }
+            $color->delete();
         }
 
+        // Detach categories (remove relationships)
+        $product->categories()->detach();
+
+        // Delete the product
         $product->delete();
 
-        return redirect()->route('admin.products')->with('success', 'Product deleted successfully.');
+        return redirect()->route('admin.products')->with('success', 'Product deleted successfully!');
     }
 }

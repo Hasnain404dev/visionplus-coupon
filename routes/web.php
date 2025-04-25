@@ -40,7 +40,7 @@ Route::middleware(['auth', 'user-access:admin'])->group(function () {
     Route::post('admin/products/store', [ProductController::class, 'productStore'])->name('admin.product.store');
 
     Route::get('/admin/product/edit/{id}', [ProductController::class, 'editProduct'])->name('admin.product.edit');
-    Route::put('/admin/products/update/{id}', [ProductController::class, 'updateProduct'])->name('admin.product.update');
+    Route::put('/admin/products/update/{id}', [ProductController::class, 'productUpdate'])->name('admin.product.update');
 
     Route::get('/admin/orders', [OrderController::class, 'orders'])->name('admin.orders');
     Route::get('/admin/order/detail', [OrderController::class, 'orderDetail'])->name('admin.orders.orderDetail');
