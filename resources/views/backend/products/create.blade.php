@@ -63,12 +63,9 @@
                                     <label class="form-label">Product Rim</label>
                                     <input type="text" name="rim" class="form-control">
                                 </div>
-                                <div class="row">
-                                    <div class="col-lg-6 mb-4">
-                                        <label class="form-label">Product Color</label>
-                                        <input type="text" name="color" class="form-control">
-                                    </div>
-                                    <!-- Remove the individual color_name and color_image inputs -->
+                                <div class="col-lg-6 mb-4">
+                                    <label class="form-label">Product Color</label>
+                                    <input type="text" name="color" class="form-control">
                                 </div>
 
                                 <!-- Add this container for dynamic color inputs -->
