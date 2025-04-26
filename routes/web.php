@@ -8,6 +8,7 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\VirtualTryOnController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\SliderController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -52,6 +53,13 @@ Route::middleware(['auth', 'user-access:admin'])->group(function () {
     Route::get('/admin/categories', [CategoryController::class, 'index'])->name('admin.categories');
     Route::post('/admin/categories/store', [CategoryController::class, 'store'])->name('admin.categories.store');
     Route::delete('/admin/categories/{id}', [CategoryController::class, 'destroy'])->name('admin.categories.destroy');
+
+    Route::get('/admin/sliders', [SliderController::class, 'SliderIndex'])->name('admin.sliders');
+    Route::get('/admin/sliders/create', [SliderController::class, 'create'])->name('admin.sliders.create');
+    Route::post('/admin/sliders/store', [SliderController::class, 'store'])->name('admin.sliders.store');
+    Route::get('/admin/sliders/edit/{slider}', [SliderController::class, 'edit'])->name('admin.sliders.edit');
+    Route::put('/admin/sliders/update/{slider}', [SliderController::class, 'update'])->name('admin.sliders.update');
+    Route::delete('/admin/sliders/{slider}', [SliderController::class, 'destroy'])->name('admin.sliders.destroy');
 
 });
 

@@ -38,6 +38,12 @@
                     </a>
                 </li>
                 <li class="menu-item {{ request()->routeIs('admin.categories') ? 'active' : '' }}">
+                    <a class="menu-link" href="{{ route('admin.sliders') }}"> <i
+                            class="icon material-icons md-shopping_bag"></i>
+                        <span class="text">Sliders</span>
+                    </a>
+                </li>
+                <li class="menu-item {{ request()->routeIs('admin.categories') ? 'active' : '' }}">
                     <a class="menu-link" href="{{ route('admin.categories') }}"> <i
                             class="icon material-icons md-shopping_bag"></i>
                         <span class="text">Categories</span>
