@@ -17,7 +17,7 @@
                     <span class="icon icon-sm rounded-circle bg-warning-light"><i
                             class="text-warning material-icons md-qr_code"></i></span>
                     <div class="text">
-                        <h6 class="mb-1 card-title">Products</h6> <span>9.856</span>
+                        <h6 class="mb-1 card-title">Products</h6> <span>{{$products}}</span>
                     </div>
                 </article>
             </div>

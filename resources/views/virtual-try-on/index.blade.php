@@ -268,7 +268,7 @@
                 }
             });
 
-
+    
 
             stopButton.addEventListener('click', stopCamera);
 
