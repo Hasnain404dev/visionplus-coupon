@@ -9,12 +9,19 @@ use App\Http\Controllers\OrderController;
 use App\Http\Controllers\VirtualTryOnController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\SliderController;
+use App\Http\Controllers\PopupProductController;
+use App\Http\Controllers\FrontendController;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
 Auth::routes();
+
+
+
+Route::get('/', [FrontendController::class, 'index'])->name('frontend.home');
+Route::get('/perchase-guide', [FrontendController::class, 'perchaseGuide'])->name('frontend.perchaseGuide');
 
 /*------------------------------------------
 --------------------------------------------
@@ -60,6 +67,14 @@ Route::middleware(['auth', 'user-access:admin'])->group(function () {
     Route::get('/admin/sliders/edit/{slider}', [SliderController::class, 'edit'])->name('admin.sliders.edit');
     Route::put('/admin/sliders/update/{slider}', [SliderController::class, 'update'])->name('admin.sliders.update');
     Route::delete('/admin/sliders/{slider}', [SliderController::class, 'destroy'])->name('admin.sliders.destroy');
+
+
+    Route::get('/admin/popups', [PopupProductController::class, 'index'])->name('admin.popups');
+    Route::get('/admin/popups/create', [PopupProductController::class, 'create'])->name('admin.popups.create');
+    Route::post('/admin/popups/store', [PopupProductController::class, 'store'])->name('admin.popups.store');
+    Route::get('/admin/popups/{popupProduct}/edit', [PopupProductController::class, 'edit'])->name('popup-products.edit');
+    Route::put('/admin/popups/{popupProduct}', [PopupProductController::class, 'update'])->name('popup-products.update');
+    Route::delete('/admin/popups/{popupProduct}', [PopupProductController::class, 'destroy'])->name('popup-products.destroy');
 
 });
 

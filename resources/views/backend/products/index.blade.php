@@ -34,8 +34,10 @@
                     <form action="{{ route('admin.products') }}" method="GET">
                         <select class="form-select" name="status" onchange="this.form.submit()">
                             <option value="">All Products</option>
-                            <option value="Hot Selling" {{ request('status') == 'Hot Selling' ? 'selected' : '' }}>Hot Selling</option>
+                            <option value="Featured" {{ request('status') == 'Featured' ? 'selected' : '' }}>Featured</option>
+                            <option value="Popular" {{ request('status') == 'Popular' ? 'selected' : '' }}>Popular</option>
                             <option value="New" {{ request('status') == 'New' ? 'selected' : '' }}>New</option>
+
                         </select>
                     </form>
                 </div>

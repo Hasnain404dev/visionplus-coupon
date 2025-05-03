@@ -40,7 +40,7 @@
                                 <div class="col-lg-6 mb-4">
                                     <label class="form-label">Product Discount Price</label>
                                     <input type="number" name="discountprice" class="form-control" id="discountPrice"
-                                        step="0.01" value="{{ $product->discountprice }}" required>
+                                        step="0.01" value="{{ $product->discountprice }}" >
                                 </div>
 
                                 <div class="col-lg-6 mb-4">
@@ -122,8 +122,9 @@
                             <div class="mb-4">
                                 <label class="form-label">Product status</label>
                                 <select name="status" class="form-select">
+                                    <option value="Featured" {{ $product->status == 'Featured' ? 'selected' : '' }}>Featured</option>
+                                    <option value="Popular" {{ $product->status == 'Popular' ? 'selected' : '' }}>Popular</option>
                                     <option value="New" {{ $product->status == 'New' ? 'selected' : '' }}>New</option>
-                                    <option value="Hot Selling" {{ $product->status == 'Hot Selling' ? 'selected' : '' }}>Hot Selling</option>
                                 </select>
                             </div>
                             <div class="mb-4">

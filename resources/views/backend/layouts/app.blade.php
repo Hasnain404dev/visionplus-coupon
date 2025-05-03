@@ -73,6 +73,12 @@
                         <span class="text">Reviews</span>
                     </a>
                 </li>
+                <li class="menu-item {{ request()->routeIs('admin.reviews') ? 'active' : '' }}">
+                    <a class="menu-link" href="{{ route('admin.popups') }}"> <i
+                            class="icon material-icons md-comment"></i>
+                        <span class="text">Popups</span>
+                    </a>
+                </li>
                 {{-- <li class="menu-item">
                     <a class="menu-link" href="page-transactions-1.html"> <i
                             class="icon material-icons md-monetization_on"></i>

@@ -39,7 +39,7 @@
                                 <div class="col-lg-6 mb-4">
                                     <label class="form-label">Product Discount Price</label>
                                     <input type="number" name="discountprice" class="form-control" id="discountPrice"
-                                        step="0.01" required>
+                                        step="0.01" >
                                 </div>
 
                                 <div class="col-lg-6 mb-4">
@@ -88,8 +88,9 @@
                             <div class="mb-4">
                                 <label class="form-label">Product status</label>
                                 <select name="status" class="form-select">
+                                    <option value="Featured">Featured</option>
+                                    <option value="Popular">Popular</option>
                                     <option value="New">New</option>
-                                    <option value="Hot Selling">Hot Selling</option>
                                 </select>
                             </div>
                             <div class="mb-4">
