@@ -19,57 +19,27 @@
     <link rel="shortcut icon" type="image/x-icon" href="frontend/assets/imgs/theme/favicon.svg" />
     <!-- Template CSS -->
     <link rel="stylesheet" href="{{ asset('frontend/assets/css/main.css') }}" />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ asset('frontend/assets/css/custom.css') }}" />
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js" integrity="sha256-2Pmvv0kuTBOenSvLm6bvfBSSHrUJ+3A7x6P5Ebd07/g=" crossorigin="anonymous"></script>
 
 </head>
 
 <body>
     <div id="particles-js"></div>
 
-    <!-- Modal -->
+    <!-- Popup Modal -->
     <div class="modal fade custom-modal" id="onloadModal" tabindex="-1" aria-labelledby="onloadModalLabel"
         aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                <div class="modal-body">
-                    <div class="deal"
-                        style="
-                background-image: url('frontend/assets/imgs/banner/menu-banner-7.png');
-              ">
-                        <div class="deal-top">
-                            <!-- Deal of the Day On -->
-                            <h2 class="text-brand">Screen Glasses</h2>
-                            <h5>Are you spending hours in front of your screens?</h5>
+                <div class="modal-body" id="popup-content">
+                    <!-- Popup content will be loaded here via AJAX -->
+                    <div class="text-center py-4">
+                        <div class="spinner-border" role="status">
+                            <span class="visually-hidden">Loading...</span>
                         </div>
-                        <div class="deal-content">
-                            <!-- <h6 class="product-title"><a href="shop-fullwidth.html">Are you spending hours in front of your screens?</a></h6> -->
-                            <div class="product-price">
-                                <span class="new-price fw-bold">Just 2500 PKR!</span><span
-                                    class="old-price fw-bold">3500/-</span>
-                            </div>
-                        </div>
-
-                        <div class="deal-bottom">
-                            <p>Hurry Up! Offer End In:</p>
-                            <div class="deals-countdown" data-countdown="2026/03/25 00:00:00"></div>
-                            <a href="shop-grid-right.html" class="btn hover-up">Shop Now <i
-                                    class="fi-rs-arrow-right"></i></a>
-                        </div>
-
-                        <!-- <div class="deal-bottom">
-                            <p>Hurry Up! Offer End In:</p>
-                            <div class="deals-countdown" data-countdown="2025/03/25 00:00:00"><span
-                                    class="countdown-section"><span class="countdown-amount hover-up">03</span><span
-                                        class="countdown-period"> days </span></span><span
-                                    class="countdown-section"><span class="countdown-amount hover-up">02</span><span
-                                        class="countdown-period"> hours </span></span><span
-                                    class="countdown-section"><span class="countdown-amount hover-up">43</span><span
-                                        class="countdown-period"> mins </span></span><span
-                                    class="countdown-section"><span class="countdown-amount hover-up">29</span><span
-                                        class="countdown-period"> sec </span></span></div>
-                            <a href="shop-fullwidth.html" class="btn hover-up">Shop Now <i
-                                    class="fi-rs-arrow-right"></i></a>
-                        </div> -->
                     </div>
                 </div>
             </div>
@@ -82,195 +52,11 @@
         <div class="modal-dialog">
             <div class="modal-content">
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                <div class="modal-body">
-                    <div class="row">
-                        <div class="col-md-6 col-sm-12 col-xs-12">
-                            <div class="detail-gallery">
-                                <span class="zoom-icon"><i class="fi-rs-search"></i></span>
-                                <!-- MAIN SLIDES -->
-                                <div class="product-image-slider">
-                                    <figure class="border-radius-10">
-                                        <img src="frontend/assets/imgs/shop/product-16-2.jpg" alt="product image" />
-                                    </figure>
-                                    <figure class="border-radius-10">
-                                        <img src="frontend/assets/imgs/shop/product-16-1.jpg" alt="product image" />
-                                    </figure>
-                                    <figure class="border-radius-10">
-                                        <img src="frontend/assets/imgs/shop/product-16-3.jpg" alt="product image" />
-                                    </figure>
-                                    <figure class="border-radius-10">
-                                        <img src="frontend/assets/imgs/shop/product-16-4.jpg" alt="product image" />
-                                    </figure>
-                                    <figure class="border-radius-10">
-                                        <img src="frontend/assets/imgs/shop/product-16-5.jpg" alt="product image" />
-                                    </figure>
-                                    <figure class="border-radius-10">
-                                        <img src="frontend/assets/imgs/shop/product-16-6.jpg" alt="product image" />
-                                    </figure>
-                                    <figure class="border-radius-10">
-                                        <img src="frontend/assets/imgs/shop/product-16-7.jpg" alt="product image" />
-                                    </figure>
-                                </div>
-                                <!-- THUMBNAILS -->
-                                <div class="slider-nav-thumbnails pl-15 pr-15">
-                                    <div>
-                                        <img src="frontend/assets/imgs/shop/thumbnail-3.jpg" alt="product image" />
-                                    </div>
-                                    <div>
-                                        <img src="frontend/assets/imgs/shop/thumbnail-4.jpg" alt="product image" />
-                                    </div>
-                                    <div>
-                                        <img src="frontend/assets/imgs/shop/thumbnail-5.jpg" alt="product image" />
-                                    </div>
-                                    <div>
-                                        <img src="frontend/assets/imgs/shop/thumbnail-6.jpg" alt="product image" />
-                                    </div>
-                                    <div>
-                                        <img src="frontend/assets/imgs/shop/thumbnail-7.jpg" alt="product image" />
-                                    </div>
-                                    <div>
-                                        <img src="frontend/assets/imgs/shop/thumbnail-8.jpg" alt="product image" />
-                                    </div>
-                                    <div>
-                                        <img src="frontend/assets/imgs/shop/thumbnail-9.jpg" alt="product image" />
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- End Gallery -->
-                            <div class="social-icons single-share">
-                                <ul class="text-grey-5 d-inline-block">
-                                    <li><strong class="mr-10">Share this:</strong></li>
-                                    <li class="social-facebook">
-                                        <a href="#"><img
-                                                src="frontend/assets/imgs/theme/icons/icon-facebook.svg"
-                                                alt="" /></a>
-                                    </li>
-                                    <li class="social-twitter">
-                                        <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-twitter.svg"
-                                                alt="" /></a>
-                                    </li>
-                                    <li class="social-instagram">
-                                        <a href="#"><img
-                                                src="frontend/assets/imgs/theme/icons/icon-instagram.svg"
-                                                alt="" /></a>
-                                    </li>
-                                    <li class="social-linkedin">
-                                        <a href="#"><img
-                                                src="frontend/assets/imgs/theme/icons/icon-pinterest.svg"
-                                                alt="" /></a>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="col-md-6 col-sm-12 col-xs-12">
-                            <div class="detail-info">
-                                <h3 class="title-detail mt-30">
-                                    Colorful Pattern Shirts HD450
-                                </h3>
-                                <!-- <div class="product-detail-rating">
-                                    <div class="pro-details-brand">
-                                        <span> Brands: <a href="shop-grid-right.html">Bootstrap</a></span>
-                                    </div>
-                                    <div class="product-rate-cover text-end">
-                                        <div class="product-rate d-inline-block">
-                                            <div class="product-rating" style="width:90%">
-                                            </div>
-                                        </div>
-                                        <span class="font-small ml-5 text-muted"> (25 reviews)</span>
-                                    </div>
-                                </div> -->
-                                <div class="clearfix product-price-cover">
-                                    <div class="product-price primary-color float-left">
-                                        <ins><span class="text-brand">Rs $120.00</span></ins>
-                                        <ins><span class="old-price font-md ml-15">$200.00</span></ins>
-                                        <span class="save-price font-md color3 ml-15">25% Off</span>
-                                    </div>
-                                </div>
-                                <div class="bt-1 border-color-1 mt-15 mb-15"></div>
-                                <div class="short-desc mb-30">
-                                    <p class="font-sm">
-                                        Lorem ipsum dolor, sit amet consectetur adipisicing elit.
-                                        Aliquam rem officia, corrupti reiciendis minima nisi
-                                        modi,!
-                                    </p>
-                                </div>
-
-                                <div class="attr-detail attr-color mb-15">
-                                    <strong class="mr-10">Color</strong>
-                                    <ul class="list-filter color-filter">
-                                        <li>
-                                            <a href="#" data-color="Red"><span
-                                                    class="product-color-red"></span></a>
-                                        </li>
-                                        <li>
-                                            <a href="#" data-color="Yellow"><span
-                                                    class="product-color-yellow"></span></a>
-                                        </li>
-                                        <li class="active">
-                                            <a href="#" data-color="White"><span
-                                                    class="product-color-white"></span></a>
-                                        </li>
-                                        <li>
-                                            <a href="#" data-color="Orange"><span
-                                                    class="product-color-orange"></span></a>
-                                        </li>
-                                        <li>
-                                            <a href="#" data-color="Cyan"><span
-                                                    class="product-color-cyan"></span></a>
-                                        </li>
-                                        <li>
-                                            <a href="#" data-color="Green"><span
-                                                    class="product-color-green"></span></a>
-                                        </li>
-                                        <li>
-                                            <a href="#" data-color="Purple"><span
-                                                    class="product-color-purple"></span></a>
-                                        </li>
-                                    </ul>
-                                </div>
-                                <!-- <div class="attr-detail attr-size">
-                                    <strong class="mr-10">Size</strong>
-                                    <ul class="list-filter size-filter font-small">
-                                        <li><a href="#">S</a></li>
-                                        <li class="active"><a href="#">M</a></li>
-                                        <li><a href="#">L</a></li>
-                                        <li><a href="#">XL</a></li>
-                                        <li><a href="#">XXL</a></li>
-                                    </ul>
-                                </div> -->
-                                <div class="bt-1 border-color-1 mt-30 mb-30"></div>
-                                <div class="detail-extralink">
-                                    <div class="detail-qty border radius">
-                                        <a href="#" class="qty-down"><i class="fi-rs-angle-small-down"></i></a>
-                                        <span class="qty-val">1</span>
-                                        <a href="#" class="qty-up"><i class="fi-rs-angle-small-up"></i></a>
-                                    </div>
-                                    <div class="product-extra-link2">
-                                        <button type="submit" class="button button-add-to-cart">
-                                            Add to cart
-                                        </button>
-                                        <a aria-label="Add To Wishlist" class="action-btn hover-up"
-                                            href="shop-wishlist.html"><i class="fi-rs-heart"></i></a>
-                                        <!-- <a aria-label="Compare" class="action-btn hover-up" href="shop-compare.html"><i
-                                                class="fi-rs-shuffle"></i></a> -->
-                                    </div>
-                                    <div class="selec-btns" style="display: flex; gap: 10px; flex-wrap: wrap">
-                                        <a class="select-lens" href="prescription.html">Select Lens</a>
-                                        <a class="select-lens"
-                                            href="https://wa.me/923391339339?text=Hi%20Vision%20Plus%20Optical,%20I%20want%20to%20place%20an%20order.%20Please%20assist%20me.">Order
-                                            On WhatsApp</a>
-                                    </div>
-                                </div>
-                                <ul class="product-meta font-xs color-grey mt-50">
-                                    <li class="mb-5">SKU: <a href="#">FWM15VKT</a></li>
-                                    <!-- <li class="mb-5">Tags: <a href="#" rel="tag">Cloth</a>, <a href="#"
-                                            rel="tag">Women</a>, <a href="#" rel="tag">Dress</a> </li> -->
-                                    <li>
-                                        Availability:<span class="in-stock text-success ml-5">8 Items In Stock</span>
-                                    </li>
-                                </ul>
-                            </div>
-                            <!-- Detail Info -->
+                <div class="modal-body" id="quickview-content">
+                    <!-- Content will be loaded here via AJAX -->
+                    <div class="text-center py-5">
+                        <div class="spinner-border" role="status">
+                            <span class="visually-hidden">Loading...</span>
                         </div>
                     </div>
                 </div>
@@ -329,7 +115,7 @@
                                     <ul class="language-dropdown">
                                         <li>
                                             <a href="#" onclick="setLanguage('ur')" style="font-size: larger">
-                                                <img src="frontend/assets/imgs/theme/flag-fr.png"
+                                                <img src="{{ asset('frontend/assets/imgs/theme/flag-fr.png') }}"
                                                     alt="PAKISTAN dropdown image" />
                                                 اردو
                                             </a>
@@ -383,83 +169,110 @@
             <div class="container">
                 <div class="header-wrap">
                     <div class="logo logo-width-1">
-                        <a href="{{ route('frontend.home') }}"><img src="frontend/assets/imgs/theme/logo.svg"
+                        <a href="{{ route('frontend.home') }}"><img src="{{ asset('frontend/assets/imgs/theme/logo.svg') }}"
                                 alt="logo" /></a>
 
                     </div>
                     <div class="header-right">
                         <div class="search-style-2">
-                            <form action="#">
-                                <select class="select-active">
-                                    <option>All Categories</option>
-                                    <option>Women's</option>
-                                    <option>Men's</option>
-                                    <option>Cellphones</option>
-                                    <option>Computer</option>
-                                    <option>Electronics</option>
-                                    <option>Accessories</option>
-                                    <option>Home & Garden</option>
-                                    <option>Luggage</option>
-                                    <option>Shoes</option>
-                                    <option>Mother & Kids</option>
+                            <form action="{{ route('frontend.search') }}" method="GET">
+                                <select class="select-active" name="category">
+                                    <option value="">All Categories</option>
+                                    @foreach (\App\Models\Category::all() as $category)
+                                        <option value="{{ $category->id }}">{{ $category->name }}</option>
+                                    @endforeach
                                 </select>
-                                <input type="text" placeholder="Search for items..." />
+                                <input type="text" name="query" placeholder="Search for products..." />
+                                <button type="submit" class="d-none">Search</button>
                             </form>
                         </div>
                         <div class="header-action-right">
                             <div class="header-action-2">
                                 <div class="header-action-icon-2">
-                                    <a href="shop-wishlist.html">
-                                        <img class="svgInject" alt="Evara"
-                                            src="frontend/assets/imgs/theme/icons/icon-heart.svg" />
-                                        <span class="pro-count blue">4</span>
+                                    <a href="{{ route('frontend.wishList') }}">
+                                        <img class="svgInject" alt="Wishlist"
+                                            src="{{ asset('frontend/assets/imgs/theme/icons/icon-heart.svg') }}" />
+                                        <span class="pro-count blue wishlist-count">
+                                            @if (auth()->check())
+                                                {{ \App\Models\Wishlist::where('user_id', auth()->id())->count() }}
+                                            @else
+                                                {{ \App\Models\Wishlist::where('session_id', session()->getId())->count() }}
+                                            @endif
+                                        </span>
                                     </a>
                                 </div>
                                 <div class="header-action-icon-2">
-                                    <a class="mini-cart-icon" href="shop-cart.html">
-                                        <img alt="Evara" src="frontend/assets/imgs/theme/icons/icon-cart.svg" />
-                                        <span class="pro-count blue">2</span>
+                                    <a class="mini-cart-icon" href="{{ route('frontend.cart') }}">
+                                        <img alt="Evara"
+                                            src="{{ asset('frontend/assets/imgs/theme/icons/icon-cart.svg') }}" />
+                                        <span class="pro-count blue cart-count">
+                                            @if (auth()->check())
+                                                {{ \App\Models\Cart::where('user_id', auth()->id())->sum('quantity') }}
+                                            @else
+                                                {{ \App\Models\Cart::where('session_id', session()->getId())->sum('quantity') }}
+                                            @endif
+                                        </span>
                                     </a>
                                     <div class="cart-dropdown-wrap cart-dropdown-hm2">
                                         <ul>
-                                            <li>
-                                                <div class="shopping-cart-img">
-                                                    <a href="shop-product-full.html"><img alt="Evara"
-                                                            src="frontend/assets/imgs/shop/thumbnail-3.jpg" /></a>
-                                                </div>
-                                                <div class="shopping-cart-title">
-                                                    <h4>
-                                                        <a href="shop-product-full.html">Daisy Casual Bag</a>
-                                                    </h4>
-                                                    <h4><span>1 × </span>$800.00</h4>
-                                                </div>
-                                                <div class="shopping-cart-delete">
-                                                    <a href="#"><i class="fi-rs-cross-small"></i></a>
-                                                </div>
-                                            </li>
-                                            <li>
-                                                <div class="shopping-cart-img">
-                                                    <a href="shop-product-full.html"><img alt="Evara"
-                                                            src="frontend/assets/imgs/shop/thumbnail-2.jpg" /></a>
-                                                </div>
-                                                <div class="shopping-cart-title">
-                                                    <h4>
-                                                        <a href="shop-product-full.html">Corduroy Shirts</a>
-                                                    </h4>
-                                                    <h4><span>1 × </span>$3200.00</h4>
-                                                </div>
-                                                <div class="shopping-cart-delete">
-                                                    <a href="#"><i class="fi-rs-cross-small"></i></a>
-                                                </div>
-                                            </li>
+                                            @php
+                                                if (auth()->check()) {
+                                                    $cartItems = \App\Models\Cart::where('user_id', auth()->id())
+                                                        ->with('product')
+                                                        ->take(2)
+                                                        ->get();
+                                                } else {
+                                                    $cartItems = \App\Models\Cart::where(
+                                                        'session_id',
+                                                        session()->getId(),
+                                                    )
+                                                        ->with('product')
+                                                        ->take(2)
+                                                        ->get();
+                                                }
+
+                                                $cartTotal = 0;
+                                            @endphp
+
+                                            @forelse($cartItems as $item)
+                                                @php $cartTotal += $item->total_price; @endphp
+                                                <li>
+                                                    <div class="shopping-cart-img">
+                                                        <a
+                                                            href="{{ route('frontend.productDetail', $item->product) }}">
+                                                            <img alt="{{ $item->product->name }}"
+                                                                src="{{ asset('uploads/products/' . $item->product->main_image) }}" />
+                                                        </a>
+                                                    </div>
+                                                    <div class="shopping-cart-title">
+                                                        <h4>
+                                                            <a
+                                                                href="{{ route('frontend.productDetail', $item->product) }}">{{ Str::limit($item->product->name, 20) }}</a>
+                                                        </h4>
+                                                        <h4><span>{{ $item->quantity }} × </span>Rs.
+                                                            {{ number_format($item->product->price, 2) }}</h4>
+                                                    </div>
+                                                    <div class="shopping-cart-delete">
+                                                        <a href="#" class="remove-from-cart-header"
+                                                            data-id="{{ $item->id }}"><i
+                                                                class="fi-rs-cross-small"></i></a>
+                                                    </div>
+                                                </li>
+                                            @empty
+                                                <li>
+                                                    <div class="text-center p-2">
+                                                        Your cart is empty
+                                                    </div>
+                                                </li>
+                                            @endforelse
                                         </ul>
                                         <div class="shopping-cart-footer">
                                             <div class="shopping-cart-total">
-                                                <h4>Total <span>$4000.00</span></h4>
+                                                <h4>Total <span>Rs. {{ number_format($cartTotal, 2) }}</span></h4>
                                             </div>
                                             <div class="shopping-cart-button">
-                                                <a href="shop-cart.html" class="outline">View cart</a>
-                                                <a href="shop-checkout.html">Checkout</a>
+                                                <a href="{{ route('frontend.cart') }}" class="outline">View cart</a>
+                                                <a href="{{ route('frontend.checkout') }}">Checkout</a>
                                             </div>
                                         </div>
                                     </div>
@@ -474,7 +287,7 @@
             <div class="container">
                 <div class="header-wrap header-space-between position-relative">
                     <div class="logo logo-width-1 d-block d-lg-none">
-                        <a href="index.html"><img src="frontend/assets/imgs/theme/logo.svg" alt="logo" /></a>
+                        <a href="index.html"><img src="{{ asset('frontend/assets/imgs/theme/logo.svg') }}" alt="logo" /></a>
                     </div>
                     <div class="header-nav d-none d-lg-flex">
                         <div class="main-categori-wrap d-none d-lg-block">
@@ -568,7 +381,7 @@
                                             <li class="sub-mega-menu sub-mega-menu-width-34">
                                                 <div class="menu-banner-wrap">
                                                     <a href="shop-product-full.html"><img
-                                                            src="frontend/assets/imgs/banner/menu-banner.jpg"
+                                                            src="{{ asset('frontend/assets/imgs/banner/menu-banner.jpg') }}"
                                                             alt="Evara" /></a>
                                                     <div class="menu-banner-content">
                                                         <h4>Hot deals</h4>
@@ -594,7 +407,7 @@
                                             <li class="sub-mega-menu sub-mega-menu-width-34">
                                                 <div class="menu-banner-wrap">
                                                     <a href="shop-product-full.html"><img
-                                                            src="frontend/assets/imgs/banner/menu-banner.jpg"
+                                                            src="{{ asset('frontend/assets/imgs/banner/menu-banner.jpg') }}"
                                                             alt="Evara" /></a>
                                                     <div class="menu-banner-content">
                                                         <h4>Hot deals</h4>
@@ -670,7 +483,7 @@
                                             <li class="sub-mega-menu sub-mega-menu-width-34">
                                                 <div class="menu-banner-wrap">
                                                     <a href="shop-product-full.html"><img
-                                                            src="frontend/assets/imgs/banner/menu-banner.jpg"
+                                                            src="{{ asset('frontend/assets/imgs/banner/menu-banner.jpg') }}"
                                                             alt="Evara" /></a>
                                                     <div class="menu-banner-content">
                                                         <h4>Hot deals</h4>
@@ -696,7 +509,7 @@
                                             <li class="sub-mega-menu sub-mega-menu-width-34">
                                                 <div class="menu-banner-wrap">
                                                     <a href="shop-product-full.html"><img
-                                                            src="frontend/assets/imgs/banner/menu-banner.jpg"
+                                                            src="{{ asset('frontend/assets/imgs/banner/menu-banner.jpg') }}"
                                                             alt="Evara" /></a>
                                                     <div class="menu-banner-content">
                                                         <h4>Hot deals</h4>
@@ -769,7 +582,7 @@
                                             <li class="sub-mega-menu sub-mega-menu-width-34">
                                                 <div class="menu-banner-wrap">
                                                     <a href="shop-product-full.html"><img
-                                                            src="frontend/assets/imgs/banner/menu-banner.jpg"
+                                                            src="{{ asset('frontend/assets/imgs/banner/menu-banner.jpg') }}"
                                                             alt="Evara" /></a>
                                                     <div class="menu-banner-content">
                                                         <h4>Hot deals</h4>
@@ -795,7 +608,7 @@
                                             <li class="sub-mega-menu sub-mega-menu-width-34">
                                                 <div class="menu-banner-wrap">
                                                     <a href="shop-product-full.html"><img
-                                                            src="frontend/assets/imgs/banner/menu-banner.jpg"
+                                                            src="{{ asset('frontend/assets/imgs/banner/menu-banner.jpg') }}"
                                                             alt="Evara" /></a>
                                                     <div class="menu-banner-content">
                                                         <h4>Hot deals</h4>
@@ -843,13 +656,13 @@
                         <div class="header-action-2">
                             <div class="header-action-icon-2">
                                 <a href="shop-wishlist.html">
-                                    <img alt="Evara" src="frontend/assets/imgs/theme/icons/icon-heart.svg" />
+                                    <img alt="Evara" src="{{ asset('frontend/assets/imgs/theme/icons/icon-heart.svg') }}" />
                                     <span class="pro-count white">4</span>
                                 </a>
                             </div>
                             <div class="header-action-icon-2">
                                 <a class="mini-cart-icon" href="shop-cart.html">
-                                    <img alt="Evara" src="frontend/assets/imgs/theme/icons/icon-cart.svg" />
+                                    <img alt="Evara" src="{{ asset('frontend/assets/imgs/theme/icons/icon-cart.svg') }}" />
                                     <span class="pro-count white">2</span>
                                 </a>
                                 <div class="cart-dropdown-wrap cart-dropdown-hm2">
@@ -857,7 +670,7 @@
                                         <li>
                                             <div class="shopping-cart-img">
                                                 <a href="shop-product-full.html"><img alt="Evara"
-                                                        src="frontend/assets/imgs/shop/thumbnail-3.jpg" /></a>
+                                                        src="{{ asset('frontend/assets/imgs/shop/thumbnail-3.jpg') }}" /></a>
                                             </div>
                                             <div class="shopping-cart-title">
                                                 <h4>
@@ -872,7 +685,7 @@
                                         <li>
                                             <div class="shopping-cart-img">
                                                 <a href="shop-product-full.html"><img alt="Evara"
-                                                        src="frontend/assets/imgs/shop/thumbnail-4.jpg" /></a>
+                                                        src="{{ asset('frontend/assets/imgs/shop/thumbnail-4.jpg') }}" /></a>
                                             </div>
                                             <div class="shopping-cart-title">
                                                 <h4>
@@ -913,7 +726,7 @@
         <div class="mobile-header-wrapper-inner">
             <div class="mobile-header-top">
                 <div class="mobile-header-logo">
-                    <a href="index.html"><img src="frontend/assets/imgs/theme/logo.svg" alt="logo" /></a>
+                    <a href="index.html"><img src="{{ asset('frontend/assets/imgs/theme/logo.svg') }}" alt="logo" /></a>
                 </div>
                 <div class="mobile-menu-close close-style-wrap close-style-position-inherit">
                     <button class="close-style search-close">
@@ -1100,14 +913,14 @@
                 </div>
                 <div class="mobile-social-icon">
                     <h5 class="mb-15 text-grey-4">Follow Us</h5>
-                    <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-facebook.svg"
+                    <a href="#"><img src="{{ asset('frontend/assets/imgs/theme/icons/icon-facebook.svg') }}"
                             alt="" /></a>
                     <!-- <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-twitter.svg" alt=""></a> -->
-                    <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-instagram.svg"
+                    <a href="#"><img src="{{ asset('frontend/assets/imgs/theme/icons/icon-instagram.svg') }}"
                             alt="" /></a>
-                    <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-pinterest.svg"
+                    <a href="#"><img src="{{ asset('frontend/assets/imgs/theme/icons/icon-pinterest.svg') }}"
                             alt="" /></a>
-                    <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-youtube.svg"
+                    <a href="#"><img src="{{ asset('frontend/assets/imgs/theme/icons/icon-youtube.svg') }}"
                             alt="" /></a>
                 </div>
             </div>
@@ -1124,7 +937,7 @@
                     <div class="col-lg-7 mb-md-3 mb-lg-0">
                         <div class="row align-items-center">
                             <div class="col flex-horizontal-center">
-                                <img class="icon-email" src="frontend/assets/imgs/theme/icons/icon-email.svg"
+                                <img class="icon-email" src="{{ asset('frontend/assets/imgs/theme/icons/icon-email.svg') }}"
                                     alt="" />
                                 <h4 class="font-size-20 mb-0 ml-3">Update me Shayan</h4>
                             </div>
@@ -1156,7 +969,7 @@
                     <div class="col-lg-4 col-md-6">
                         <div class="widget-about font-md mb-md-5 mb-lg-0">
                             <div class="logo logo-width-1 wow fadeIn animated">
-                                <a href="index.html"><img src="frontend/assets/imgs/theme/logo.svg"
+                                <a href="index.html"><img src="{{ asset('frontend/assets/imgs/theme/logo.svg') }}"
                                         alt="logo" /></a>
                             </div>
                             <h5 class="mt-20 mb-10 fw-600 text-grey-4 wow fadeIn animated">
@@ -1176,14 +989,15 @@
                             </h5>
                             <div class="mobile-social-icon wow fadeIn animated mb-sm-5 mb-md-0">
                                 <a href="https://www.facebook.com/VisionPlusOpticianPK"><img
-                                        src="frontend/assets/imgs/theme/icons/icon-facebook.svg"
+                                        src="{{ asset('frontend/assets/imgs/theme/icons/icon-facebook.svg') }}"
                                         alt="Facebook logo" /></a>
                                 <!-- <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-twitter.svg" alt=""></a> -->
                                 <a href="https://www.instagram.com/visionplusopticianspk/"><img
-                                        src="frontend/assets/imgs/theme/icons/icon-instagram.svg"
+                                        src="{{ asset('frontend/assets/imgs/theme/icons/icon-instagram.svg') }}"
                                         alt="" /></a>
                                 <a href="https://www.youtube.com/@VisionPlusOptician"><img
-                                        src="frontend/assets/imgs/theme/icons/icon-youtube.svg" alt="" /></a>
+                                        src="{{ asset('frontend/assets/imgs/theme/icons/icon-youtube.svg') }}"
+                                        alt="" /></a>
                             </div>
                         </div>
                     </div>
@@ -1191,10 +1005,10 @@
                         <h5 class="widget-title wow fadeIn animated">About</h5>
                         <ul class="footer-list wow fadeIn animated mb-sm-5 mb-md-0">
                             <li><a href="page-about.html">About Us</a></li>
-                            <li><a href="page-contact.html">Our Location</a></li>
+                            <li><a href="{{ route('frontend.contactUs') }}">Our Location</a></li>
                             <li><a href="page-privacy-policy.html">Privacy Policy</a></li>
                             <li><a href="page-terms.html">Terms &amp; Conditions</a></li>
-                            <li><a href="page-contact.html">Contact Us</a></li>
+                            <li><a href="{{ route('frontend.contactUs') }}">Contact Us</a></li>
                             <li>
                                 <a href="https://wa.me/923391339339?text=Hi%20Vision%20Plus%20Optical,%20I%20need%20assistance%20regarding%20my%20order,%20shipping,%20or%20product%20information.%20Please%20help%20me. "
                                     target="_blank">Support Center</a>
@@ -1204,9 +1018,9 @@
                     <div class="col-lg-2 col-md-3">
                         <h5 class="widget-title wow fadeIn animated">My Account</h5>
                         <ul class="footer-list wow fadeIn animated">
-                            <li><a href="page-login-register.html">Sign In</a></li>
+                            <li><a href="{{ route('login') }}">Sign In</a></li>
                             <li><a href="shop-cart.html">View Cart</a></li>
-                            <li><a href="shop-wishlist.html">My Wishlist</a></li>
+                            <li><a href="{{ route('frontend.wishList') }}">My Wishlist</a></li>
                             <li><a href="page-purchase-guide.html">Help</a></li>
                             <li><a href="page-contact.html">Our Outlets</a></li>
                         </ul>
@@ -1233,8 +1047,8 @@
                                 <p class="mb-20 wow fadeIn animated">
                                     Secured Payment Gateways
                                 </p>
-                                <img class="wow fadeIn animated" src="frontend/assets/imgs/theme/payment-method.png"
-                                    alt="" />
+                                <img class="wow fadeIn animated"
+                                    src="{{ asset('frontend/assets/imgs/theme/payment-method.png') }}" alt="" />
                             </div>
                         </div>
                     </div>
@@ -1298,31 +1112,32 @@
 
 
     <!-- Vendor JS-->
- <!-- Vendor JS -->
-<script src="{{ asset('frontend/assets/js/vendor/modernizr-3.6.0.min.js') }}"></script>
-<script src="{{ asset('frontend/assets/js/vendor/jquery-3.6.0.min.js') }}"></script>
-<script src="{{ asset('frontend/assets/js/vendor/jquery-migrate-3.3.0.min.js') }}"></script>
-<script src="{{ asset('frontend/assets/js/vendor/bootstrap.bundle.min.js') }}"></script>
-<script src="{{ asset('frontend/assets/js/plugins/slick.js') }}"></script>
-<script src="{{ asset('frontend/assets/js/plugins/jquery.syotimer.min.js') }}"></script>
-<script src="{{ asset('frontend/assets/js/plugins/wow.js') }}"></script>
-<script src="{{ asset('frontend/assets/js/plugins/jquery-ui.js') }}"></script>
-<script src="{{ asset('frontend/assets/js/plugins/perfect-scrollbar.js') }}"></script>
-<script src="{{ asset('frontend/assets/js/plugins/magnific-popup.js') }}"></script>
-<script src="{{ asset('frontend/assets/js/plugins/select2.min.js') }}"></script>
-<script src="{{ asset('frontend/assets/js/plugins/waypoints.js') }}"></script>
-<script src="{{ asset('frontend/assets/js/plugins/counterup.js') }}"></script>
-<script src="{{ asset('frontend/assets/js/plugins/jquery.countdown.min.js') }}"></script>
-<script src="{{ asset('frontend/assets/js/plugins/images-loaded.js') }}"></script>
-<script src="{{ asset('frontend/assets/js/plugins/isotope.js') }}"></script>
-<script src="{{ asset('frontend/assets/js/plugins/scrollup.js') }}"></script>
-<script src="{{ asset('frontend/assets/js/plugins/jquery.vticker-min.js') }}"></script>
-<script src="{{ asset('frontend/assets/js/plugins/jquery.theia.sticky.js') }}"></script>
-<script src="{{ asset('frontend/assets/js/plugins/jquery.elevatezoom.js') }}"></script>
+    <!-- Vendor JS -->
+    <script src="{{ asset('frontend/assets/js/vendor/modernizr-3.6.0.min.js') }}"></script>
+    <script src="{{ asset('frontend/assets/js/vendor/jquery-3.6.0.min.js') }}"></script>
+    <script src="{{ asset('frontend/assets/js/vendor/jquery-migrate-3.3.0.min.js') }}"></script>
+    <script src="{{ asset('frontend/assets/js/vendor/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ asset('frontend/assets/js/plugins/slick.js') }}"></script>
+    <script src="{{ asset('frontend/assets/js/plugins/jquery.syotimer.min.js') }}"></script>
+    <script src="{{ asset('frontend/assets/js/plugins/wow.js') }}"></script>
+    <script src="{{ asset('frontend/assets/js/plugins/jquery-ui.js') }}"></script>
+    <script src="{{ asset('frontend/assets/js/plugins/perfect-scrollbar.js') }}"></script>
+    <script src="{{ asset('frontend/assets/js/plugins/magnific-popup.js') }}"></script>
+    <script src="{{ asset('frontend/assets/js/plugins/select2.min.js') }}"></script>
+    <script src="{{ asset('frontend/assets/js/plugins/waypoints.js') }}"></script>
+    <script src="{{ asset('frontend/assets/js/plugins/counterup.js') }}"></script>
+    <script src="{{ asset('frontend/assets/js/plugins/jquery.countdown.min.js') }}"></script>
+    <script src="{{ asset('frontend/assets/js/plugins/images-loaded.js') }}"></script>
+    <script src="{{ asset('frontend/assets/js/plugins/isotope.js') }}"></script>
+    <script src="{{ asset('frontend/assets/js/plugins/scrollup.js') }}"></script>
+    <script src="{{ asset('frontend/assets/js/plugins/jquery.vticker-min.js') }}"></script>
+    <script src="{{ asset('frontend/assets/js/plugins/jquery.theia.sticky.js') }}"></script>
+    <script src="{{ asset('frontend/assets/js/plugins/jquery.elevatezoom.js') }}"></script>
 
-<!-- Template JS -->
-<script src="{{ asset('frontend/assets/js/main.js') }}?v=3.4"></script>
-<script src="{{ asset('frontend/assets/js/shop.js') }}?v=3.4"></script>
+    <!-- Template JS -->
+    <script src="{{ asset('frontend/assets/js/main.js') }}?v=3.4"></script>
+    <script src="{{ asset('frontend/assets/js/shop.js') }}?v=3.4"></script>
+    <script src="{{ asset('frontend/assets/js/custom.js') }}?v=1.0"></script>
 
 
     <!-- Start language button  -->
@@ -1500,6 +1315,44 @@
         setInterval(showSalePopup, Math.floor(Math.random() * 10000) + 5000);
     </script>
     <!--Live sales notification  End-->
+
+    <script>
+        $(document).ready(function() {
+            // Remove item from cart in header
+            $('.remove-from-cart-header').on('click', function(e) {
+                e.preventDefault();
+                const itemId = $(this).data('id');
+
+                $.ajax({
+                    url: '{{ route('frontend.removeCartItem') }}',
+                    type: 'POST',
+                    data: {
+                        id: itemId,
+                        _token: '{{ csrf_token() }}'
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            // Reload the page to update cart
+                            location.reload();
+                        } else {
+                            toastr.error(response.message);
+                        }
+                    },
+                    error: function() {
+                        toastr.error('Error removing item from cart');
+                    }
+                });
+            });
+        });
+    </script>
+    <!-- Add these before your script -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+    @stack('scripts')
 </body>
 
 </html>
+
+

@@ -1,4 +1,4 @@
-@extends('backend.layouts.app')
+@extends('frontend.layouts.app')
 
 @section('content')
     <div class="container">
@@ -9,11 +9,11 @@
                         <h3>Virtual Try-On: {{ $product->name }}</h3>
                     </div>
                     <div class="card-body">
-                        <div class="try-on-container" style="position: relative; width: 640px; margin: 0 auto;">
+                        <div class="try-on-container position-relative mx-auto" style="width: 640px; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.1);">
                             <video id="video" width="640" height="480" autoplay playsinline
-                                style="transform: scaleX(-1);"></video>
+                                style="transform: scaleX(-1); display: block;"></video>
                             <canvas id="canvas" width="640" height="480"
-                                style="position: absolute; top: 0; left: 0; transform: scaleX(-1);"></canvas>
+                                style="position: absolute; top: 0; left: 0; transform: scaleX(-1); pointer-events: none;"></canvas>
                         </div>
 
                         <!-- Size Controls -->
@@ -21,17 +21,20 @@
                             <div class="row">
                                 <div class="col-md-4">
                                     <label class="form-label">Frame Width</label>
-                                    <input type="range" class="form-range" id="widthControl" min="0.5" max="1.5" step="0.01" value="1.0">
+                                    <input type="range" class="form-range" id="widthControl" min="0.5" max="1.5"
+                                        step="0.01" value="1.0">
                                     <span id="widthValue">100%</span> of face width
                                 </div>
                                 <div class="col-md-4">
                                     <label class="form-label">Frame Height</label>
-                                    <input type="range" class="form-range" id="heightControl" min="0.5" max="1.2" step="0.01" value="0.82">
+                                    <input type="range" class="form-range" id="heightControl" min="0.5"
+                                        max="1.2" step="0.01" value="0.82">
                                     <span id="heightValue">82%</span> of face height
                                 </div>
                                 <div class="col-md-4">
                                     <label class="form-label">Vertical Position</label>
-                                    <input type="range" class="form-range" id="positionControl" min="0.05" max="0.3" step="0.01" value="0.10">
+                                    <input type="range" class="form-range" id="positionControl" min="0.05"
+                                        max="0.3" step="0.01" value="0.10">
                                     <span id="positionValue">10%</span> adjustment
                                 </div>
                             </div>
@@ -60,7 +63,9 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.11.0/dist/tf.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/face-landmarks-detection@0.0.1/dist/face-landmarks-detection.js"></script>
+    <script
+        src="https://cdn.jsdelivr.net/npm/@tensorflow-models/face-landmarks-detection@0.0.1/dist/face-landmarks-detection.js">
+    </script>
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
@@ -82,8 +87,8 @@
             const glasses = new Image();
 
             // Configuration with your requested defaults
-            let widthPercent = 1.0;    // 100% of face width
-            let heightPercent = 0.82;  // 82% of face height
+            let widthPercent = 1.0; // 100% of face width
+            let heightPercent = 0.82; // 82% of face height
             let verticalOffset = 0.10; // 10% adjustment
 
             // Show loading message initially
@@ -116,7 +121,8 @@
 
             document.getElementById('positionControl').addEventListener('input', function(e) {
                 verticalOffset = parseFloat(e.target.value);
-                document.getElementById('positionValue').textContent = Math.round(verticalOffset * 100) + '%';
+                document.getElementById('positionValue').textContent = Math.round(verticalOffset * 100) +
+                    '%';
             });
 
             async function setupCamera() {
@@ -144,7 +150,8 @@
                     });
                 } catch (error) {
                     console.error('Error accessing camera:', error);
-                    showError('Failed to access camera. Please ensure camera permissions are granted. ' + error.message);
+                    showError('Failed to access camera. Please ensure camera permissions are granted. ' + error
+                        .message);
                     throw error;
                 }
             }
@@ -268,7 +275,7 @@
                 }
             });
 
-    
+
 
             stopButton.addEventListener('click', stopCamera);
 

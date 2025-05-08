@@ -10,12 +10,35 @@ class PopupProductController extends Controller
 {
     public function getActivePopup()
     {
-        $popupProduct = PopupProduct::where('is_active', true)
-            ->where('offer_ends_at', '>', now())
-            ->orderBy('created_at', 'desc')
-            ->first();
+        try {
+            $popupProduct = PopupProduct::where('is_active', 1)
+                ->where('offer_ends_at', '>', now())
+                ->orderBy('created_at', 'desc')
+                ->first();
 
-        return response()->json($popupProduct);
+            if ($popupProduct) {
+                return response()->json([
+                    'success' => true,
+                    'popup' => [
+                        'id' => $popupProduct->id,
+                        'title' => $popupProduct->title,
+                        'description' => $popupProduct->description,
+                        'new_price' => $popupProduct->new_price,
+                        'old_price' => $popupProduct->old_price,
+                        'image_path' => $popupProduct->image_path,
+                        'image_url' => asset($popupProduct->image_path),
+                        'offer_link' => $popupProduct->offer_link,
+                        'offer_ends_at' => $popupProduct->offer_ends_at->format('Y/m/d H:i:s'),
+                        'formatted_new_price' => $popupProduct->formatted_new_price,
+                        'formatted_old_price' => $popupProduct->formatted_old_price,
+                    ]
+                ]);
+            }
+
+            return response()->json(['success' => false, 'message' => 'No active popup found']);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'error' => 'Server error', 'message' => $e->getMessage()], 500);
+        }
     }
 
     // Admin methods
@@ -71,7 +94,7 @@ class PopupProductController extends Controller
                 'image_path' => 'popups/' . $imageName,
                 'offer_link' => $validated['offer_link'],
                 'offer_ends_at' => $validated['offer_ends_at'],
-                'is_active' => $request->has('is_active'),
+                'is_active' => $request->has('is_active') ? 1 : 0,
             ]);
 
             return redirect()->route('admin.popups')->with('success', 'Popup created successfully!');
@@ -107,7 +130,7 @@ class PopupProductController extends Controller
             }
 
             $popupProduct->update(array_merge($validated, [
-                'is_active' => $request->has('is_active'),
+                'is_active' => $request->has('is_active') ? 1 : 0,
             ]));
 
             return redirect()->route('admin.popups')->with('success', 'Popup updated successfully!');

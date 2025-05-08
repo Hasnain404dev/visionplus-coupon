@@ -1,0 +1,75 @@
+/* Color button styles */
+.color-button {
+    padding: 5px 10px;
+    border-radius: 4px;
+    margin-right: 5px;
+    margin-bottom: 5px;
+    transition: all 0.3s;
+}
+
+.color-button.active {
+    transform: scale(1.1);
+    box-shadow: 0 0 5px rgba(0,0,0,0.3);
+}
+
+/* Color-specific background colors */
+.color-button[data-color="Red"] {
+    background-color: #ff596d;
+    color: white;
+}
+
+.color-button[data-color="Blue"] {
+    background-color: #5897fb;
+    color: white;
+}
+
+.color-button[data-color="Green"] {
+    background-color: #38cf46;
+    color: white;
+}
+
+.color-button[data-color="Yellow"] {
+    background-color: #ffdb33;
+    color: black;
+}
+
+.color-button[data-color="Purple"] {
+    background-color: #7850c2;
+    color: white;
+}
+
+.color-button[data-color="Orange"] {
+    background-color: #ffbb51;
+    color: black;
+}
+
+.color-button[data-color="Pink"] {
+    background-color: #ff8ff8;
+    color: black;
+}
+
+.color-button[data-color="Black"] {
+    background-color: #000000;
+    color: white;
+}
+
+.color-button[data-color="White"] {
+    background-color: #ffffff;
+    color: black;
+    border: 1px solid #ddd;
+}
+
+.color-button[data-color="Brown"] {
+    background-color: #8B4513;
+    color: white;
+}
+
+.color-button[data-color="Gray"] {
+    background-color: #808080;
+    color: white;
+}
+
+.color-button[data-color="Cyan"] {
+    background-color: #80e6ff;
+    color: black;
+}

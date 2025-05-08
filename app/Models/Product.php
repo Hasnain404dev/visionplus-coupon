@@ -9,6 +9,7 @@ class Product extends Model
     protected $fillable = [
         'name',
         'description',
+        'longDescription',
         'price',
         'discountprice',
         'discount',
@@ -20,6 +21,7 @@ class Product extends Model
         'rim',
         'category',
         'tags',
+        'stock',
         'main_image',
     ];
 
@@ -31,4 +33,13 @@ class Product extends Model
     {
         return $this->hasMany(Color::class);
     }
+    public function reviews()
+    {
+        return $this->hasMany(Review::class);
+    }
+    public function approvedReviews()
+    {
+        return $this->hasMany(Review::class)->where('status', 'approved');
+    }
 }
+

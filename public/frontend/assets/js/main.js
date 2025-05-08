@@ -6,7 +6,8 @@
         $('body').delay(450).css({
             'overflow': 'visible'
         });
-        $("#onloadModal").modal('show');
+        // Remove this line to prevent automatic popup display
+        // $("#onloadModal").modal('show');
     });
     /*-----------------
         Menu Stick
@@ -650,4 +651,8 @@
     });
 
 })(jQuery);
+
+
+
+
 

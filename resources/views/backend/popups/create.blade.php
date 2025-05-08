@@ -80,6 +80,9 @@
                             <input class="form-check-input" type="checkbox" id="is_active" name="is_active" checked>
                             <label class="form-check-label" for="is_active">Active</label>
                         </div>
+                        <small class="form-text text-muted">
+                            When active, this popup will be shown to users who visit the site.
+                        </small>
                     </div>
                 </div>
 
@@ -127,3 +130,4 @@
     }
 </script>
 @endpush
+

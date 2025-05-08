@@ -29,6 +29,10 @@
                                 <label class="form-label">Product Description</label>
                                 <textarea name="description" class="form-control" rows="4" placeholder="Type here"></textarea>
                             </div>
+                            <div class="mb-4">
+                                <label class="form-label">Product Long Description</label>
+                                <textarea name="longDescription" class="form-control" rows="4" placeholder="Type here"></textarea>
+                            </div>
                             <div class="row">
                                 <div class="col-lg-6 mb-4">
                                     <label class="form-label">Product Price</label>
@@ -39,7 +43,7 @@
                                 <div class="col-lg-6 mb-4">
                                     <label class="form-label">Product Discount Price</label>
                                     <input type="number" name="discountprice" class="form-control" id="discountPrice"
-                                        step="0.01" >
+                                        step="0.01">
                                 </div>
 
                                 <div class="col-lg-6 mb-4">
@@ -129,6 +133,17 @@
                                     <img id="mainImagePreview" src="#" alt="Preview"
                                         style="max-width: 100%; display: none;" />
                                 </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h4>Stock</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <input type="number" name="stock" placeholder="Number of stock of this project"
+                                    class="form-control">
                             </div>
                         </div>
                     </div>

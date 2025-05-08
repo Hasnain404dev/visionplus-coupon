@@ -17,7 +17,7 @@
                                         @if ($slider->sub_heading)
                                             <h2 class="animated fw-900 text-7">{{ $slider->sub_heading }}</h2>
                                         @endif
-                                        <p class="animated">
+                                        <p class="animated overflow-hidden">
                                             {{ $slider->paragraph }}
                                         </p>
                                         @if ($slider->button_name && $slider->button_link)
@@ -110,7 +110,7 @@
                             </button>
                         </li>
                     </ul>
-                    <a href="shop-fullwidth.html" class="view-more d-none d-md-flex">View More<i
+                    <a href="{{ route('frontend.shop') }}" class="view-more d-none d-md-flex">View More<i
                             class="fi-rs-angle-double-small-right"></i></a>
                 </div>
                 <!--End nav-tabs-->
@@ -123,7 +123,7 @@
                                     <div class="product-cart-wrap mb-30">
                                         <div class="product-img-action-wrap">
                                             <div class="product-img product-img-zoom">
-                                                <a href="shop-product-full.html">
+                                                <a href="{{ route('frontend.productDetail', $product) }}">
                                                     <img class="default-img"
                                                         src="{{ asset('uploads/products/' . $product->main_image) }}"
                                                         alt="" />
@@ -133,10 +133,20 @@
                                             </div>
                                             <div class="product-action-1">
                                                 <a aria-label="Quick view" class="action-btn hover-up"
-                                                    data-bs-toggle="modal" data-bs-target="#quickViewModal"><i
-                                                        class="fi-rs-eye"></i></a>
+                                                    href="{{ route('frontend.quick-view', $product) }}"
+                                                    data-bs-toggle="modal" data-bs-target="#quickViewModal">
+                                                    <i class="fi-rs-eye"></i>
+                                                </a>
                                                 <a aria-label="Add To Wishlist" class="action-btn hover-up"
-                                                    href="shop-wishlist.html"><i class="fi-rs-heart"></i></a>
+                                                    href="javascript:void(0);"
+                                                    onclick="event.preventDefault(); document.getElementById('add-to-wishlist-{{ $product->id }}').submit();">
+                                                    <i class="fi-rs-heart"></i>
+                                                </a>
+                                                <form id="add-to-wishlist-{{ $product->id }}"
+                                                    action="{{ route('frontend.addToWishList', $product) }}"
+                                                    method="POST" style="display: none;">
+                                                    @csrf
+                                                </form>
                                             </div>
                                             <div class="product-badges product-badges-position product-badges-mrg">
                                                 <span class="hot">
@@ -148,17 +158,13 @@
                                         <div class="product-content-wrap">
                                             <div class="product-category">
                                                 <a href="shop-grid-right.html">
-                                                    {{ $product->category->name ?? 'Uncategorized' }}
+                                                    {{ $product->categories->pluck('name')->implode(', ') }}
                                                 </a>
                                             </div>
                                             <h2>
-                                                <a href="shop-product-full.html">{{ $product->name }}</a>
+                                                <a
+                                                    href="{{ route('frontend.productDetail', $product) }}">{{ $product->name }}</a>
                                             </h2>
-                                            {{-- <div class="rating-result" title="90%">
-                                                <span>
-                                                    <span>90%</span>
-                                                </span>
-                                            </div> --}}
                                             <div class="product-price">
                                                 <span>{{ $product->discountprice ?? $product->price }}</span>
                                                 @if ($product->discountprice)
@@ -167,7 +173,7 @@
                                             </div>
                                             <div class="product-action-1 show">
                                                 <a aria-label="Add To Cart" class="action-btn hover-up"
-                                                    href="shop-cart.html"><i class="fi-rs-shopping-bag-add"></i></a>
+                                                    href="{{ route('frontend.productDetail', $product) }}"><i class="fi-rs-shopping-bag-add"></i></a>
                                             </div>
                                         </div>
                                     </div>
@@ -186,7 +192,7 @@
                                     <div class="product-cart-wrap mb-30">
                                         <div class="product-img-action-wrap">
                                             <div class="product-img product-img-zoom">
-                                                <a href="shop-product-full.html">
+                                                <a href="{{ route('frontend.productDetail', $product) }}">
                                                     <img class="default-img"
                                                         src="{{ asset('uploads/products/' . $product->main_image) }}"
                                                         alt="" />
@@ -196,10 +202,20 @@
                                             </div>
                                             <div class="product-action-1">
                                                 <a aria-label="Quick view" class="action-btn hover-up"
-                                                    data-bs-toggle="modal" data-bs-target="#quickViewModal"><i
-                                                        class="fi-rs-eye"></i></a>
+                                                    href="{{ route('frontend.quick-view', $product) }}"
+                                                    data-bs-toggle="modal" data-bs-target="#quickViewModal">
+                                                    <i class="fi-rs-eye"></i>
+                                                </a>
                                                 <a aria-label="Add To Wishlist" class="action-btn hover-up"
-                                                    href="shop-wishlist.html"><i class="fi-rs-heart"></i></a>
+                                                    href="javascript:void(0);"
+                                                    onclick="event.preventDefault(); document.getElementById('add-to-wishlist-{{ $product->id }}').submit();">
+                                                    <i class="fi-rs-heart"></i>
+                                                </a>
+                                                <form id="add-to-wishlist-{{ $product->id }}"
+                                                    action="{{ route('frontend.addToWishList', $product) }}"
+                                                    method="POST" style="display: none;">
+                                                    @csrf
+                                                </form>
                                             </div>
                                             <div class="product-badges product-badges-position product-badges-mrg">
                                                 <span class="hot">
@@ -211,11 +227,12 @@
                                         <div class="product-content-wrap">
                                             <div class="product-category">
                                                 <a href="shop-grid-right.html">
-                                                    {{ $product->category->name ?? 'Uncategorized' }}
+                                                    {{ $product->categories->pluck('name')->implode(', ') }}
                                                 </a>
                                             </div>
                                             <h2>
-                                                <a href="shop-product-full.html">{{ $product->name }}</a>
+                                                <a
+                                                    href="{{ route('frontend.productDetail', $product) }}">{{ $product->name }}</a>
                                             </h2>
                                             {{-- <div class="rating-result" title="90%">
                                                 <span>
@@ -230,7 +247,7 @@
                                             </div>
                                             <div class="product-action-1 show">
                                                 <a aria-label="Add To Cart" class="action-btn hover-up"
-                                                    href="shop-cart.html"><i class="fi-rs-shopping-bag-add"></i></a>
+                                                    href="{{ route('frontend.productDetail', $product) }}"><i class="fi-rs-shopping-bag-add"></i></a>
                                             </div>
                                         </div>
                                     </div>
@@ -248,7 +265,7 @@
                                     <div class="product-cart-wrap mb-30">
                                         <div class="product-img-action-wrap">
                                             <div class="product-img product-img-zoom">
-                                                <a href="shop-product-full.html">
+                                                <a href="{{ route('frontend.productDetail', $product) }}">
                                                     <img class="default-img"
                                                         src="{{ asset('uploads/products/' . $product->main_image) }}"
                                                         alt="" />
@@ -258,10 +275,20 @@
                                             </div>
                                             <div class="product-action-1">
                                                 <a aria-label="Quick view" class="action-btn hover-up"
-                                                    data-bs-toggle="modal" data-bs-target="#quickViewModal"><i
-                                                        class="fi-rs-eye"></i></a>
+                                                    href="{{ route('frontend.quick-view', $product) }}"
+                                                    data-bs-toggle="modal" data-bs-target="#quickViewModal">
+                                                    <i class="fi-rs-eye"></i>
+                                                </a>
                                                 <a aria-label="Add To Wishlist" class="action-btn hover-up"
-                                                    href="shop-wishlist.html"><i class="fi-rs-heart"></i></a>
+                                                    href="javascript:void(0);"
+                                                    onclick="event.preventDefault(); document.getElementById('add-to-wishlist-{{ $product->id }}').submit();">
+                                                    <i class="fi-rs-heart"></i>
+                                                </a>
+                                                <form id="add-to-wishlist-{{ $product->id }}"
+                                                    action="{{ route('frontend.addToWishList', $product) }}"
+                                                    method="POST" style="display: none;">
+                                                    @csrf
+                                                </form>
                                             </div>
                                             <div class="product-badges product-badges-position product-badges-mrg">
                                                 <span class="hot">
@@ -273,11 +300,12 @@
                                         <div class="product-content-wrap">
                                             <div class="product-category">
                                                 <a href="shop-grid-right.html">
-                                                    {{ $product->category->name ?? 'Uncategorized' }}
+                                                    {{ $product->categories->pluck('name')->implode(', ') }}
                                                 </a>
                                             </div>
                                             <h2>
-                                                <a href="shop-product-full.html">{{ $product->name }}</a>
+                                                <a
+                                                    href="{{ route('frontend.productDetail', $product) }}">{{ $product->name }}</a>
                                             </h2>
                                             {{-- <div class="rating-result" title="90%">
                                                 <span>
@@ -292,7 +320,7 @@
                                             </div>
                                             <div class="product-action-1 show">
                                                 <a aria-label="Add To Cart" class="action-btn hover-up"
-                                                    href="shop-cart.html"><i class="fi-rs-shopping-bag-add"></i></a>
+                                                    href="{{ route('frontend.productDetail', $product) }}"><i class="fi-rs-shopping-bag-add"></i></a>
                                             </div>
                                         </div>
                                     </div>
@@ -333,7 +361,7 @@
                         @foreach ($popularProducts as $product)
                             <div class="card-1">
                                 <figure class="img-hover-scale overflow-hidden">
-                                    <a href="shop-product-full.html"><img
+                                    <a href="{{ route('frontend.productDetail', $product) }}"><img
                                             src="{{ asset('uploads/products/' . $product->main_image) }}"
                                             alt="" /></a>
                                 </figure>
@@ -394,7 +422,7 @@
                             <div class="product-cart-wrap small hover-up">
                                 <div class="product-img-action-wrap">
                                     <div class="product-img product-img-zoom">
-                                        <a href="shop-product-full.html">
+                                        <a href="{{ route('frontend.productDetail', $product) }}">
                                             <img class="default-img"
                                                 src="{{ asset('uploads/products/' . $product->main_image) }}"
                                                 alt="" />
@@ -404,13 +432,21 @@
                                         </a>
                                     </div>
                                     <div class="product-action-1">
-                                        <a aria-label="Quick view" class="action-btn small hover-up"
-                                            data-bs-toggle="modal" data-bs-target="#quickViewModal">
-                                            <i class="fi-rs-eye"></i></a>
-                                        <a aria-label="Add To Wishlist" class="action-btn small hover-up"
-                                            href="shop-wishlist.html" tabindex="0"><i class="fi-rs-heart"></i></a>
-                                        <a aria-label="Compare" class="action-btn small hover-up"
-                                            href="shop-compare.html" tabindex="0"><i class="fi-rs-shuffle"></i></a>
+                                        <a aria-label="Quick view" class="action-btn hover-up"
+                                            href="{{ route('frontend.quick-view', $product) }}" data-bs-toggle="modal"
+                                            data-bs-target="#quickViewModal">
+                                            <i class="fi-rs-eye"></i>
+                                        </a>
+                                        <a aria-label="Add To Wishlist" class="action-btn hover-up"
+                                            href="javascript:void(0);"
+                                            onclick="event.preventDefault(); document.getElementById('add-to-wishlist-{{ $product->id }}').submit();">
+                                            <i class="fi-rs-heart"></i>
+                                        </a>
+                                        <form id="add-to-wishlist-{{ $product->id }}"
+                                            action="{{ route('frontend.addToWishList', $product) }}" method="POST"
+                                            style="display: none;">
+                                            @csrf
+                                        </form>
                                     </div>
                                     <div class="product-badges product-badges-position product-badges-mrg">
                                         <span class="hot">{{ $product->status }}</span>
@@ -418,7 +454,8 @@
                                 </div>
                                 <div class="product-content-wrap">
                                     <h2>
-                                        <a href="shop-product-full.html">{{ $product->name }}</a>
+                                        <a
+                                            href="{{ route('frontend.productDetail', $product) }}">{{ $product->name }}</a>
                                     </h2>
                                     {{-- <div class="rating-result" title="90%">
                                     <span> </span>
@@ -448,15 +485,15 @@
               background-image: url('frontend/assets/imgs/banner/menu-banner-7.jpg');
             ">
                             <!-- <div class="deal-top">
-                                                    <h2 class="text-brand">Deal of the Day</h2>
-                                                    <h5>Limited quantities.</h5>
-                                                </div> -->
+                                                                    <h2 class="text-brand">Deal of the Day</h2>
+                                                                    <h5>Limited quantities.</h5>
+                                                                </div> -->
                             <!-- <div class="deal-content">
-                                                    <h6 class="product-title"><a href="shop-product-full.html">Summer Collection New Morden
-                                                            Design</a></h6>
-                                                    <div class="product-price"><span class="new-price">$139.00</span><span
-                                                            class="old-price">$160.99</span></div>
-                                                </div> -->
+                                                                    <h6 class="product-title"><a href="shop-product-full.html">Summer Collection New Morden
+                                                                            Design</a></h6>
+                                                                    <div class="product-price"><span class="new-price">$139.00</span><span
+                                                                            class="old-price">$160.99</span></div>
+                                                                </div> -->
                             <div class="deal-bottom">
                                 <!-- <p>Hurry Up! Offer End In:</p> -->
                                 <!-- <div class="deals-countdown" data-countdown="2025/03/25 00:00:00"></div> -->
@@ -470,20 +507,20 @@
               background-image: url('frontend/assets/imgs/banner/menu-banner-8.jpg');
             ">
                             <!-- <div class="deal-top">
-                                                    <h2 class="text-brand">Men Clothing</h2>
-                                                    <h5>Shirt & Bag</h5>
-                                                </div> -->
+                                                                    <h2 class="text-brand">Men Clothing</h2>
+                                                                    <h5>Shirt & Bag</h5>
+                                                                </div> -->
                             <!-- <div class="deal-content">
-                                                    <h6 class="product-title"><a href="shop-product-full.html">Try something new on
-                                                            vacation</a></h6>
-                                                    <div class="product-price"><span class="new-price">$178.00</span><span
-                                                            class="old-price">$256.99</span></div>
-                                                </div> -->
+                                                                    <h6 class="product-title"><a href="shop-product-full.html">Try something new on
+                                                                            vacation</a></h6>
+                                                                    <div class="product-price"><span class="new-price">$178.00</span><span
+                                                                            class="old-price">$256.99</span></div>
+                                                                </div> -->
                             <div class="deal-bottom">
                                 <!-- <p>Hurry Up! Offer End In:</p>
-                                                    <div class="deals-countdown" data-countdown="2026/03/25 00:00:00"></div> -->
+                                                                    <div class="deals-countdown" data-countdown="2026/03/25 00:00:00"></div> -->
                                 <!-- <a href="shop-grid-right.html" class="btn hover-up">Shop Now <i
-                                                            class="fi-rs-arrow-right"></i></a> -->
+                                                                            class="fi-rs-arrow-right"></i></a> -->
                             </div>
                         </div>
                     </div>
@@ -541,31 +578,6 @@
                             <span>Monthly</span> Best Sell
                         </h3>
                     </div>
-                    {{-- <div class="heading-tab-right wow fadeIn animated">
-                        <ul class="nav nav-tabs right no-border" id="myTab-1" role="tablist">
-                            <li class="nav-item" role="presentation">
-                                <button class="nav-link active" id="nav-tab-one-1" data-bs-toggle="tab"
-                                    data-bs-target="#tab-one-1" type="button" role="tab" aria-controls="tab-one"
-                                    aria-selected="true">
-                                    Featured
-                                </button>
-                            </li>
-                            <li class="nav-item" role="presentation">
-                                <button class="nav-link" id="nav-tab-two-1" data-bs-toggle="tab"
-                                    data-bs-target="#tab-two-1" type="button" role="tab" aria-controls="tab-two"
-                                    aria-selected="false">
-                                    Popular
-                                </button>
-                            </li>
-                            <li class="nav-item" role="presentation">
-                                <button class="nav-link" id="nav-tab-three-1" data-bs-toggle="tab"
-                                    data-bs-target="#tab-three-1" type="button" role="tab"
-                                    aria-controls="tab-three" aria-selected="false">
-                                    New added
-                                </button>
-                            </li>
-                        </ul>
-                    </div> --}}
                 </div>
                 <div class="row">
                     <div class="col-lg-3 d-none d-lg-flex">
@@ -583,796 +595,70 @@
                                 id="carausel-4-columns-arrows"></div>
                             <div class="carausel-4-columns carausel-arrow-center" id="carausel-4-columns">
                                 @foreach ($products as $product)
-                                <div class="product-cart-wrap">
-                                    <div class="product-img-action-wrap">
-                                        <div class="product-img product-img-zoom">
-                                            <a href="shop-product-full.html">
-                                                <img class="default-img"
-                                                    src="{{ asset('uploads/products/' . $product->main_image) }}"
-                                                    alt="" />
-                                                <img class="hover-img"
-                                                    src="{{ asset('uploads/products/' . $product->main_image) }}"
-                                                    alt="" />
-                                            </a>
-                                        </div>
-                                        <div class="product-action-1">
-                                            <a aria-label="Quick view" class="action-btn small hover-up"
-                                                data-bs-toggle="modal" data-bs-target="#quickViewModal">
-                                                <i class="fi-rs-eye"></i></a>
-                                            <a aria-label="Add To Wishlist" class="action-btn small hover-up"
-                                                href="shop-wishlist.html"><i class="fi-rs-heart"></i></a>
-                                            <a aria-label="Compare" class="action-btn small hover-up"
-                                                href="shop-compare.html"><i class="fi-rs-shuffle"></i></a>
-                                        </div>
-                                        <div class="product-badges product-badges-position product-badges-mrg">
-                                            <span class="hot">{{ $product->discount }}%</span>
-                                        </div>
-                                    </div>
-                                    <div class="product-content-wrap">
-                                        <div class="product-category">
-                                            <a href="shop-grid-right.html">
-                                                {{ $product->category->name ?? 'Uncategorized' }}
-                                            </a>
-                                        </div>
-                                        <h2>
-                                            <a href="shop-product-full.html">{{ $product->name }}</a>
-                                        </h2>
-                                        {{-- <div class="rating-result" title="90%">
-                                            <span>
-                                                <span>70%</span>
-                                            </span>
-                                        </div> --}}
-                                        <div class="product-price">
-                                            <div class="product-price">
-                                                <span>{{ $product->discountprice ?? $product->price }}</span>
-                                                @if($product->discountprice)
-                                                    <span class="old-price">{{ $product->price }}</span>
-                                                @endif
+                                    <div class="product-cart-wrap">
+                                        <div class="product-img-action-wrap">
+                                            <div class="product-img product-img-zoom">
+                                                <a href="{{ route('frontend.productDetail', $product) }}">
+                                                    <img class="default-img"
+                                                        src="{{ asset('uploads/products/' . $product->main_image) }}"
+                                                        alt="" />
+                                                    <img class="hover-img"
+                                                        src="{{ asset('uploads/products/' . $product->main_image) }}"
+                                                        alt="" />
+                                                </a>
+                                            </div>
+                                            <div class="product-action-1">
+                                                <a aria-label="Quick view" class="action-btn hover-up"
+                                                    href="{{ route('frontend.quick-view', $product) }}"
+                                                    data-bs-toggle="modal" data-bs-target="#quickViewModal">
+                                                    <i class="fi-rs-eye"></i>
+                                                </a>
+                                                <a aria-label="Add To Wishlist" class="action-btn hover-up"
+                                                    href="javascript:void(0);"
+                                                    onclick="event.preventDefault(); document.getElementById('add-to-wishlist-{{ $product->id }}').submit();">
+                                                    <i class="fi-rs-heart"></i>
+                                                </a>
+                                                <form id="add-to-wishlist-{{ $product->id }}"
+                                                    action="{{ route('frontend.addToWishList', $product) }}"
+                                                    method="POST" style="display: none;">
+                                                    @csrf
+                                                </form>
+                                            </div>
+                                            <div class="product-badges product-badges-position product-badges-mrg">
+                                                <span class="hot">
+                                                    <a aria-label="" class=""
+                                                        href="{{ route('virtual.try.on', $product->id) }}">Try
+                                                        On</a></span>
                                             </div>
                                         </div>
-                                        <div class="product-action-1 show">
-                                            <a aria-label="Add To Cart" class="action-btn hover-up"
-                                                href="shop-cart.html"><i class="fi-rs-shopping-bag-add"></i></a>
+                                        <div class="product-content-wrap">
+                                            <div class="product-category">
+                                                <a href="shop-grid-right.html">
+                                                    {{ $product->categories->pluck('name')->implode(', ') }}
+                                                </a>
+                                            </div>
+                                            <h2>
+                                                <a
+                                                    href="{{ route('frontend.productDetail', $product) }}">{{ $product->name }}</a>
+                                            </h2>
+
+                                            <div class="product-price">
+                                                <div class="product-price">
+                                                    <span>{{ $product->discountprice ?? $product->price }}</span>
+                                                    @if ($product->discountprice)
+                                                        <span class="old-price">{{ $product->price }}</span>
+                                                    @endif
+                                                </div>
+                                            </div>
+                                            <div class="product-action-1 show">
+                                                <a aria-label="Add To Cart" class="action-btn hover-up"
+                                                    href="{{ route('frontend.productDetail', $product) }}"><i class="fi-rs-shopping-bag-add"></i></a>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
                                 @endforeach
                             </div>
                         </div>
-                        {{-- <div class="tab-content wow fadeIn animated" id="myTabContent-1">
-                            <div class="tab-pane fade show active" id="tab-one-1" role="tabpanel"
-                                aria-labelledby="tab-one-1">
-                                <div class="carausel-4-columns-cover arrow-center position-relative">
-                                    <div class="slider-arrow slider-arrow-2 carausel-4-columns-arrow"
-                                        id="carausel-4-columns-arrows"></div>
-                                    <div class="carausel-4-columns carausel-arrow-center" id="carausel-4-columns">
-                                        <div class="product-cart-wrap">
-                                            <div class="product-img-action-wrap">
-                                                <div class="product-img product-img-zoom">
-                                                    <a href="shop-product-full.html">
-                                                        <img class="default-img"
-                                                            src="frontend/assets/imgs/shop/product-1-1.jpg"
-                                                            alt="" />
-                                                        <img class="hover-img"
-                                                            src="frontend/assets/imgs/shop/product-1-2.jpg"
-                                                            alt="" />
-                                                    </a>
-                                                </div>
-                                                <div class="product-action-1">
-                                                    <a aria-label="Quick view" class="action-btn small hover-up"
-                                                        data-bs-toggle="modal" data-bs-target="#quickViewModal">
-                                                        <i class="fi-rs-eye"></i></a>
-                                                    <a aria-label="Add To Wishlist" class="action-btn small hover-up"
-                                                        href="shop-wishlist.html"><i class="fi-rs-heart"></i></a>
-                                                    <a aria-label="Compare" class="action-btn small hover-up"
-                                                        href="shop-compare.html"><i class="fi-rs-shuffle"></i></a>
-                                                </div>
-                                                <div class="product-badges product-badges-position product-badges-mrg">
-                                                    <span class="hot">Hot</span>
-                                                </div>
-                                            </div>
-                                            <div class="product-content-wrap">
-                                                <div class="product-category">
-                                                    <a href="shop-grid-right.html">Nulla</a>
-                                                </div>
-                                                <h2>
-                                                    <a href="shop-product-full.html">Maecenas eget</a>
-                                                </h2>
-                                                <div class="rating-result" title="90%">
-                                                    <span>
-                                                        <span>70%</span>
-                                                    </span>
-                                                </div>
-                                                <div class="product-price">
-                                                    <span>$238.85 </span>
-                                                    <span class="old-price">$245.8</span>
-                                                </div>
-                                                <div class="product-action-1 show">
-                                                    <a aria-label="Add To Cart" class="action-btn hover-up"
-                                                        href="shop-cart.html"><i class="fi-rs-shopping-bag-add"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="product-cart-wrap">
-                                            <div class="product-img-action-wrap">
-                                                <div class="product-img product-img-zoom">
-                                                    <a href="shop-product-full.html">
-                                                        <img class="default-img"
-                                                            src="frontend/assets/imgs/shop/product-2-1.jpg"
-                                                            alt="" />
-                                                        <img class="hover-img"
-                                                            src="frontend/assets/imgs/shop/product-2-2.jpg"
-                                                            alt="" />
-                                                    </a>
-                                                </div>
-                                                <div class="product-action-1">
-                                                    <a aria-label="Quick view" class="action-btn small hover-up"
-                                                        data-bs-toggle="modal" data-bs-target="#quickViewModal">
-                                                        <i class="fi-rs-eye"></i></a>
-                                                    <a aria-label="Add To Wishlist" class="action-btn small hover-up"
-                                                        href="shop-wishlist.html"><i class="fi-rs-heart"></i></a>
-                                                    <a aria-label="Compare" class="action-btn small hover-up"
-                                                        href="shop-compare.html"><i class="fi-rs-shuffle"></i></a>
-                                                </div>
-                                                <div class="product-badges product-badges-position product-badges-mrg">
-                                                    <span class="new">New</span>
-                                                </div>
-                                            </div>
-                                            <div class="product-content-wrap">
-                                                <div class="product-category">
-                                                    <a href="shop-grid-right.html">Duis </a>
-                                                </div>
-                                                <h2>
-                                                    <a href="shop-product-full.html">Luctus suscipit</a>
-                                                </h2>
-                                                <div class="rating-result" title="90%">
-                                                    <span>
-                                                        <span>70%</span>
-                                                    </span>
-                                                </div>
-                                                <div class="product-price">
-                                                    <span>$138.85 </span>
-                                                    <span class="old-price">$145.8</span>
-                                                </div>
-                                                <div class="product-action-1 show">
-                                                    <a aria-label="Add To Cart" class="action-btn hover-up"
-                                                        href="shop-cart.html"><i class="fi-rs-shopping-bag-add"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="product-cart-wrap">
-                                            <div class="product-img-action-wrap">
-                                                <div class="product-img product-img-zoom">
-                                                    <a href="shop-product-full.html">
-                                                        <img class="default-img"
-                                                            src="frontend/assets/imgs/shop/product-3-1.jpg"
-                                                            alt="" />
-                                                        <img class="hover-img"
-                                                            src="frontend/assets/imgs/shop/product-3-2.jpg"
-                                                            alt="" />
-                                                    </a>
-                                                </div>
-                                                <div class="product-action-1">
-                                                    <a aria-label="Quick view" class="action-btn small hover-up"
-                                                        data-bs-toggle="modal" data-bs-target="#quickViewModal">
-                                                        <i class="fi-rs-eye"></i></a>
-                                                    <a aria-label="Add To Wishlist" class="action-btn small hover-up"
-                                                        href="shop-wishlist.html"><i class="fi-rs-heart"></i></a>
-                                                    <a aria-label="Compare" class="action-btn small hover-up"
-                                                        href="shop-compare.html"><i class="fi-rs-shuffle"></i></a>
-                                                </div>
-                                                <div class="product-badges product-badges-position product-badges-mrg">
-                                                    <span class="best">Best Sell</span>
-                                                </div>
-                                            </div>
-                                            <div class="product-content-wrap">
-                                                <div class="product-category">
-                                                    <a href="shop-grid-right.html">Fusce </a>
-                                                </div>
-                                                <h2>
-                                                    <a href="shop-product-full.html">Aliquam ac</a>
-                                                </h2>
-                                                <div class="rating-result" title="90%">
-                                                    <span>
-                                                        <span>70%</span>
-                                                    </span>
-                                                </div>
-                                                <div class="product-price">
-                                                    <span>$152.85 </span>
-                                                    <span class="old-price">$156.8</span>
-                                                </div>
-                                                <div class="product-action-1 show">
-                                                    <a aria-label="Add To Cart" class="action-btn hover-up"
-                                                        href="shop-cart.html"><i class="fi-rs-shopping-bag-add"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="product-cart-wrap">
-                                            <div class="product-img-action-wrap">
-                                                <div class="product-img product-img-zoom">
-                                                    <a href="shop-product-full.html">
-                                                        <img class="default-img"
-                                                            src="frontend/assets/imgs/shop/product-4-1.jpg"
-                                                            alt="" />
-                                                        <img class="hover-img"
-                                                            src="frontend/assets/imgs/shop/product-4-2.jpg"
-                                                            alt="" />
-                                                    </a>
-                                                </div>
-                                                <div class="product-action-1">
-                                                    <a aria-label="Quick view" class="action-btn small hover-up"
-                                                        data-bs-toggle="modal" data-bs-target="#quickViewModal">
-                                                        <i class="fi-rs-eye"></i></a>
-                                                    <a aria-label="Add To Wishlist" class="action-btn small hover-up"
-                                                        href="shop-wishlist.html"><i class="fi-rs-heart"></i></a>
-                                                    <a aria-label="Compare" class="action-btn small hover-up"
-                                                        href="shop-compare.html"><i class="fi-rs-shuffle"></i></a>
-                                                </div>
-                                                <div class="product-badges product-badges-position product-badges-mrg">
-                                                    <span class="hot">-12%</span>
-                                                </div>
-                                            </div>
-                                            <div class="product-content-wrap">
-                                                <div class="product-category">
-                                                    <a href="shop-grid-right.html">Nunc </a>
-                                                </div>
-                                                <h2>
-                                                    <a href="shop-product-full.html">Fusce et ligula</a>
-                                                </h2>
-                                                <div class="rating-result" title="90%">
-                                                    <span>
-                                                        <span>70%</span>
-                                                    </span>
-                                                </div>
-                                                <div class="product-price">
-                                                    <span>$238.85 </span>
-                                                    <span class="old-price">$245.8</span>
-                                                </div>
-                                                <div class="product-action-1 show">
-                                                    <a aria-label="Add To Cart" class="action-btn hover-up"
-                                                        href="shop-cart.html"><i class="fi-rs-shopping-bag-add"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="product-cart-wrap">
-                                            <div class="product-img-action-wrap">
-                                                <div class="product-img product-img-zoom">
-                                                    <a href="shop-product-full.html">
-                                                        <img class="default-img"
-                                                            src="frontend/assets/imgs/shop/product-11-1.jpg"
-                                                            alt="" />
-                                                        <img class="hover-img"
-                                                            src="frontend/assets/imgs/shop/product-11-2.jpg"
-                                                            alt="" />
-                                                    </a>
-                                                </div>
-                                                <div class="product-action-1">
-                                                    <a aria-label="Quick view" class="action-btn small hover-up"
-                                                        data-bs-toggle="modal" data-bs-target="#quickViewModal">
-                                                        <i class="fi-rs-eye"></i></a>
-                                                    <a aria-label="Add To Wishlist" class="action-btn small hover-up"
-                                                        href="shop-wishlist.html"><i class="fi-rs-heart"></i></a>
-                                                    <a aria-label="Compare" class="action-btn small hover-up"
-                                                        href="shop-compare.html"><i class="fi-rs-shuffle"></i></a>
-                                                </div>
-                                                <div class="product-badges product-badges-position product-badges-mrg">
-                                                    <span class="sale">Sale</span>
-                                                </div>
-                                            </div>
-                                            <div class="product-content-wrap">
-                                                <div class="product-category">
-                                                    <a href="shop-grid-right.html">Aliquam</a>
-                                                </div>
-                                                <h2>
-                                                    <a href="shop-product-full.html">Morbi lacinia</a>
-                                                </h2>
-                                                <div class="rating-result" title="90%">
-                                                    <span>
-                                                        <span>70%</span>
-                                                    </span>
-                                                </div>
-                                                <div class="product-price">
-                                                    <span>$238.85 </span>
-                                                    <span class="old-price">$245.8</span>
-                                                </div>
-                                                <div class="product-action-1 show">
-                                                    <a aria-label="Add To Cart" class="action-btn hover-up"
-                                                        href="shop-cart.html"><i class="fi-rs-shopping-bag-add"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <!--End tab-pane-->
-                            <div class="tab-pane fade" id="tab-two-1" role="tabpanel" aria-labelledby="tab-two-1">
-                                <div class="carausel-4-columns-cover arrow-center position-relative">
-                                    <div class="slider-arrow slider-arrow-2 carausel-4-columns-arrow"
-                                        id="carausel-4-columns-2-arrows"></div>
-                                    <div class="carausel-4-columns carausel-arrow-center" id="carausel-4-columns-2">
-                                        <div class="product-cart-wrap">
-                                            <div class="product-img-action-wrap">
-                                                <div class="product-img product-img-zoom">
-                                                    <a href="shop-product-full.html">
-                                                        <img class="default-img"
-                                                            src="frontend/assets/imgs/shop/product-6-1.jpg"
-                                                            alt="" />
-                                                        <img class="hover-img"
-                                                            src="frontend/assets/imgs/shop/product-6-2.jpg"
-                                                            alt="" />
-                                                    </a>
-                                                </div>
-                                                <div class="product-action-1">
-                                                    <a aria-label="Quick view" class="action-btn small hover-up"
-                                                        data-bs-toggle="modal" data-bs-target="#quickViewModal">
-                                                        <i class="fi-rs-eye"></i></a>
-                                                    <a aria-label="Add To Wishlist" class="action-btn small hover-up"
-                                                        href="shop-wishlist.html"><i class="fi-rs-heart"></i></a>
-                                                    <a aria-label="Compare" class="action-btn small hover-up"
-                                                        href="shop-compare.html"><i class="fi-rs-shuffle"></i></a>
-                                                </div>
-                                                <div class="product-badges product-badges-position product-badges-mrg">
-                                                    <span class="hot">Hot</span>
-                                                </div>
-                                            </div>
-                                            <div class="product-content-wrap">
-                                                <div class="product-category">
-                                                    <a href="shop-grid-right.html">Watch</a>
-                                                </div>
-                                                <h2>
-                                                    <a href="shop-product-full.html">Cotton Leaf Printed 2</a>
-                                                </h2>
-                                                <div class="rating-result" title="90%">
-                                                    <span>
-                                                        <span>70%</span>
-                                                    </span>
-                                                </div>
-                                                <div class="product-price">
-                                                    <span>$238.85 </span>
-                                                    <span class="old-price">$245.8</span>
-                                                </div>
-                                                <div class="product-action-1 show">
-                                                    <a aria-label="Add To Cart" class="action-btn hover-up"
-                                                        href="shop-cart.html"><i class="fi-rs-shopping-bag-add"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="product-cart-wrap">
-                                            <div class="product-img-action-wrap">
-                                                <div class="product-img product-img-zoom">
-                                                    <a href="shop-product-full.html">
-                                                        <img class="default-img"
-                                                            src="frontend/assets/imgs/shop/product-7-1.jpg"
-                                                            alt="" />
-                                                        <img class="hover-img"
-                                                            src="frontend/assets/imgs/shop/product-7-2.jpg"
-                                                            alt="" />
-                                                    </a>
-                                                </div>
-                                                <div class="product-action-1">
-                                                    <a aria-label="Quick view" class="action-btn small hover-up"
-                                                        data-bs-toggle="modal" data-bs-target="#quickViewModal">
-                                                        <i class="fi-rs-eye"></i></a>
-                                                    <a aria-label="Add To Wishlist" class="action-btn small hover-up"
-                                                        href="shop-wishlist.html"><i class="fi-rs-heart"></i></a>
-                                                    <a aria-label="Compare" class="action-btn small hover-up"
-                                                        href="shop-compare.html"><i class="fi-rs-shuffle"></i></a>
-                                                </div>
-                                                <div class="product-badges product-badges-position product-badges-mrg">
-                                                    <span class="new">New</span>
-                                                </div>
-                                            </div>
-                                            <div class="product-content-wrap">
-                                                <div class="product-category">
-                                                    <a href="shop-grid-right.html">Watch</a>
-                                                </div>
-                                                <h2>
-                                                    <a href="shop-product-full.html">Smart Speaker</a>
-                                                </h2>
-                                                <div class="rating-result" title="90%">
-                                                    <span>
-                                                        <span>70%</span>
-                                                    </span>
-                                                </div>
-                                                <div class="product-price">
-                                                    <span>$138.85 </span>
-                                                    <span class="old-price">$145.8</span>
-                                                </div>
-                                                <div class="product-action-1 show">
-                                                    <a aria-label="Add To Cart" class="action-btn hover-up"
-                                                        href="shop-cart.html"><i class="fi-rs-shopping-bag-add"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="product-cart-wrap">
-                                            <div class="product-img-action-wrap">
-                                                <div class="product-img product-img-zoom">
-                                                    <a href="shop-product-full.html">
-                                                        <img class="default-img"
-                                                            src="frontend/assets/imgs/shop/product-5-1.jpg"
-                                                            alt="" />
-                                                        <img class="hover-img"
-                                                            src="frontend/assets/imgs/shop/product-5-1.jpg"
-                                                            alt="" />
-                                                    </a>
-                                                </div>
-                                                <div class="product-action-1">
-                                                    <a aria-label="Quick view" class="action-btn small hover-up"
-                                                        data-bs-toggle="modal" data-bs-target="#quickViewModal">
-                                                        <i class="fi-rs-eye"></i></a>
-                                                    <a aria-label="Add To Wishlist" class="action-btn small hover-up"
-                                                        href="shop-wishlist.html"><i class="fi-rs-heart"></i></a>
-                                                    <a aria-label="Compare" class="action-btn small hover-up"
-                                                        href="shop-compare.html"><i class="fi-rs-shuffle"></i></a>
-                                                </div>
-                                                <div class="product-badges product-badges-position product-badges-mrg">
-                                                    <span class="best">Best Sell</span>
-                                                </div>
-                                            </div>
-                                            <div class="product-content-wrap">
-                                                <div class="product-category">
-                                                    <a href="shop-grid-right.html">Watch</a>
-                                                </div>
-                                                <h2>
-                                                    <a href="shop-product-full.html">Hugy Speaker</a>
-                                                </h2>
-                                                <div class="rating-result" title="90%">
-                                                    <span>
-                                                        <span>70%</span>
-                                                    </span>
-                                                </div>
-                                                <div class="product-price">
-                                                    <span>$152.85 </span>
-                                                    <span class="old-price">$156.8</span>
-                                                </div>
-                                                <div class="product-action-1 show">
-                                                    <a aria-label="Add To Cart" class="action-btn hover-up"
-                                                        href="shop-cart.html"><i class="fi-rs-shopping-bag-add"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="product-cart-wrap">
-                                            <div class="product-img-action-wrap">
-                                                <div class="product-img product-img-zoom">
-                                                    <a href="shop-product-full.html">
-                                                        <img class="default-img"
-                                                            src="frontend/assets/imgs/shop/product-10-1.jpg"
-                                                            alt="" />
-                                                        <img class="hover-img"
-                                                            src="frontend/assets/imgs/shop/product-10-2.jpg"
-                                                            alt="" />
-                                                    </a>
-                                                </div>
-                                                <div class="product-action-1">
-                                                    <a aria-label="Quick view" class="action-btn small hover-up"
-                                                        data-bs-toggle="modal" data-bs-target="#quickViewModal">
-                                                        <i class="fi-rs-eye"></i></a>
-                                                    <a aria-label="Add To Wishlist" class="action-btn small hover-up"
-                                                        href="shop-wishlist.html"><i class="fi-rs-heart"></i></a>
-                                                    <a aria-label="Compare" class="action-btn small hover-up"
-                                                        href="shop-compare.html"><i class="fi-rs-shuffle"></i></a>
-                                                </div>
-                                                <div class="product-badges product-badges-position product-badges-mrg">
-                                                    <span class="hot">-12%</span>
-                                                </div>
-                                            </div>
-                                            <div class="product-content-wrap">
-                                                <div class="product-category">
-                                                    <a href="shop-grid-right.html">Watch</a>
-                                                </div>
-                                                <h2>
-                                                    <a href="shop-product-full.html">Smart Speaker</a>
-                                                </h2>
-                                                <div class="rating-result" title="90%">
-                                                    <span>
-                                                        <span>70%</span>
-                                                    </span>
-                                                </div>
-                                                <div class="product-price">
-                                                    <span>$238.85 </span>
-                                                    <span class="old-price">$245.8</span>
-                                                </div>
-                                                <div class="product-action-1 show">
-                                                    <a aria-label="Add To Cart" class="action-btn hover-up"
-                                                        href="shop-cart.html"><i class="fi-rs-shopping-bag-add"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="product-cart-wrap">
-                                            <div class="product-img-action-wrap">
-                                                <div class="product-img product-img-zoom">
-                                                    <a href="shop-product-full.html">
-                                                        <img class="default-img"
-                                                            src="frontend/assets/imgs/shop/product-12-1.jpg"
-                                                            alt="" />
-                                                        <img class="hover-img"
-                                                            src="frontend/assets/imgs/shop/product-12-2.jpg"
-                                                            alt="" />
-                                                    </a>
-                                                </div>
-                                                <div class="product-action-1">
-                                                    <a aria-label="Quick view" class="action-btn small hover-up"
-                                                        data-bs-toggle="modal" data-bs-target="#quickViewModal">
-                                                        <i class="fi-rs-eye"></i></a>
-                                                    <a aria-label="Add To Wishlist" class="action-btn small hover-up"
-                                                        href="shop-wishlist.html"><i class="fi-rs-heart"></i></a>
-                                                    <a aria-label="Compare" class="action-btn small hover-up"
-                                                        href="shop-compare.html"><i class="fi-rs-shuffle"></i></a>
-                                                </div>
-                                                <div class="product-badges product-badges-position product-badges-mrg">
-                                                    <span class="sale">Sale</span>
-                                                </div>
-                                            </div>
-                                            <div class="product-content-wrap">
-                                                <div class="product-category">
-                                                    <a href="shop-grid-right.html">Watch</a>
-                                                </div>
-                                                <h2>
-                                                    <a href="shop-product-full.html">Cotton Leaf Printed</a>
-                                                </h2>
-                                                <div class="rating-result" title="90%">
-                                                    <span>
-                                                        <span>70%</span>
-                                                    </span>
-                                                </div>
-                                                <div class="product-price">
-                                                    <span>$238.85 </span>
-                                                    <span class="old-price">$245.8</span>
-                                                </div>
-                                                <div class="product-action-1 show">
-                                                    <a aria-label="Add To Cart" class="action-btn hover-up"
-                                                        href="shop-cart.html"><i class="fi-rs-shopping-bag-add"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="tab-pane fade" id="tab-three-1" role="tabpanel" aria-labelledby="tab-three-1">
-                                <div class="carausel-4-columns-cover arrow-center position-relative">
-                                    <div class="slider-arrow slider-arrow-2 carausel-4-columns-arrow"
-                                        id="carausel-4-columns-3-arrows"></div>
-                                    <div class="carausel-4-columns carausel-arrow-center" id="carausel-4-columns-3">
-                                        <div class="product-cart-wrap">
-                                            <div class="product-img-action-wrap">
-                                                <div class="product-img product-img-zoom">
-                                                    <a href="shop-product-full.html">
-                                                        <img class="default-img"
-                                                            src="frontend/assets/imgs/shop/product-8-1.jpg"
-                                                            alt="" />
-                                                        <img class="hover-img"
-                                                            src="frontend/assets/imgs/shop/product-8-2.jpg"
-                                                            alt="" />
-                                                    </a>
-                                                </div>
-                                                <div class="product-action-1">
-                                                    <a aria-label="Quick view" class="action-btn small hover-up"
-                                                        data-bs-toggle="modal" data-bs-target="#quickViewModal">
-                                                        <i class="fi-rs-eye"></i></a>
-                                                    <a aria-label="Add To Wishlist" class="action-btn small hover-up"
-                                                        href="shop-wishlist.html"><i class="fi-rs-heart"></i></a>
-                                                    <a aria-label="Compare" class="action-btn small hover-up"
-                                                        href="shop-compare.html"><i class="fi-rs-shuffle"></i></a>
-                                                </div>
-                                                <div class="product-badges product-badges-position product-badges-mrg">
-                                                    <span class="hot">Hot</span>
-                                                </div>
-                                            </div>
-                                            <div class="product-content-wrap">
-                                                <div class="product-category">
-                                                    <a href="shop-grid-right.html">Watch</a>
-                                                </div>
-                                                <h2>
-                                                    <a href="shop-product-full.html">Cotton Leaf Printed</a>
-                                                </h2>
-                                                <div class="rating-result" title="90%">
-                                                    <span>
-                                                        <span>70%</span>
-                                                    </span>
-                                                </div>
-                                                <div class="product-price">
-                                                    <span>$238.85 </span>
-                                                    <span class="old-price">$245.8</span>
-                                                </div>
-                                                <div class="product-action-1 show">
-                                                    <a aria-label="Add To Cart" class="action-btn hover-up"
-                                                        href="shop-cart.html"><i class="fi-rs-shopping-bag-add"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="product-cart-wrap">
-                                            <div class="product-img-action-wrap">
-                                                <div class="product-img product-img-zoom">
-                                                    <a href="shop-product-full.html">
-                                                        <img class="default-img"
-                                                            src="frontend/assets/imgs/shop/product-13-1.jpg"
-                                                            alt="" />
-                                                        <img class="hover-img"
-                                                            src="frontend/assets/imgs/shop/product-13-2.jpg"
-                                                            alt="" />
-                                                    </a>
-                                                </div>
-                                                <div class="product-action-1">
-                                                    <a aria-label="Quick view" class="action-btn small hover-up"
-                                                        data-bs-toggle="modal" data-bs-target="#quickViewModal">
-                                                        <i class="fi-rs-eye"></i></a>
-                                                    <a aria-label="Add To Wishlist" class="action-btn small hover-up"
-                                                        href="shop-wishlist.html"><i class="fi-rs-heart"></i></a>
-                                                    <a aria-label="Compare" class="action-btn small hover-up"
-                                                        href="shop-compare.html"><i class="fi-rs-shuffle"></i></a>
-                                                </div>
-                                                <div class="product-badges product-badges-position product-badges-mrg">
-                                                    <span class="new">New</span>
-                                                </div>
-                                            </div>
-                                            <div class="product-content-wrap">
-                                                <div class="product-category">
-                                                    <a href="shop-grid-right.html">Watch</a>
-                                                </div>
-                                                <h2>
-                                                    <a href="shop-product-full.html">Smart Speaker</a>
-                                                </h2>
-                                                <div class="rating-result" title="90%">
-                                                    <span>
-                                                        <span>70%</span>
-                                                    </span>
-                                                </div>
-                                                <div class="product-price">
-                                                    <span>$138.85 </span>
-                                                    <span class="old-price">$145.8</span>
-                                                </div>
-                                                <div class="product-action-1 show">
-                                                    <a aria-label="Add To Cart" class="action-btn hover-up"
-                                                        href="shop-cart.html"><i class="fi-rs-shopping-bag-add"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="product-cart-wrap">
-                                            <div class="product-img-action-wrap">
-                                                <div class="product-img product-img-zoom">
-                                                    <a href="shop-product-full.html">
-                                                        <img class="default-img"
-                                                            src="frontend/assets/imgs/shop/product-14-1.jpg"
-                                                            alt="" />
-                                                        <img class="hover-img"
-                                                            src="frontend/assets/imgs/shop/product-14-2.jpg"
-                                                            alt="" />
-                                                    </a>
-                                                </div>
-                                                <div class="product-action-1">
-                                                    <a aria-label="Quick view" class="action-btn small hover-up"
-                                                        data-bs-toggle="modal" data-bs-target="#quickViewModal">
-                                                        <i class="fi-rs-eye"></i></a>
-                                                    <a aria-label="Add To Wishlist" class="action-btn small hover-up"
-                                                        href="shop-wishlist.html"><i class="fi-rs-heart"></i></a>
-                                                    <a aria-label="Compare" class="action-btn small hover-up"
-                                                        href="shop-compare.html"><i class="fi-rs-shuffle"></i></a>
-                                                </div>
-                                                <div class="product-badges product-badges-position product-badges-mrg">
-                                                    <span class="best">Best Sell</span>
-                                                </div>
-                                            </div>
-                                            <div class="product-content-wrap">
-                                                <div class="product-category">
-                                                    <a href="shop-grid-right.html">Watch</a>
-                                                </div>
-                                                <h2>
-                                                    <a href="shop-product-full.html">Hugy Speaker</a>
-                                                </h2>
-                                                <div class="rating-result" title="90%">
-                                                    <span>
-                                                        <span>70%</span>
-                                                    </span>
-                                                </div>
-                                                <div class="product-price">
-                                                    <span>$152.85 </span>
-                                                    <span class="old-price">$156.8</span>
-                                                </div>
-                                                <div class="product-action-1 show">
-                                                    <a aria-label="Add To Cart" class="action-btn hover-up"
-                                                        href="shop-cart.html"><i class="fi-rs-shopping-bag-add"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="product-cart-wrap">
-                                            <div class="product-img-action-wrap">
-                                                <div class="product-img product-img-zoom">
-                                                    <a href="shop-product-full.html">
-                                                        <img class="default-img"
-                                                            src="frontend/assets/imgs/shop/product-15-1.jpg"
-                                                            alt="" />
-                                                        <img class="hover-img"
-                                                            src="frontend/assets/imgs/shop/product-15-2.jpg"
-                                                            alt="" />
-                                                    </a>
-                                                </div>
-                                                <div class="product-action-1">
-                                                    <a aria-label="Quick view" class="action-btn small hover-up"
-                                                        data-bs-toggle="modal" data-bs-target="#quickViewModal">
-                                                        <i class="fi-rs-eye"></i></a>
-                                                    <a aria-label="Add To Wishlist" class="action-btn small hover-up"
-                                                        href="shop-wishlist.html"><i class="fi-rs-heart"></i></a>
-                                                    <a aria-label="Compare" class="action-btn small hover-up"
-                                                        href="shop-compare.html"><i class="fi-rs-shuffle"></i></a>
-                                                </div>
-                                                <div class="product-badges product-badges-position product-badges-mrg">
-                                                    <span class="hot">-12%</span>
-                                                </div>
-                                            </div>
-                                            <div class="product-content-wrap">
-                                                <div class="product-category">
-                                                    <a href="shop-grid-right.html">Watch</a>
-                                                </div>
-                                                <h2>
-                                                    <a href="shop-product-full.html">Smart Speaker</a>
-                                                </h2>
-                                                <div class="rating-result" title="90%">
-                                                    <span>
-                                                        <span>70%</span>
-                                                    </span>
-                                                </div>
-                                                <div class="product-price">
-                                                    <span>$238.85 </span>
-                                                    <span class="old-price">$245.8</span>
-                                                </div>
-                                                <div class="product-action-1 show">
-                                                    <a aria-label="Add To Cart" class="action-btn hover-up"
-                                                        href="shop-cart.html"><i class="fi-rs-shopping-bag-add"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="product-cart-wrap">
-                                            <div class="product-img-action-wrap">
-                                                <div class="product-img product-img-zoom">
-                                                    <a href="shop-product-full.html">
-                                                        <img class="default-img"
-                                                            src="frontend/assets/imgs/shop/product-11-1.jpg"
-                                                            alt="" />
-                                                        <img class="hover-img"
-                                                            src="frontend/assets/imgs/shop/product-11-2.jpg"
-                                                            alt="" />
-                                                    </a>
-                                                </div>
-                                                <div class="product-action-1">
-                                                    <a aria-label="Quick view" class="action-btn small hover-up"
-                                                        data-bs-toggle="modal" data-bs-target="#quickViewModal">
-                                                        <i class="fi-rs-eye"></i></a>
-                                                    <a aria-label="Add To Wishlist" class="action-btn small hover-up"
-                                                        href="shop-wishlist.html"><i class="fi-rs-heart"></i></a>
-                                                    <a aria-label="Compare" class="action-btn small hover-up"
-                                                        href="shop-compare.html"><i class="fi-rs-shuffle"></i></a>
-                                                </div>
-                                                <div class="product-badges product-badges-position product-badges-mrg">
-                                                    <span class="sale">Sale</span>
-                                                </div>
-                                            </div>
-                                            <div class="product-content-wrap">
-                                                <div class="product-category">
-                                                    <a href="shop-grid-right.html">Watch</a>
-                                                </div>
-                                                <h2>
-                                                    <a href="shop-product-full.html">Cotton Leaf Printed</a>
-                                                </h2>
-                                                <div class="rating-result" title="90%">
-                                                    <span>
-                                                        <span>70%</span>
-                                                    </span>
-                                                </div>
-                                                <div class="product-price">
-                                                    <span>$238.85 </span>
-                                                    <span class="old-price">$245.8</span>
-                                                </div>
-                                                <div class="product-action-1 show">
-                                                    <a aria-label="Add To Cart" class="action-btn hover-up"
-                                                        href="shop-cart.html"><i class="fi-rs-shopping-bag-add"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div> --}}
-                        <!--End tab-content-->
                     </div>
                     <!--End Col-lg-9-->
                 </div>

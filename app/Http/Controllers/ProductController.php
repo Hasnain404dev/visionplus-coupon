@@ -51,6 +51,8 @@ class ProductController extends Controller
             'name' => 'required',
             'price' => 'required|numeric',
             'discountprice' => 'nullable|numeric|lte:price',
+            'longDescription' => 'nullable|string',
+            'stock' => 'nullable|string',
             'main_image' => 'nullable|image',
             'color_name' => 'array',
             'color_name.*' => 'required|string',
@@ -79,6 +81,7 @@ class ProductController extends Controller
         $product = Product::create([
             'name' => $request->name,
             'description' => $request->description,
+            'longDescription' => $request->longDescription,
             'price' => $price,
             'discountprice' => $discountPrice,
             'discount' => $discount,
@@ -89,6 +92,7 @@ class ProductController extends Controller
             'rim' => $request->rim,
             'status' => $request->status,
             'tags' => $request->tags,
+            'stock' => $request->stock,
             'main_image' => $mainImageName,
         ]);
 
@@ -168,6 +172,7 @@ class ProductController extends Controller
         $product->update([
             'name' => $request->name,
             'description' => $request->description,
+            'longDescription' => $request->longDescription,
             'price' => $price,
             'discountprice' => $discountPrice,
             'discount' => $discount,
@@ -178,6 +183,7 @@ class ProductController extends Controller
             'rim' => $request->rim,
             'status' => $request->status,
             'tags' => $request->tags,
+            'stock' => $request->stock,
             'main_image' => $mainImageName,
         ]);
 
@@ -276,3 +282,5 @@ class ProductController extends Controller
         return redirect()->route('admin.products')->with('success', 'Product deleted successfully!');
     }
 }
+
+

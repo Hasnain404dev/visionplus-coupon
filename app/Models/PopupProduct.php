@@ -22,7 +22,6 @@ class PopupProduct extends Model
 
     protected $casts = [
         'offer_ends_at' => 'datetime',
-        'is_active' => 'boolean',
         'new_price' => 'decimal:2',
         'old_price' => 'decimal:2',
     ];
@@ -42,3 +41,5 @@ class PopupProduct extends Model
         return $this->old_price ? number_format($this->old_price, 2) : null;
     }
 }
+
+

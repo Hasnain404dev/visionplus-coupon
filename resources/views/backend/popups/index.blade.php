@@ -41,8 +41,8 @@
                                 <td>{{ $popup->formatted_old_price ?? 'N/A' }} PKR</td>
                                 <td>
                                     <span
-                                        class="badge rounded-pill {{ $popup->is_active ? 'alert-success' : 'alert-danger' }}">
-                                        {{ $popup->is_active ? 'Active' : 'Inactive' }}
+                                        class="badge rounded-pill {{ $popup->is_active == 1 ? 'alert-success' : 'alert-danger' }}">
+                                        {{ $popup->is_active == 1 ? 'Active' : 'Inactive' }}
                                     </span>
                                 </td>
                                 <td>{{ $popup->offer_ends_at->format('d M Y H:i') }}</td>
@@ -80,3 +80,4 @@
         </div>
     </div>
 @endsection
+

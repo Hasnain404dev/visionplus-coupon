@@ -11,6 +11,8 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\SliderController;
 use App\Http\Controllers\PopupProductController;
 use App\Http\Controllers\FrontendController;
+use App\Http\Controllers\ReviewController;
+use App\Http\Controllers\CartController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -22,6 +24,30 @@ Auth::routes();
 
 Route::get('/', [FrontendController::class, 'index'])->name('frontend.home');
 Route::get('/perchase-guide', [FrontendController::class, 'perchaseGuide'])->name('frontend.perchaseGuide');
+Route::get('/contact-us', [FrontendController::class, 'contactUs'])->name('frontend.contactUs');
+Route::get('/quick-view/{product}', [FrontendController::class, 'quickView'])->name('frontend.quick-view');
+Route::get('/search', [FrontendController::class, 'search'])->name('frontend.search');
+Route::get('/shop', [FrontendController::class, 'shop'])->name('frontend.shop');
+Route::get('/product-detail/{product}', [FrontendController::class, 'productDetail'])->name('frontend.productDetail');
+Route::get('/wishlist', [CartController::class, 'wishList'])->name('frontend.wishList');
+Route::post('/wishlist/add/{product}', [CartController::class, 'addToWishList'])->name('frontend.addToWishList');
+Route::delete('/wishlist/remove/{wishlist}', [CartController::class, 'removeFromWishList'])->name('frontend.removeFromWishList');
+Route::get('/wishlist/count', [CartController::class, 'getWishlistCount'])->name('frontend.getWishlistCount');
+Route::get('/cart', [CartController::class, 'cart'])->name('frontend.cart');
+Route::get('/prescription', [CartController::class, 'prescription'])->name('frontend.prescription');
+Route::get('/cart', [CartController::class, 'viewCart'])->name('frontend.cart');
+Route::post('/remove-from-cart', [CartController::class, 'removeFromCart'])->name('frontend.removeFromCart');
+Route::post('/update-cart', [CartController::class, 'updateCart'])->name('frontend.updateCart');
+
+Route::get('/checkout', [CartController::class, 'checkout'])->name('frontend.checkout');
+
+// Cart routes
+Route::post('/add-to-cart', [CartController::class, 'addToCart'])->name('frontend.addToCart');
+Route::post('/remove-cart-item', [CartController::class, 'removeCartItem'])->name('frontend.removeCartItem');
+Route::post('/update-cart-item', [CartController::class, 'updateCartItem'])->name('frontend.updateCartItem');
+
+// Frontend review route
+Route::post('/product/{product}/review', [App\Http\Controllers\ReviewController::class, 'store'])->name('frontend.review.store');
 
 /*------------------------------------------
 --------------------------------------------
@@ -76,9 +102,45 @@ Route::middleware(['auth', 'user-access:admin'])->group(function () {
     Route::put('/admin/popups/{popupProduct}', [PopupProductController::class, 'update'])->name('popup-products.update');
     Route::delete('/admin/popups/{popupProduct}', [PopupProductController::class, 'destroy'])->name('popup-products.destroy');
 
+
+
+    Route::get('/admin/reviews', [ReviewController::class, 'index'])->name('admin.reviews');
+    Route::put('/admin/reviews/{review}/update-status', [ReviewController::class, 'updateStatus'])->name('admin.reviews.update-status');
+    Route::delete('/admin/reviews/{review}', [ReviewController::class, 'destroy'])->name('admin.reviews.destroy');
 });
 
 Route::get('/virtual-try-on/{product_id}', [VirtualTryOnController::class, 'index'])->name('virtual.try.on');
+
+// Popup route - make sure this is outside any middleware groups
+Route::get('/get-active-popup', [PopupProductController::class, 'getActivePopup'])->name('get-active-popup');
+
+// Add this route to get frame data
+Route::get('/get-frame-data/{id}', function ($id) {
+    $product = \App\Models\Product::findOrFail($id);
+    return response()->json([
+        'id' => $product->id,
+        'name' => $product->name,
+        'price' => $product->discountprice ?? $product->price,
+        'imageUrl' => asset('uploads/products/' . $product->main_image)
+    ]);
+})->name('get.frame.data');
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

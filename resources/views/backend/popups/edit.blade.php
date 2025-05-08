@@ -87,6 +87,9 @@
                                     @checked(old('is_active', $popupProduct->is_active))>
                                 <label class="form-check-label" for="is_active">Active</label>
                             </div>
+                            <small class="form-text text-muted">
+                                When active, this popup will be shown to users who visit the site.
+                            </small>
                         </div>
                     </div>
 
@@ -134,3 +137,4 @@
     }
 </script>
 @endpush
+

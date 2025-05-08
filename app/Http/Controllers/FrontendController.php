@@ -5,6 +5,9 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Slider;
 use App\Models\Product;
+use App\Models\Category;
+use App\Models\Color;
+use App\Models\Wishlist;
 
 class FrontendController extends Controller
 {
@@ -12,11 +15,10 @@ class FrontendController extends Controller
     {
         $sliders = Slider::where('is_active', true)->orderBy('order', 'asc')->get();
 
-        $featuredProducts = Product::where('status', 'featured')->get();
-        $popularProducts = Product::where('status', 'popular')->get();
-        $newProducts = Product::where('status', 'new')->get();
-        $products = Product::all();
-
+        $featuredProducts = Product::with('categories')->where('status', 'featured')->get();
+        $popularProducts = Product::with('categories')->where('status', 'popular')->get();
+        $newProducts = Product::with('categories')->where('status', 'new')->get();
+        $products = Product::with('categories')->get();
         return view('frontend.index', compact(
             'sliders',
             'featuredProducts',
@@ -30,4 +32,128 @@ class FrontendController extends Controller
     {
         return view('frontend.perchaseGuide');
     }
+
+    public function contactUs()
+    {
+        return view('frontend.contactUs');
+    }
+
+    public function shop(Request $request)
+    {
+        $query = Product::with('categories');
+
+        // Sort by status if provided
+        if ($request->has('sort') && !empty($request->get('sort'))) {
+            $sort = $request->get('sort');
+
+            if ($sort === 'featured') {
+                $query->where('status', 'featured');
+            } elseif ($sort === 'popular') {
+                $query->where('status', 'popular');
+            } elseif ($sort === 'new') {
+                $query->where('status', 'new');
+            } elseif ($sort === 'price_low') {
+                $query->orderBy('price', 'asc');
+            } elseif ($sort === 'price_high') {
+                $query->orderBy('price', 'desc');
+            } elseif ($sort === 'date') {
+                $query->orderBy('created_at', 'desc');
+            }
+        }
+
+        // Items per page
+        $perPage = 12; // Default
+        if ($request->has('show') && in_array($request->get('show'), [50, 100, 150, 200])) {
+            $perPage = (int)$request->get('show');
+        }
+
+        // Get paginated products
+        $products = $query->paginate($perPage)->withQueryString();
+
+        // Get other product collections for the view
+        $featuredProducts = Product::with('categories')->where('status', 'featured')->take(8)->get();
+        $popularProducts = Product::with('categories')->where('status', 'popular')->take(8)->get();
+        $newProducts = Product::with('categories')->where('status', 'new')->take(8)->get();
+
+        return view('frontend.shop', compact(
+            'featuredProducts',
+            'popularProducts',
+            'newProducts',
+            'products'
+        ));
+    }
+
+    public function productDetail(Product $product, Request $request){
+        // Load the product with its relationships
+        $product->load(['categories', 'colors']);
+
+        // Get related products from the same categories
+        $relatedProducts = Product::whereHas('categories', function($query) use ($product) {
+            $query->whereIn('categories.id', $product->categories->pluck('id'));
+        })
+        ->where('id', '!=', $product->id)
+        ->take(4)
+        ->get();
+
+        return view('frontend.productDetail', compact('product', 'relatedProducts'));
+    }
+
+    public function quickView(Product $product, Request $request)
+    {
+        // Load the colors relationship
+        $product->load(['categories', 'colors']);
+        // Check if the request wants JSON
+        if ($request->ajax()) {
+            // Return the rendered HTML
+            $html = view('frontend.partials.quick-view-content', compact('product'))->render();
+            return response()->json([
+                'html' => $html,
+                'success' => true
+            ]);
+        }
+
+        // If not AJAX, redirect to product page or home
+        return redirect()->route('frontend.home');
+    }
+
+    public function search(Request $request)
+    {
+        $query = Product::with('categories');
+
+        // Filter by search term
+        if ($request->has('query') && !empty($request->get('query'))) {
+            $searchTerm = $request->get('query');
+            $query->where(function ($q) use ($searchTerm) {
+                $q->where('name', 'like', '%' . $searchTerm . '%')
+                    ->orWhere('description', 'like', '%' . $searchTerm . '%')
+                    ->orWhere('tags', 'like', '%' . $searchTerm . '%');
+            });
+        }
+
+        // Filter by category
+        if ($request->has('category') && !empty($request->get('category'))) {
+            $query->whereHas('categories', function ($q) use ($request) {
+                $q->where('categories.id', $request->get('category'));
+            });
+        }
+
+        $products = $query->paginate(12);
+
+        // Get other data needed for the index page
+        $sliders = Slider::where('is_active', true)->orderBy('order', 'asc')->get();
+        $featuredProducts = Product::with('categories')->where('status', 'featured')->get();
+        $popularProducts = Product::with('categories')->where('status', 'popular')->get();
+        $newProducts = Product::with('categories')->where('status', 'new')->get();
+
+        return view('frontend.index', compact(
+            'sliders',
+            'featuredProducts',
+            'popularProducts',
+            'newProducts',
+            'products'
+        ));
+    }
 }
+
+
+

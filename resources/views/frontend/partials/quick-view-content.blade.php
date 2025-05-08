@@ -1,0 +1,147 @@
+@if(isset($product) && $product)
+<div class="row">
+    <div class="col-md-6 col-sm-12 col-xs-12">
+        <div class="detail-gallery">
+            <span class="zoom-icon"><i class="fi-rs-search"></i></span>
+            <!-- MAIN SLIDES -->
+            <div class="product-image-slider">
+                <!-- Main product image -->
+                @if($product->main_image)
+                <figure class="border-radius-10">
+                    <img src="{{ asset('uploads/products/' . $product->main_image) }}" alt="{{ $product->name }}" data-index="0" />
+                </figure>
+                @else
+                <figure class="border-radius-10">
+                    <img src="{{ asset('frontend/assets/imgs/shop/product-placeholder.jpg') }}" alt="{{ $product->name }}" data-index="0" />
+                </figure>
+                @endif
+
+                <!-- Color images -->
+                @if(isset($product->colors) && $product->colors->count() > 0)
+                    @foreach($product->colors as $index => $color)
+                        @if($color->image)
+                            <figure class="border-radius-10">
+                                <img src="{{ asset('uploads/products/colors/' . $color->image) }}" alt="{{ $product->name }} - {{ $color->color_name }}" data-index="{{ $index + 1 }}" data-color="{{ $color->color_name }}" />
+                            </figure>
+                        @endif
+                    @endforeach
+                @endif
+            </div>
+
+            <!-- THUMBNAILS -->
+            <div class="slider-nav-thumbnails pl-15 pr-15">
+                <!-- Main image thumbnail -->
+                @if($product->main_image)
+                <div>
+                    <img src="{{ asset('uploads/products/' . $product->main_image) }}" alt="{{ $product->name }}" data-index="0" />
+                </div>
+                @else
+                <div>
+                    <img src="{{ asset('frontend/assets/imgs/shop/product-placeholder.jpg') }}" alt="{{ $product->name }}" data-index="0" />
+                </div>
+                @endif
+
+                <!-- Color image thumbnails -->
+                @if(isset($product->colors) && $product->colors->count() > 0)
+                    @foreach($product->colors as $index => $color)
+                        @if($color->image)
+                            <div>
+                                <img src="{{ asset('uploads/products/colors/' . $color->image) }}" alt="{{ $product->name }} - {{ $color->color_name }}" data-index="{{ $index + 1 }}" data-color="{{ $color->color_name }}" />
+                            </div>
+                        @endif
+                    @endforeach
+                @endif
+            </div>
+        </div>
+        <!-- End Gallery -->
+        <div class="social-icons single-share">
+            <ul class="text-grey-5 d-inline-block">
+                <li><strong class="mr-10">Share this:</strong></li>
+                <li class="social-facebook">
+                    <a href="#"><img src="{{ asset('frontend/assets/imgs/theme/icons/icon-facebook.svg') }}" alt="" /></a>
+                </li>
+                <li class="social-twitter">
+                    <a href="#"><img src="{{ asset('frontend/assets/imgs/theme/icons/icon-twitter.svg') }}" alt="" /></a>
+                </li>
+                <li class="social-instagram">
+                    <a href="#"><img src="{{ asset('frontend/assets/imgs/theme/icons/icon-instagram.svg') }}" alt="" /></a>
+                </li>
+                <li class="social-linkedin">
+                    <a href="#"><img src="{{ asset('frontend/assets/imgs/theme/icons/icon-pinterest.svg') }}" alt="" /></a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div class="col-md-6 col-sm-12 col-xs-12">
+        <div class="detail-info">
+            <h3 class="title-detail mt-30">{{ $product->name }}</h3>
+            <div class="clearfix product-price-cover">
+                <div class="product-price primary-color float-left">
+                    <ins><span class="text-brand">Rs {{ $product->price }}</span></ins>
+                    @if(isset($product->discountprice) && $product->discountprice)
+                        <ins><span class="old-price font-md ml-15">Rs {{ $product->discountprice }}</span></ins>
+                        <span class="save-price font-md color3 ml-15">{{ $product->discount }}% Off</span>
+                    @endif
+                </div>
+            </div>
+            <div class="bt-1 border-color-1 mt-15 mb-15"></div>
+            <div class="short-desc mb-30">
+                <p class="font-sm">{{ $product->description ?? 'No description available' }}</p>
+            </div>
+
+            @if(isset($product->colors) && $product->colors->count() > 0)
+                <div class="attr-detail attr-color mb-15">
+                    <strong class="mr-10">Color</strong>
+                    <div class="color-buttons mt-2">
+                        @foreach($product->colors as $index => $color)
+                            @if($color->image)
+                                <button type="button" class="btn btn-sm color-button mb-2 mr-2"
+                                        data-index="{{ $index + 1 }}"
+                                        data-color="{{ $color->color_name }}"
+                                        style="background-color: {{ strtolower($color->color_name) }}; color: #fff; border: 1px solid #ddd;">
+                                    {{ $color->color_name }}
+                                </button>
+                            @endif
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+
+            <div class="bt-1 border-color-1 mt-30 mb-30"></div>
+            <div class="detail-extralink">
+                <div class="detail-qty border radius">
+                    <a href="#" class="qty-down"><i class="fi-rs-angle-small-down"></i></a>
+                    <span class="qty-val">1</span>
+                    <a href="#" class="qty-up"><i class="fi-rs-angle-small-up"></i></a>
+                </div>
+                <div class="product-extra-link2">
+                    <button type="submit" class="button button-add-to-cart">
+                        Add to cart
+                    </button>
+                    <a aria-label="Add To Wishlist" class="action-btn hover-up" href="shop-wishlist.html">
+                        <i class="fi-rs-heart"></i>
+                    </a>
+                </div>
+                <div class="selec-btns" style="display: flex; gap: 10px; flex-wrap: wrap">
+                    <a class="select-lens" href="prescription.html">Select Lens</a>
+                    <a class="select-lens" href="https://wa.me/923391339339?text=Hi%20Vision%20Plus%20Optical,%20I%20want%20to%20place%20an%20order.%20Please%20assist%20me.">
+                        Order On WhatsApp
+                    </a>
+                </div>
+            </div>
+            <ul class="product-meta font-xs color-grey mt-50">
+                <li class="mb-5">SKU: <a href="#">FWM{{ $product->id }}</a></li>
+                <li>
+                    Availability:<span class="in-stock text-success ml-5">{{ $product->stock ?? 8 }} Items In Stock</span>
+                </li>
+            </ul>
+        </div>
+        <!-- Detail Info -->
+    </div>
+</div>
+@else
+<div class="alert alert-danger">
+    Product information not available.
+</div>
+@endif
+
