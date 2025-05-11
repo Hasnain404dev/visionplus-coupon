@@ -13,6 +13,7 @@ use App\Http\Controllers\PopupProductController;
 use App\Http\Controllers\FrontendController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\PrescriptionController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -114,16 +115,18 @@ Route::get('/virtual-try-on/{product_id}', [VirtualTryOnController::class, 'inde
 // Popup route - make sure this is outside any middleware groups
 Route::get('/get-active-popup', [PopupProductController::class, 'getActivePopup'])->name('get-active-popup');
 
-// Add this route to get frame data
-Route::get('/get-frame-data/{id}', function ($id) {
-    $product = \App\Models\Product::findOrFail($id);
-    return response()->json([
-        'id' => $product->id,
-        'name' => $product->name,
-        'price' => $product->discountprice ?? $product->price,
-        'imageUrl' => asset('uploads/products/' . $product->main_image)
-    ]);
-})->name('get.frame.data');
+// Prescription routes
+Route::get('/prescription/{productId}', [PrescriptionController::class, 'show'])->name('prescription.show');
+Route::post('/prescriptions/store', [PrescriptionController::class, 'store'])->name('prescription.store');
+
+// Product API route
+Route::get('/products/{id}', [PrescriptionController::class, 'getProductData']);
+
+Route::post('/place-order', [OrderController::class, 'placeOrder'])->name('frontend.placeOrder');
+Route::get('/order-complete', [FrontendController::class, 'orderComplete'])->name('frontend.orderComplete');
+
+
+
 
 
 

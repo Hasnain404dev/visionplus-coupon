@@ -505,124 +505,117 @@ function generatePdRow() {
     )} mm</td></tr>`;
 }
 
-// Modified submitOrder to handle updated pdDual structure and add to cart
+// Modified submitOrder function to fix the JSON parsing error
 async function submitOrder() {
-    const frameData = await loadFrameData();
-
-    if (!frameData || !frameData.id) {
-        alert("Error: Could not retrieve frame information. Please try again.");
-        console.error("Frame data missing:", frameData);
-        return;
-    }
-
-    console.log("Submitting order with frame ID:", frameData.id);
-
-    const formattedOrderData = {
-        frame_id: frameData.id,
-        lens_type: lensTypeLabels[formData.lensType] || null,
-        lens_feature: featureLabels[formData.lensFeature] || null,
-        lens_option: formData.lensOption || null,
-        lens_price: formData.lensPrice || 0,
-        total_price: formData.totalPrice || 0,
-        prescriptionType: formData.prescriptionType,
-        prescription: {},
-        imageUploaded: !!formData.image
-    };
-
-    // Format prescription data based on type
-    if (formData.lensType === "reading" && formData.prescriptionType === "manual") {
-        formattedOrderData.prescription = {
-            readingMagnification: formData.prescription.readingMagnification
-        };
-    } else if (formData.prescriptionType === "manual" && formData.lensType !== "non-prescription") {
-        formattedOrderData.prescription = {
-            od: formData.prescription.od,
-            os: formData.prescription.os,
-            pd: formData.prescription.pd,
-            pdDual: formData.prescription.pdDual
-        };
-    }
-
-    console.log("Sending order data:", formattedOrderData);
-
-    // Send data to server
     try {
-        const response = await fetch('/add-to-cart-with-lens', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+        const frameData = await loadFrameData();
+        const formattedOrderData = {
+            lensType: lensTypeLabels[formData.lensType] || null,
+            lensFeature: featureLabels[formData.lensFeature] || null,
+            lensOption: formData.lensOption || null,
+            lensPrice: formData.lensPrice || 0,
+            totalPrice: formData.totalPrice || 0,
+            prescriptionType: formData.prescriptionType,
+            prescription: {},
+            imageUploaded: !!formData.image,
+            frame: {
+                id: String(frameData.id), // Convert to string
+                name: frameData.name,
+                price: frameData.price,
+                imageUrl: frameData.imageUrl,
             },
-            body: JSON.stringify(formattedOrderData)
+        };
+
+        // Add prescription-specific data
+        if (
+            formData.lensType === "reading" &&
+            formData.prescriptionType === "manual"
+        ) {
+            formattedOrderData.prescription.magnificationStrength = formData.prescription.readingMagnification;
+        } else if (
+            formData.prescriptionType === "manual" &&
+            formData.lensType !== "non-prescription"
+        ) {
+            formattedOrderData.prescription.rightEye = formData.prescription.od;
+            formattedOrderData.prescription.leftEye = formData.prescription.os;
+            formattedOrderData.prescription.pupillaryDistance = document.getElementById("dualPd").checked
+                ? {
+                      right: formData.prescription.pdDual.right,
+                      left: formData.prescription.pdDual.left,
+                  }
+                : {
+                      single: formData.prescription.pd,
+                  };
+        }
+
+        console.log("Sending data:", JSON.stringify(formattedOrderData));
+
+        // Get the CSRF token
+        const token = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+        // Send prescription data to backend
+        const response = await fetch("/prescriptions/store", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRF-TOKEN": token
+            },
+            body: JSON.stringify(formattedOrderData),
         });
 
-        const result = await response.json();
-        console.log("Server response:", result);
-
-        if (result.success) {
-            // Redirect to cart page
-            window.location.href = '/cart';
-        } else {
-            alert('Error adding to cart: ' + result.message);
+        // Check if response is OK before trying to parse JSON
+        if (!response.ok) {
+            const errorText = await response.text();
+            console.error("Server error response:", errorText);
+            throw new Error(`Server error: ${response.status} ${response.statusText}`);
         }
+
+        const result = await response.json();
+        console.log("Success response:", result);
+
+        // Show success message
+        const successPopup = document.getElementById("successPopup");
+        successPopup.classList.add("show");
+
+        // Redirect to checkout page after delay
+        setTimeout(() => {
+            successPopup.classList.remove("show");
+            window.location.href = `/checkout?prescription_id=${result.prescription_id}`;
+        }, 2000);
     } catch (error) {
-        console.error('Error submitting order:', error);
-        alert('Error submitting order. Please try again.');
+        console.error("Error saving prescription:", error);
+        alert("There was an error saving your prescription. Please try again.");
     }
 }
 
 // Existing functions unchanged
 async function loadFrameData() {
-    let frameData = JSON.parse(sessionStorage.getItem("frameData") || "{}");
-    if (!frameData || !frameData.id) {
-        try {
-            const urlParams = new URLSearchParams(window.location.search);
-            const frameId = urlParams.get("frameId");
+    // Get product data from the controller endpoint
+    try {
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get("productId");
 
-            if (!frameId) {
-                throw new Error("No frame ID provided in URL");
-            }
-
-            console.log("Loading frame data for ID:", frameId);
-
-            // Use jQuery AJAX
-            return new Promise((resolve, reject) => {
-                $.ajax({
-                    url: `/get-frame-data/${frameId}`,
-                    type: 'GET',
-                    dataType: 'json',
-                    success: function(data) {
-                        console.log("Loaded frame data:", data);
-                        sessionStorage.setItem("frameData", JSON.stringify(data));
-                        resolve(data);
-                    },
-                    error: function(xhr, status, error) {
-                        console.error("Error loading frame data:", error);
-                        // Use default data if AJAX call fails
-                        const defaultData = {
-                            id: frameId || "unknown",
-                            name: "Unknown Frame",
-                            price: 0,
-                            imageUrl: "https://via.placeholder.com/300",
-                        };
-                        sessionStorage.setItem("frameData", JSON.stringify(defaultData));
-                        resolve(defaultData);
-                    }
-                });
-            });
-        } catch (error) {
-            console.error("Error in loadFrameData:", error);
-            const urlParams = new URLSearchParams(window.location.search);
-            frameData = {
-                id: urlParams.get("frameId") || "unknown",
-                name: "Unknown Frame",
-                price: 0,
-                imageUrl: "https://via.placeholder.com/300",
-            };
-            sessionStorage.setItem("frameData", JSON.stringify(frameData));
+        if (!productId) {
+            throw new Error("Product ID not provided");
         }
+
+        const response = await fetch(`/products/${productId}`);
+        if (!response.ok) throw new Error("Failed to fetch product data");
+
+        const productData = await response.json();
+
+        return {
+            id: productData.id,
+            name: productData.name,
+            price: productData.price,
+            imageUrl: productData.main_image
+                ? `/uploads/products/${productData.main_image}`
+                : "https://via.placeholder.com/300",
+        };
+    } catch (error) {
+        console.error("Error loading product data:", error);
+        return {};
     }
-    return frameData;
 }
 
 async function displayEyeframeDetails() {
@@ -985,7 +978,7 @@ function initializeNonPrescriptionFeatures() {
             div.className = "cardT";
             div.setAttribute("data-lensFeature", feature);
             div.innerHTML = `
-    <img class="cardT-image" src="./frontend/assets/images/${opt.name
+    <img class="cardT-image" src="../frontend/assets/images/${opt.name
         .replace(/\s+/g, "-")
         .toLowerCase()}.jpg" alt="${opt.name} Lens Option Icon">
     <div class="details"><div class="cardT-title">${opt.name}<span>Rs:${
@@ -1024,7 +1017,7 @@ function initializeLensFeatures() {
         div.className = "cardT";
         div.setAttribute("data-lensFeature", feature);
         div.innerHTML = `
-  <img class="cardT-image" src="./frontend/assets/images/${feature}.jpg" alt="${featureLabels[feature]} Lens Icon">
+  <img class="cardT-image" src="../frontend/assets/images/${feature}.jpg" alt="${featureLabels[feature]} Lens Icon">
   <div class="details"><div class="cardT-title">${featureLabels[feature]}</div>
   <div class="cardT-desc">${featureDescriptions[feature]}</div></div>
 `;
@@ -1061,7 +1054,7 @@ function initializeLensOptions() {
             const div = document.createElement("div");
             div.className = "cardT";
             div.innerHTML = `
-    <img class="cardT-image" src="./frontend/assets/images/${opt.name
+    <img class="cardT-image" src="../frontend/assets/images/${opt.name
         .replace(/\s+/g, "-")
         .toLowerCase()}.jpg" alt="${opt.name} Lens Option Icon">
     <div class="details"><div class="cardT-title">${opt.name} <span>Rs:${
@@ -1089,11 +1082,20 @@ function initializeLensOptions() {
     }
 }
 
-function updateTotalPrice() {
-    const frameData = JSON.parse(sessionStorage.getItem("frameData") || "{}");
-    formData.totalPrice = (formData.lensPrice || 0) + (frameData.price || 0);
-    if (currentStep === 5) {
-        updateSummary();
+async function updateTotalPrice() {
+    try {
+        const frameData = await loadFrameData();
+        const framePrice = parseFloat(frameData.price) || 0;
+        const lensPrice = parseFloat(formData.lensPrice) || 0;
+
+        formData.totalPrice = framePrice + lensPrice;
+
+        if (currentStep === 5) {
+            updateSummary();
+        }
+    } catch (error) {
+        console.error("Error calculating total price:", error);
+        formData.totalPrice = 0;
     }
 }
 
@@ -1272,8 +1274,6 @@ function resetForm() {
     updateProgressBar();
     playAudio("step1");
 }
-
-
 
 
 

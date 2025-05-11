@@ -113,13 +113,6 @@ class CartController extends Controller
 
         return response()->json(['count' => $count]);
     }
-
-    public function prescription()
-    {
-
-        return view('frontend.prescription');
-    }
-
     /**
      * Add product to cart
      */
@@ -410,7 +403,23 @@ class CartController extends Controller
 
     public function checkout()
     {
-        return view('frontend.checkout');
+        // Get cart items to display on checkout page
+        $userId = Auth::id();
+        $sessionId = session()->getId();
+
+        $cartItems = Cart::where(function($query) use ($userId, $sessionId) {
+            if ($userId) {
+                $query->where('user_id', $userId);
+            } else {
+                $query->where('session_id', $sessionId);
+            }
+        })->with('product')->get();
+
+        if ($cartItems->isEmpty()) {
+            return redirect()->route('frontend.cart')->with('error', 'Your cart is empty');
+        }
+
+        return view('frontend.checkout', compact('cartItems'));
     }
 }
 

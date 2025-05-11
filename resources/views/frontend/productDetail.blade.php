@@ -108,7 +108,8 @@
                                                 <a href="#" class="qty-up"><i class="fi-rs-angle-small-up"></i></a>
                                             </div>
                                             <div class="product-extra-link2">
-                                                <button type="button" class="button button-add-to-cart add-to-cart-btn" data-product-id="{{ $product->id }}">Add to cart</button>
+                                                <button type="button" class="button button-add-to-cart add-to-cart-btn"
+                                                    data-product-id="{{ $product->id }}">Add to cart</button>
                                                 <a aria-label="Add To Wishlist" class="action-btn hover-up"
                                                     href="javascript:void(0);"
                                                     onclick="event.preventDefault(); document.getElementById('add-to-wishlist-{{ $product->id }}').submit();"><i
@@ -123,7 +124,7 @@
                                         </div>
                                         <div class="selec-btns" style="display: flex; gap: 10px; flex-wrap: wrap;">
                                             <a class="select-lens"
-                                                href="{{ route('frontend.prescription', ['frameId' => $product->id]) }}">Select
+                                                href="{{ route('prescription.show', $product->id) }}">Select
                                                 Lens</a>
                                             <a class="select-lens"
                                                 href="https://wa.me/923391339339?text=Hi%20Vision%20Plus%20Optical,%20I%20want%20to%20place%20an%20order%20for%20{{ urlencode($product->name) }}.%20Please%20assist%20me.">Order
@@ -419,81 +420,78 @@
         });
     </script>
     @push('scripts')
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Make sure jQuery is loaded
-            if (typeof jQuery !== 'undefined') {
-                // Add to cart functionality
-                $('.add-to-cart-btn').on('click', function(e) {
-                    e.preventDefault();
-                    console.log('Add to cart clicked'); // Debug log
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                // Make sure jQuery is loaded
+                if (typeof jQuery !== 'undefined') {
+                    // Add to cart functionality
+                    $('.add-to-cart-btn').on('click', function(e) {
+                        e.preventDefault();
+                        console.log('Add to cart clicked'); // Debug log
 
-                    const productId = $(this).data('product-id');
-                    const quantity = parseInt($('.qty-val').text());
-                    const button = $(this);
+                        const productId = $(this).data('product-id');
+                        const quantity = parseInt($('.qty-val').text());
+                        const button = $(this);
 
-                    console.log('Product ID:', productId, 'Quantity:', quantity); // Debug log
+                        console.log('Product ID:', productId, 'Quantity:', quantity); // Debug log
 
-                    // Show loading state
-                    button.prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> Adding...');
+                        // Show loading state
+                        button.prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> Adding...');
 
-                    $.ajax({
-                        url: '{{ route("frontend.addToCart") }}',
-                        type: 'POST',
-                        data: {
-                            product_id: productId,
-                            quantity: quantity,
-                            _token: '{{ csrf_token() }}'
-                        },
-                        success: function(response) {
-                            console.log('Success response:', response); // Debug log
-                            if (response.success) {
-                                toastr.success(response.message);
-                                // Update cart count in header
-                                if (response.cart_count !== undefined) {
-                                    $('.cart-count').text(response.cart_count);
+                        $.ajax({
+                            url: '{{ route('frontend.addToCart') }}',
+                            type: 'POST',
+                            data: {
+                                product_id: productId,
+                                quantity: quantity,
+                                _token: '{{ csrf_token() }}'
+                            },
+                            success: function(response) {
+                                console.log('Success response:', response); // Debug log
+                                if (response.success) {
+                                    toastr.success(response.message);
+                                    // Update cart count in header
+                                    if (response.cart_count !== undefined) {
+                                        $('.cart-count').text(response.cart_count);
+                                    }
+                                } else {
+                                    toastr.error(response.message);
                                 }
-                            } else {
-                                toastr.error(response.message);
+                            },
+                            error: function(xhr, status, error) {
+                                console.error('AJAX Error:', status, error); // Debug log
+                                console.error('Response:', xhr.responseText); // Debug log
+                                let errorMessage = 'Error adding product to cart';
+                                if (xhr.responseJSON && xhr.responseJSON.message) {
+                                    errorMessage = xhr.responseJSON.message;
+                                }
+                                toastr.error(errorMessage);
+                            },
+                            complete: function() {
+                                console.log('AJAX complete'); // Debug log
+                                button.prop('disabled', false).html('Add to cart');
                             }
-                        },
-                        error: function(xhr, status, error) {
-                            console.error('AJAX Error:', status, error); // Debug log
-                            console.error('Response:', xhr.responseText); // Debug log
-                            let errorMessage = 'Error adding product to cart';
-                            if (xhr.responseJSON && xhr.responseJSON.message) {
-                                errorMessage = xhr.responseJSON.message;
-                            }
-                            toastr.error(errorMessage);
-                        },
-                        complete: function() {
-                            console.log('AJAX complete'); // Debug log
-                            button.prop('disabled', false).html('Add to cart');
+                        });
+                    });
+
+                    // Quantity buttons
+                    $('.qty-up').on('click', function(e) {
+                        e.preventDefault();
+                        let val = parseInt($('.qty-val').text());
+                        $('.qty-val').text(val + 1);
+                    });
+
+                    $('.qty-down').on('click', function(e) {
+                        e.preventDefault();
+                        let val = parseInt($('.qty-val').text());
+                        if (val > 1) {
+                            $('.qty-val').text(val - 1);
                         }
                     });
-                });
-
-                // Quantity buttons
-                $('.qty-up').on('click', function(e) {
-                    e.preventDefault();
-                    let val = parseInt($('.qty-val').text());
-                    $('.qty-val').text(val + 1);
-                });
-
-                $('.qty-down').on('click', function(e) {
-                    e.preventDefault();
-                    let val = parseInt($('.qty-val').text());
-                    if (val > 1) {
-                        $('.qty-val').text(val - 1);
-                    }
-                });
-            } else {
-                console.error('jQuery is not loaded!');
-            }
-        });
-    </script>
+                } else {
+                    console.error('jQuery is not loaded!');
+                }
+            });
+        </script>
     @endpush
 @endsection
-
-
-

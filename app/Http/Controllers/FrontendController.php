@@ -8,6 +8,8 @@ use App\Models\Product;
 use App\Models\Category;
 use App\Models\Color;
 use App\Models\Wishlist;
+use App\Models\Cart;
+use Illuminate\Support\Facades\Auth;
 
 class FrontendController extends Controller
 {
@@ -153,7 +155,12 @@ class FrontendController extends Controller
             'products'
         ));
     }
+
+    public function orderComplete()
+    {
+        return view('frontend.orderComplete');
+    }
+
+   
 }
-
-
 

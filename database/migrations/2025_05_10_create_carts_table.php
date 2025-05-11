@@ -19,7 +19,7 @@ return new class extends Migration
             $table->integer('quantity')->default(1);
             $table->decimal('total_price', 10, 2);
             $table->timestamps();
-            
+
             // Ensure a product is only added once per user or session
             $table->index(['user_id', 'product_id']);
             $table->index(['session_id', 'product_id']);
