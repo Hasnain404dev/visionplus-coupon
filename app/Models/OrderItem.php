@@ -10,7 +10,11 @@ class OrderItem extends Model
     use HasFactory;
 
     protected $fillable = [
-        'order_id', 'product_id', 'quantity', 'price', 'total'
+        'order_id',
+        'product_id',
+        'quantity',
+        'price',
+        'total',
     ];
 
     public function order()
@@ -22,4 +26,11 @@ class OrderItem extends Model
     {
         return $this->belongsTo(Product::class);
     }
+
+    public function prescription()
+    {
+        return $this->belongsTo(Prescription::class, 'product_id', 'product_id');
+    }
 }
+
+

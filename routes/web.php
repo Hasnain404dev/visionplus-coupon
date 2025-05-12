@@ -70,6 +70,10 @@ Route::middleware(['auth', 'user-access:admin'])->group(function () {
     Route::get('/admin/home', [HomeController::class, 'adminHome'])->name('admin.home');
     Route::get('/admin/dashboard', [DashboardController::class, 'dashboard'])->name('admin.dashboard');
     Route::get('/admin/customer', [DashboardController::class, 'customerData'])->name('admin.customersData');
+    Route::get('/admin/customer/{id}', [DashboardController::class, 'customerDetail'])->name('admin.customers.detail');
+    Route::delete('/admin/customer/delete/{id}', [DashboardController::class, 'customerDelete'])->name('admin.customers.delete');
+    Route::get('/admin/customer/export', [DashboardController::class, 'customersExport'])->name('admin.customers.export');
+
     Route::get('/admin/products', [ProductController::class, 'products'])->name('admin.products');
     Route::get('/admin/product/create', [ProductController::class, 'createProduct'])->name('admin.product.create');
     Route::post('admin/products/store', [ProductController::class, 'productStore'])->name('admin.product.store');
@@ -78,7 +82,13 @@ Route::middleware(['auth', 'user-access:admin'])->group(function () {
     Route::put('/admin/products/update/{id}', [ProductController::class, 'productUpdate'])->name('admin.product.update');
 
     Route::get('/admin/orders', [OrderController::class, 'orders'])->name('admin.orders');
-    Route::get('/admin/order/detail', [OrderController::class, 'orderDetail'])->name('admin.orders.orderDetail');
+    Route::get('/admin/order/detail/{id}', [OrderController::class, 'orderDetail'])->name('admin.orders.orderDetail');
+    Route::get('/admin/order/edit/{id}', [OrderController::class, 'edit'])->name('admin.orders.edit');
+    Route::put('/admin/order/update/{id}', [OrderController::class, 'update'])->name('admin.orders.update');
+    Route::delete('/admin/order/delete/{id}', [OrderController::class, 'delete'])->name('admin.orders.delete');
+
+
+
 
     Route::get('/admin/reviews', [DashboardController::class, 'reviews'])->name('admin.reviews');
 
@@ -124,26 +134,5 @@ Route::get('/products/{id}', [PrescriptionController::class, 'getProductData']);
 
 Route::post('/place-order', [OrderController::class, 'placeOrder'])->name('frontend.placeOrder');
 Route::get('/order-complete', [FrontendController::class, 'orderComplete'])->name('frontend.orderComplete');
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 

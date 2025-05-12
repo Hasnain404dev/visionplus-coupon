@@ -32,50 +32,50 @@
         <nav>
             <ul class="menu-aside">
                 <li class="menu-item {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
-                    <a class="menu-link" href="{{ route('admin.dashboard') }}"> <i
-                            class="icon material-icons md-home"></i>
+                    <a class="menu-link" href="{{ route('admin.dashboard') }}">
+                        <i class="icon material-icons md-home"></i>
                         <span class="text">Dashboard</span>
                     </a>
                 </li>
-                <li class="menu-item {{ request()->routeIs('admin.categories') ? 'active' : '' }}">
-                    <a class="menu-link" href="{{ route('admin.sliders') }}"> <i
-                            class="icon material-icons md-shopping_bag"></i>
+                <li class="menu-item {{ request()->routeIs('admin.sliders*') ? 'active' : '' }}">
+                    <a class="menu-link" href="{{ route('admin.sliders') }}">
+                        <i class="icon material-icons md-slideshow"></i>
                         <span class="text">Sliders</span>
                     </a>
                 </li>
-                <li class="menu-item {{ request()->routeIs('admin.categories') ? 'active' : '' }}">
-                    <a class="menu-link" href="{{ route('admin.categories') }}"> <i
-                            class="icon material-icons md-shopping_bag"></i>
+                <li class="menu-item {{ request()->routeIs('admin.categories*') ? 'active' : '' }}">
+                    <a class="menu-link" href="{{ route('admin.categories') }}">
+                        <i class="icon material-icons md-category"></i>
                         <span class="text">Categories</span>
                     </a>
                 </li>
-                <li class="menu-item {{ request()->routeIs('admin.products') ? 'active' : '' }}">
-                    <a class="menu-link" href="{{ route('admin.products') }}"> <i
-                            class="icon material-icons md-shopping_bag"></i>
+                <li class="menu-item {{ request()->routeIs('admin.products*') ? 'active' : '' }}">
+                    <a class="menu-link" href="{{ route('admin.products') }}">
+                        <i class="icon material-icons md-shopping_bag"></i>
                         <span class="text">Products</span>
                     </a>
                 </li>
-                <li class="menu-item {{ request()->routeIs('admin.customersData') ? 'active' : '' }}">
-                    <a class="menu-link" href="{{ route('admin.customersData') }}"> <i
-                            class="icon material-icons md-person"></i>
+                <li class="menu-item {{ request()->routeIs('admin.customersData*') ? 'active' : '' }}">
+                    <a class="menu-link" href="{{ route('admin.customersData') }}">
+                        <i class="icon material-icons md-person"></i>
                         <span class="text">Customers</span>
                     </a>
                 </li>
-                <li class="menu-item {{ request()->routeIs('admin.orders') ? 'active' : '' }}">
-                    <a class="menu-link" href="{{ route('admin.orders') }}"> <i
-                            class="icon material-icons md-shopping_cart"></i>
+                <li class="menu-item {{ request()->routeIs('admin.orders*') ? 'active' : '' }}">
+                    <a class="menu-link" href="{{ route('admin.orders') }}">
+                        <i class="icon material-icons md-shopping_cart"></i>
                         <span class="text">Orders</span>
                     </a>
                 </li>
-                <li class="menu-item {{ request()->routeIs('admin.reviews') ? 'active' : '' }}">
-                    <a class="menu-link" href="{{ route('admin.reviews') }}"> <i
-                            class="icon material-icons md-comment"></i>
+                <li class="menu-item {{ request()->routeIs('admin.reviews*') ? 'active' : '' }}">
+                    <a class="menu-link" href="{{ route('admin.reviews') }}">
+                        <i class="icon material-icons md-comment"></i>
                         <span class="text">Reviews</span>
                     </a>
                 </li>
-                <li class="menu-item {{ request()->routeIs('admin.reviews') ? 'active' : '' }}">
-                    <a class="menu-link" href="{{ route('admin.popups') }}"> <i
-                            class="icon material-icons md-comment"></i>
+                <li class="menu-item {{ request()->routeIs('admin.popups*') ? 'active' : '' }}">
+                    <a class="menu-link" href="{{ route('admin.popups') }}">
+                        <i class="icon material-icons md-filter_none"></i>
                         <span class="text">Popups</span>
                     </a>
                 </li>
@@ -187,3 +187,5 @@
 </body>
 
 </html>
+
+

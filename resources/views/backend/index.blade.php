@@ -28,7 +28,7 @@
                     <span class="icon icon-sm rounded-circle bg-success-light"><i
                             class="text-success material-icons md-local_shipping"></i></span>
                     <div class="text">
-                        <h6 class="mb-1 card-title">Orders</h6> <span>53.668</span>
+                        <h6 class="mb-1 card-title">Orders</h6> <span>{{$orders}}</span>
                     </div>
                 </article>
             </div>
@@ -40,7 +40,7 @@
                             class="text-primary material-icons md-monetization_on"></i></span>
                     <div class="text">
                         <h6 class="mb-1 card-title">Users</h6>
-                        <span>456</span>
+                        <span>{{$customers}}</span>
                     </div>
                 </article>
             </div>

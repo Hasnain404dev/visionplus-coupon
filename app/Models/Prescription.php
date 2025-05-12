@@ -97,3 +97,4 @@ class Prescription extends Model
         return $this->prescription_data['pupillaryDistance'];
     }
 }
+

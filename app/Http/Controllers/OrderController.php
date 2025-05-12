@@ -7,18 +7,99 @@ use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Cart;
 use App\Models\Customer;
+use App\Models\Prescription;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class OrderController extends Controller
 {
-    public function orders(){
-        return view('backend.orders.index');
+    public function orders(Request $request)
+    {
+        // Start with a base query
+        $query = Order::with('items.product')->latest();
+
+        // Apply filters if provided
+        if ($request->has('search') && !empty($request->search)) {
+            $search = $request->search;
+            $query->where(function($q) use ($search) {
+                $q->where('order_number', 'like', "%{$search}%")
+                  ->orWhere('first_name', 'like', "%{$search}%")
+                  ->orWhere('last_name', 'like', "%{$search}%")
+                  ->orWhere('email', 'like', "%{$search}%");
+            });
+        }
+
+        // Filter by status if provided
+        if ($request->has('status') && !empty($request->status)) {
+            $query->where('status', $request->status);
+        }
+
+        // Determine items per page
+        $perPage = 20;
+        if ($request->has('show') && in_array($request->show, [20, 30, 40])) {
+            $perPage = (int)$request->show;
+        }
+
+        // Get paginated results
+        $orders = $query->paginate($perPage)->withQueryString();
+
+        return view('backend.orders.index', compact('orders'));
     }
 
-    public function orderDetail(){
-        return view('backend.orders.orderDetail');
+    public function orderDetail($id)
+    {
+        $order = Order::with(['items.product'])->findOrFail($id);
+
+        // Load prescriptions for each order item
+        foreach ($order->items as $item) {
+            $prescription = Prescription::where('product_id', $item->product_id)
+                ->where(function($query) use ($order) {
+                    $query->where('user_id', $order->user_id)
+                          ->orWhere('session_id', $order->session_id);
+                })
+                ->first();
+
+            $item->prescription = $prescription;
+        }
+
+        return view('backend.orders.orderDetail', compact('order'));
+    }
+
+    public function edit($id)
+    {
+        $order = Order::findOrFail($id);
+        return view('backend.orders.edit', compact('order'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $order = Order::findOrFail($id);
+
+        // Validate the request
+        $validatedData = $request->validate([
+            'status' => 'sometimes|required|in:pending,processing,completed,cancelled',
+            'admin_notes' => 'sometimes|nullable|string',
+        ]);
+
+        // Update the order with validated data
+        $order->fill($validatedData);
+        $order->save();
+
+        return redirect()->back()->with('success', 'Order updated successfully');
+    }
+
+    public function delete($id)
+    {
+        $order = Order::findOrFail($id);
+
+        // Delete related order items
+        $order->items()->delete();
+
+        // Delete the order
+        $order->delete();
+
+        return redirect()->route('admin.orders')->with('success', 'Order deleted successfully');
     }
 
     public function placeOrder(Request $request)
@@ -162,6 +243,11 @@ class OrderController extends Controller
         }
     }
 }
+
+
+
+
+
 
 
 
