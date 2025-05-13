@@ -7,6 +7,7 @@ use App\Models\Product;
 use App\Models\Category;
 use App\Models\Color;
 use App\Models\Wishlist;
+use App\Models\Prescription;
 use App\Models\Cart;
 use Illuminate\Support\Facades\Auth;
 class CartController extends Controller
@@ -415,13 +416,28 @@ class CartController extends Controller
             }
         })->with('product')->get();
 
-        if ($cartItems->isEmpty()) {
+        // Check if we have a prescription ID in the session or URL
+        $prescriptionId = request('prescription_id') ?? session('prescription_id');
+        $prescription = null;
+
+        if ($prescriptionId) {
+            $prescription = \App\Models\Prescription::with('product')->find($prescriptionId);
+            // Store in session for later use
+            session()->put('prescription_id', $prescriptionId);
+        }
+
+        // If cart is empty but we have a prescription, allow checkout
+        if ($cartItems->isEmpty() && !$prescription) {
             return redirect()->route('frontend.cart')->with('error', 'Your cart is empty');
         }
 
-        return view('frontend.checkout', compact('cartItems'));
+        return view('frontend.checkout', compact('cartItems', 'prescription'));
     }
 }
+
+
+
+
 
 
 

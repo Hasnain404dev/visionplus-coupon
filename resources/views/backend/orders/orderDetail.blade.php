@@ -1,5 +1,46 @@
 @extends('backend.layouts.app')
 
+@section('styles')
+<style>
+    .prescription-details {
+        background-color: #f8f9fa;
+        padding: 15px;
+        border-radius: 5px;
+        border-left: 4px solid #0d6efd;
+        margin-top: 15px !important;
+        font-size: 1rem;
+    }
+
+    .prescription-details h6 {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #0d6efd;
+    }
+
+    .prescription-details table {
+        font-size: 1rem;
+    }
+
+    .prescription-details table th {
+        background-color: #e9ecef;
+        font-weight: 600;
+    }
+
+    .prescription-details table th,
+    .prescription-details table td {
+        padding: 0.5rem;
+        vertical-align: middle;
+    }
+
+    /* Make sure the prescription details span the full width on mobile */
+    @media only screen and (max-width: 768px) {
+        .prescription-details .row > div {
+            margin-bottom: 10px;
+        }
+    }
+</style>
+@endsection
+
 @section('content')
     <div class="content-header">
         <div>
@@ -116,10 +157,96 @@
                                             <div class="info"> {{ $item->product ? $item->product->name : 'Product not found' }} </div>
                                         </a>
                                         @if($item->prescription)
-                                            <div class="mt-2">
-                                                <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#prescriptionModal{{ $item->id }}">
-                                                    <i class="material-icons md-visibility"></i> View Prescription
-                                                </button>
+                                            <div class="mt-3 prescription-details w-100">
+                                                <h6 class="mb-3">Prescription Details:</h6>
+                                                <div>
+                                                    <div class="row mb-2">
+                                                        <div class="col-md-4"><strong>Lens Type:</strong> {{ $item->prescription->lens_type }}</div>
+                                                        @if($item->prescription->lens_feature)
+                                                            <div class="col-md-4"><strong>Lens Feature:</strong> {{ $item->prescription->lens_feature }}</div>
+                                                        @endif
+                                                        @if($item->prescription->lens_option)
+                                                            <div class="col-md-4"><strong>Lens Option:</strong> {{ $item->prescription->lens_option }}</div>
+                                                        @endif
+                                                    </div>
+                                                    <div class="row mb-3">
+                                                        <div class="col-md-4"><strong>Lens Price:</strong> {{ number_format($item->prescription->lens_price, 2) }} PKR</div>
+                                                    </div>
+
+                                                    @if($item->prescription->prescription_type == 'manual')
+                                                        @php
+                                                            $prescriptionData = json_decode($item->prescription->prescription_data, true);
+                                                        @endphp
+
+                                                        @if($item->prescription->lens_type == 'Reading')
+                                                            <div class="row mb-3">
+                                                                <div class="col-12">
+                                                                    <strong>Magnification Strength:</strong>
+                                                                    {{ isset($prescriptionData['readingMagnification']) ? '+' . $prescriptionData['readingMagnification'] : 'N/A' }}
+                                                                </div>
+                                                            </div>
+                                                        @elseif($item->prescription->lens_type != 'Non-Prescription')
+                                                            <div class="row mb-3">
+                                                                <div class="col-12">
+                                                                    <table class="table table-bordered">
+                                                                        <thead class="bg-light">
+                                                                            <tr>
+                                                                                <th></th>
+                                                                                <th>SPH</th>
+                                                                                <th>CYL</th>
+                                                                                <th>AXIS</th>
+                                                                                <th>ADD</th>
+                                                                            </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                            @if(isset($prescriptionData['od']))
+                                                                            <tr>
+                                                                                <td><strong>Right Eye (OD)</strong></td>
+                                                                                <td>{{ $prescriptionData['od']['sph'] ?? 'N/A' }}</td>
+                                                                                <td>{{ $prescriptionData['od']['cyl'] ?? 'N/A' }}</td>
+                                                                                <td>{{ $prescriptionData['od']['axis'] ?? 'N/A' }}</td>
+                                                                                <td>{{ $prescriptionData['od']['add'] ?? 'N/A' }}</td>
+                                                                            </tr>
+                                                                            @endif
+                                                                            @if(isset($prescriptionData['os']))
+                                                                            <tr>
+                                                                                <td><strong>Left Eye (OS)</strong></td>
+                                                                                <td>{{ $prescriptionData['os']['sph'] ?? 'N/A' }}</td>
+                                                                                <td>{{ $prescriptionData['os']['cyl'] ?? 'N/A' }}</td>
+                                                                                <td>{{ $prescriptionData['os']['axis'] ?? 'N/A' }}</td>
+                                                                                <td>{{ $prescriptionData['os']['add'] ?? 'N/A' }}</td>
+                                                                            </tr>
+                                                                            @endif
+                                                                        </tbody>
+                                                                    </table>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="row mb-3">
+                                                                @if(isset($prescriptionData['pd']) && $prescriptionData['pd'])
+                                                                    <div class="col-md-6"><strong>PD (Pupillary Distance):</strong> {{ $prescriptionData['pd'] }}</div>
+                                                                @endif
+
+                                                                @if(isset($prescriptionData['pdDual']) && ($prescriptionData['pdDual']['right'] || $prescriptionData['pdDual']['left']))
+                                                                    <div class="col-md-6">
+                                                                        <strong>Dual PD:</strong>
+                                                                        Right: {{ $prescriptionData['pdDual']['right'] ?? 'N/A' }},
+                                                                        Left: {{ $prescriptionData['pdDual']['left'] ?? 'N/A' }}
+                                                                    </div>
+                                                                @endif
+                                                            </div>
+                                                        @endif
+                                                    @endif
+
+                                                    @if($item->prescription->image_uploaded && $item->prescription->prescription_image)
+                                                        <div class="row">
+                                                            <div class="col-12">
+                                                                <a href="{{ asset('uploads/prescriptions/' . $item->prescription->prescription_image) }}"
+                                                                   class="btn btn-primary" target="_blank">View Prescription Image</a>
+                                                            </div>
+                                                        </div>
+                                                    @endif
+                                                </div>
                                             </div>
                                         @endif
                                     </td>
@@ -197,138 +324,11 @@
             </div>
         </div> <!-- card-body end// -->
     </div> <!-- card end// -->
-
-    <!-- Prescription Modals -->
-    @foreach($order->items as $item)
-        @if($item->prescription)
-            <div class="modal fade" id="prescriptionModal{{ $item->id }}" tabindex="-1" aria-labelledby="prescriptionModalLabel{{ $item->id }}" aria-hidden="true">
-                <div class="modal-dialog modal-lg">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h5 class="modal-title" id="prescriptionModalLabel{{ $item->id }}">Prescription Details for {{ $item->product ? $item->product->name : 'Product' }}</h5>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                        </div>
-                        <div class="modal-body">
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <div class="card mb-4">
-                                        <div class="card-header bg-light">
-                                            <h6 class="mb-0">Prescription Information</h6>
-                                        </div>
-                                        <div class="card-body">
-                                            <div class="row mb-3">
-                                                <div class="col-md-6">
-                                                    <strong>Lens Type:</strong> {{ $item->prescription->lens_type }}
-                                                </div>
-                                                <div class="col-md-6">
-                                                    <strong>Lens Feature:</strong> {{ $item->prescription->lens_feature ?: 'N/A' }}
-                                                </div>
-                                            </div>
-                                            <div class="row mb-3">
-                                                <div class="col-md-6">
-                                                    <strong>Lens Option:</strong> {{ $item->prescription->lens_option ?: 'N/A' }}
-                                                </div>
-                                                <div class="col-md-6">
-                                                    <strong>Lens Price:</strong> {{ number_format($item->prescription->lens_price, 2) }} PKR
-                                                </div>
-                                            </div>
-                                            <div class="row mb-3">
-                                                <div class="col-md-6">
-                                                    <strong>Prescription Type:</strong> {{ ucfirst($item->prescription->prescription_type) }}
-                                                </div>
-                                                <div class="col-md-6">
-                                                    <strong>Total Price:</strong> {{ number_format($item->prescription->total_price, 2) }} PKR
-                                                </div>
-                                            </div>
-
-                                            @if($item->prescription->prescription_type == 'manual')
-                                                <div class="mt-4">
-                                                    <h6>Prescription Details</h6>
-                                                    @php
-                                                        $prescriptionData = json_decode($item->prescription->prescription_data, true);
-                                                    @endphp
-
-                                                    @if($item->prescription->lens_type == 'Reading')
-                                                        <div class="alert alert-info">
-                                                            <strong>Magnification Strength:</strong>
-                                                            {{ isset($prescriptionData['magnificationStrength']) ? '+' . $prescriptionData['magnificationStrength'] : 'N/A' }}
-                                                        </div>
-                                                    @elseif($item->prescription->lens_type != 'Non-Prescription')
-                                                        <table class="table table-bordered">
-                                                            <thead>
-                                                                <tr>
-                                                                    <th></th>
-                                                                    <th>SPH</th>
-                                                                    <th>CYL</th>
-                                                                    <th>AXIS</th>
-                                                                    <th>ADD</th>
-                                                                </tr>
-                                                            </thead>
-                                                            <tbody>
-                                                                @if(isset($prescriptionData['rightEye']))
-                                                                <tr>
-                                                                    <td><strong>Right Eye (OD)</strong></td>
-                                                                    <td>{{ $prescriptionData['rightEye']['sph'] ?? 'N/A' }}</td>
-                                                                    <td>{{ $prescriptionData['rightEye']['cyl'] ?? 'N/A' }}</td>
-                                                                    <td>{{ $prescriptionData['rightEye']['axis'] ?? 'N/A' }}</td>
-                                                                    <td>{{ $prescriptionData['rightEye']['add'] ?? 'N/A' }}</td>
-                                                                </tr>
-                                                                @endif
-                                                                @if(isset($prescriptionData['leftEye']))
-                                                                <tr>
-                                                                    <td><strong>Left Eye (OS)</strong></td>
-                                                                    <td>{{ $prescriptionData['leftEye']['sph'] ?? 'N/A' }}</td>
-                                                                    <td>{{ $prescriptionData['leftEye']['cyl'] ?? 'N/A' }}</td>
-                                                                    <td>{{ $prescriptionData['leftEye']['axis'] ?? 'N/A' }}</td>
-                                                                    <td>{{ $prescriptionData['leftEye']['add'] ?? 'N/A' }}</td>
-                                                                </tr>
-                                                                @endif
-                                                            </tbody>
-                                                        </table>
-
-                                                        @if(isset($prescriptionData['pupillaryDistance']))
-                                                            <div class="mt-3">
-                                                                <strong>Pupillary Distance:</strong>
-                                                                @if(isset($prescriptionData['pupillaryDistance']['single']))
-                                                                    {{ $prescriptionData['pupillaryDistance']['single'] }} mm
-                                                                @elseif(isset($prescriptionData['pupillaryDistance']['right']) && isset($prescriptionData['pupillaryDistance']['left']))
-                                                                    Right: {{ $prescriptionData['pupillaryDistance']['right'] }} mm,
-                                                                    Left: {{ $prescriptionData['pupillaryDistance']['left'] }} mm
-                                                                @else
-                                                                    N/A
-                                                                @endif
-                                                            </div>
-                                                        @endif
-                                                    @endif
-                                                </div>
-                                            @endif
-
-                                            @if($item->prescription->image_uploaded && $item->prescription->prescription_image)
-                                                <div class="mt-4">
-                                                    <h6>Uploaded Prescription Image</h6>
-                                                    <div class="text-center">
-                                                        <img src="{{ asset('uploads/prescriptions/' . $item->prescription->prescription_image) }}"
-                                                            class="img-fluid" style="max-height: 400px;" alt="Prescription Image">
-                                                    </div>
-                                                </div>
-                                            @endif
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                            @if($item->prescription->image_uploaded && $item->prescription->prescription_image)
-                                <a href="{{ asset('uploads/prescriptions/' . $item->prescription->prescription_image) }}"
-                                   class="btn btn-primary" download>Download Prescription Image</a>
-                            @endif
-                        </div>
-                    </div>
-                </div>
-            </div>
-        @endif
-    @endforeach
 @endsection
+
+
+
+
+
 
 

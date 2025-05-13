@@ -701,25 +701,64 @@
                                                     <td>Rs. {{ $item->total_price }}</td>
                                                 </tr>
                                             @empty
-                                                <tr>
-                                                    <td colspan="3">Your cart is empty</td>
-                                                </tr>
+                                                @if(!isset($prescription))
+                                                    <tr>
+                                                        <td colspan="3">Your cart is empty</td>
+                                                    </tr>
+                                                @endif
                                             @endforelse
+
+                                            @if(isset($prescription) && $prescription)
+                                                <tr>
+                                                    <td class="image product-thumbnail">
+                                                        <img src="{{ asset('uploads/products/' . $prescription->product->main_image) }}"
+                                                            alt="{{ $prescription->product->name }}">
+                                                    </td>
+                                                    <td>
+                                                        <h5><a href="{{ route('frontend.productDetail', $prescription->product) }}">
+                                                            {{ $prescription->product->name }} (with Prescription)
+                                                        </a></h5>
+                                                        <div class="small text-muted">
+                                                            <div>Lens Type: {{ $prescription->lens_type }}</div>
+                                                            @if($prescription->lens_feature)
+                                                                <div>Feature: {{ $prescription->lens_feature }}</div>
+                                                            @endif
+                                                            @if($prescription->lens_option)
+                                                                <div>Option: {{ $prescription->lens_option }}</div>
+                                                            @endif
+                                                        </div>
+                                                    </td>
+                                                    <td>Rs. {{ $prescription->total_price }}</td>
+                                                </tr>
+                                            @endif
+
+                                            @php
+                                                $cartTotal = $cartItems->sum('total_price');
+                                                $prescriptionTotal = isset($prescription) ? $prescription->total_price : 0;
+                                                $grandTotal = $cartTotal + $prescriptionTotal;
+                                            @endphp
 
                                             <tr>
                                                 <th>SubTotal</th>
-                                                <td class="product-subtotal" colspan="2">Rs. {{ $item->total_price }}
-                                                </td>
+                                                <td class="product-subtotal" colspan="2">Rs. {{ $cartTotal }}</td>
                                             </tr>
+
+                                            @if(isset($prescription) && $prescription)
+                                            <tr>
+                                                <th>Prescription</th>
+                                                <td colspan="2">Rs. {{ $prescription->total_price }}</td>
+                                            </tr>
+                                            @endif
+
                                             <tr>
                                                 <th>Shipping</th>
                                                 <td colspan="2"><em>Free Shipping</em></td>
                                             </tr>
                                             <tr>
                                                 <th>Total</th>
-                                                <td colspan="2" class="product-subtotal"><span
-                                                        class="font-xl text-brand fw-900">Rs.
-                                                        {{ $item->total_price }}</span></td>
+                                                <td colspan="2" class="product-subtotal">
+                                                    <span class="font-xl text-brand fw-900">Rs. {{ $grandTotal }}</span>
+                                                </td>
                                             </tr>
                                         </tbody>
                                     </table>
@@ -756,6 +795,15 @@
 @section('scripts')
 <script>
     $(document).ready(function() {
+        // Check if we came from prescription page
+        const urlParams = new URLSearchParams(window.location.search);
+        const prescriptionId = urlParams.get('prescription_id');
+
+        if (prescriptionId) {
+            // Highlight that prescription has been added
+            toastr.success('Prescription added successfully');
+        }
+
         // Make sure there's no preventDefault() on form submission
         $('form').on('submit', function() {
             // You can add validation here if needed
@@ -764,6 +812,10 @@
     });
 </script>
 @endsection
+
+
+
+
 
 
 

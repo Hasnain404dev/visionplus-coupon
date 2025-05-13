@@ -67,6 +67,9 @@ class PrescriptionController extends Controller
                 'prescription_image' => $prescriptionImage,
             ]);
 
+            // Add to session for checkout
+            session()->put('prescription_id', $prescription->id);
+
             return response()->json([
                 'success' => true,
                 'message' => 'Prescription saved successfully',
@@ -93,6 +96,8 @@ class PrescriptionController extends Controller
         ]);
     }
 }
+
+
 
 
 

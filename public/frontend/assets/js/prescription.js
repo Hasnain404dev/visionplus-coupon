@@ -516,37 +516,16 @@ async function submitOrder() {
             lensPrice: formData.lensPrice || 0,
             totalPrice: formData.totalPrice || 0,
             prescriptionType: formData.prescriptionType,
-            prescription: {},
+            prescription: formData.prescription,
             imageUploaded: !!formData.image,
+            image: formData.image,
             frame: {
-                id: String(frameData.id), // Convert to string
+                id: String(frameData.id),
                 name: frameData.name,
                 price: frameData.price,
                 imageUrl: frameData.imageUrl,
             },
         };
-
-        // Add prescription-specific data
-        if (
-            formData.lensType === "reading" &&
-            formData.prescriptionType === "manual"
-        ) {
-            formattedOrderData.prescription.magnificationStrength = formData.prescription.readingMagnification;
-        } else if (
-            formData.prescriptionType === "manual" &&
-            formData.lensType !== "non-prescription"
-        ) {
-            formattedOrderData.prescription.rightEye = formData.prescription.od;
-            formattedOrderData.prescription.leftEye = formData.prescription.os;
-            formattedOrderData.prescription.pupillaryDistance = document.getElementById("dualPd").checked
-                ? {
-                      right: formData.prescription.pdDual.right,
-                      left: formData.prescription.pdDual.left,
-                  }
-                : {
-                      single: formData.prescription.pd,
-                  };
-        }
 
         console.log("Sending data:", JSON.stringify(formattedOrderData));
 
@@ -573,15 +552,8 @@ async function submitOrder() {
         const result = await response.json();
         console.log("Success response:", result);
 
-        // Show success message
-        const successPopup = document.getElementById("successPopup");
-        successPopup.classList.add("show");
-
-        // Redirect to checkout page after delay
-        setTimeout(() => {
-            successPopup.classList.remove("show");
-            window.location.href = `/checkout?prescription_id=${result.prescription_id}`;
-        }, 2000);
+        // DIRECT REDIRECT TO CHECKOUT - no popup or delay
+        window.location.href = `/checkout?prescription_id=${result.prescription_id}`;
     } catch (error) {
         console.error("Error saving prescription:", error);
         alert("There was an error saving your prescription. Please try again.");
@@ -1274,6 +1246,7 @@ function resetForm() {
     updateProgressBar();
     playAudio("step1");
 }
+
 
 
 
