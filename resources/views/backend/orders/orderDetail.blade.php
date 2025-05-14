@@ -136,6 +136,7 @@
                             <thead>
                                 <tr>
                                     <th width="40%">Product</th>
+                                    <th width="20%">Product Price</th>
                                     <th width="20%">Unit Price</th>
                                     <th width="20%">Quantity</th>
                                     <th width="20%" class="text-end">Total</th>
@@ -160,97 +161,104 @@
                                             <div class="mt-3 prescription-details w-100">
                                                 <h6 class="mb-3">Prescription Details:</h6>
                                                 <div>
-                                                    <div class="row mb-2">
-                                                        <div class="col-md-4"><strong>Lens Type:</strong> {{ $item->prescription->lens_type }}</div>
-                                                        @if($item->prescription->lens_feature)
-                                                            <div class="col-md-4"><strong>Lens Feature:</strong> {{ $item->prescription->lens_feature }}</div>
-                                                        @endif
-                                                        @if($item->prescription->lens_option)
-                                                            <div class="col-md-4"><strong>Lens Option:</strong> {{ $item->prescription->lens_option }}</div>
-                                                        @endif
-                                                    </div>
-                                                    <div class="row mb-3">
-                                                        <div class="col-md-4"><strong>Lens Price:</strong> {{ number_format($item->prescription->lens_price, 2) }} PKR</div>
-                                                    </div>
+                                                    <table class="table table-bordered">
+                                                        <tbody>
+                                                            <tr>
+                                                                <th width="30%">Lens Type:</th>
+                                                                <td colspan="2">{{ $item->prescription->lens_type }}</td>
+                                                            </tr>
+                                                            @if($item->prescription->lens_feature)
+                                                            <tr>
+                                                                <th>Lens Feature:</th>
+                                                                <td colspan="2">{{ $item->prescription->lens_feature }}</td>
+                                                            </tr>
+                                                            @endif
+                                                            @if($item->prescription->lens_option)
+                                                            <tr>
+                                                                <th>Lens Option:</th>
+                                                                <td colspan="2">{{ $item->prescription->lens_option }}</td>
+                                                            </tr>
+                                                            @endif
+                                                            <tr>
+                                                                <th>Lens Price:</th>
+                                                                <td colspan="2">{{ number_format($item->prescription->lens_price, 2) }} PKR</td>
+                                                            </tr>
 
-                                                    @if($item->prescription->prescription_type == 'manual')
-                                                        @php
-                                                            $prescriptionData = json_decode($item->prescription->prescription_data, true);
-                                                        @endphp
+                                                            @if($item->prescription->prescription_type == 'manual')
+                                                                @php
+                                                                    $prescriptionData = json_decode($item->prescription->prescription_data, true);
+                                                                @endphp
 
-                                                        @if($item->prescription->lens_type == 'Reading')
-                                                            <div class="row mb-3">
-                                                                <div class="col-12">
-                                                                    <strong>Magnification Strength:</strong>
-                                                                    {{ isset($prescriptionData['readingMagnification']) ? '+' . $prescriptionData['readingMagnification'] : 'N/A' }}
-                                                                </div>
-                                                            </div>
-                                                        @elseif($item->prescription->lens_type != 'Non-Prescription')
-                                                            <div class="row mb-3">
-                                                                <div class="col-12">
-                                                                    <table class="table table-bordered">
-                                                                        <thead class="bg-light">
-                                                                            <tr>
-                                                                                <th></th>
-                                                                                <th>SPH</th>
-                                                                                <th>CYL</th>
-                                                                                <th>AXIS</th>
-                                                                                <th>ADD</th>
-                                                                            </tr>
-                                                                        </thead>
-                                                                        <tbody>
-                                                                            @if(isset($prescriptionData['od']))
-                                                                            <tr>
-                                                                                <td><strong>Right Eye (OD)</strong></td>
-                                                                                <td>{{ $prescriptionData['od']['sph'] ?? 'N/A' }}</td>
-                                                                                <td>{{ $prescriptionData['od']['cyl'] ?? 'N/A' }}</td>
-                                                                                <td>{{ $prescriptionData['od']['axis'] ?? 'N/A' }}</td>
-                                                                                <td>{{ $prescriptionData['od']['add'] ?? 'N/A' }}</td>
-                                                                            </tr>
-                                                                            @endif
-                                                                            @if(isset($prescriptionData['os']))
-                                                                            <tr>
-                                                                                <td><strong>Left Eye (OS)</strong></td>
-                                                                                <td>{{ $prescriptionData['os']['sph'] ?? 'N/A' }}</td>
-                                                                                <td>{{ $prescriptionData['os']['cyl'] ?? 'N/A' }}</td>
-                                                                                <td>{{ $prescriptionData['os']['axis'] ?? 'N/A' }}</td>
-                                                                                <td>{{ $prescriptionData['os']['add'] ?? 'N/A' }}</td>
-                                                                            </tr>
-                                                                            @endif
-                                                                        </tbody>
-                                                                    </table>
-                                                                </div>
-                                                            </div>
+                                                                @if($item->prescription->lens_type == 'Reading')
+                                                                <tr>
+                                                                    <th>Magnification Strength:</th>
+                                                                    <td colspan="2">{{ isset($prescriptionData['readingMagnification']) ? '+' . $prescriptionData['readingMagnification'] : 'N/A' }}</td>
+                                                                </tr>
+                                                                @elseif($item->prescription->lens_type != 'Non-Prescription')
+                                                                    @if(isset($prescriptionData['od']) || isset($prescriptionData['os']))
+                                                                    <tr>
+                                                                        <th></th>
+                                                                        <th>Right Eye (OD)</th>
+                                                                        <th>Left Eye (OS)</th>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <th>SPH</th>
+                                                                        <td>{{ $prescriptionData['od']['sph'] ?? 'N/A' }}</td>
+                                                                        <td>{{ $prescriptionData['os']['sph'] ?? 'N/A' }}</td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <th>CYL</th>
+                                                                        <td>{{ $prescriptionData['od']['cyl'] ?? 'N/A' }}</td>
+                                                                        <td>{{ $prescriptionData['os']['cyl'] ?? 'N/A' }}</td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <th>AXIS</th>
+                                                                        <td>{{ $prescriptionData['od']['axis'] ?? 'N/A' }}</td>
+                                                                        <td>{{ $prescriptionData['os']['axis'] ?? 'N/A' }}</td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <th>ADD</th>
+                                                                        <td>{{ $prescriptionData['od']['add'] ?? 'N/A' }}</td>
+                                                                        <td>{{ $prescriptionData['os']['add'] ?? 'N/A' }}</td>
+                                                                    </tr>
+                                                                    @endif
 
-                                                            <div class="row mb-3">
-                                                                @if(isset($prescriptionData['pd']) && $prescriptionData['pd'])
-                                                                    <div class="col-md-6"><strong>PD (Pupillary Distance):</strong> {{ $prescriptionData['pd'] }}</div>
+                                                                    @if(isset($prescriptionData['pd']) && $prescriptionData['pd'])
+                                                                    <tr>
+                                                                        <th>PD (Pupillary Distance):</th>
+                                                                        <td colspan="2">{{ $prescriptionData['pd'] }}</td>
+                                                                    </tr>
+                                                                    @endif
+                                                                    @if(isset($prescriptionData['pdDual']) && ($prescriptionData['pdDual']['right'] || $prescriptionData['pdDual']['left']))
+                                                                    <tr>
+                                                                        <th>Dual PD:</th>
+                                                                        <td>{{ $prescriptionData['pdDual']['right'] ?? 'N/A' }}</td>
+                                                                        <td>{{ $prescriptionData['pdDual']['left'] ?? 'N/A' }}</td>
+                                                                    </tr>
+                                                                    @endif
                                                                 @endif
-
-                                                                @if(isset($prescriptionData['pdDual']) && ($prescriptionData['pdDual']['right'] || $prescriptionData['pdDual']['left']))
-                                                                    <div class="col-md-6">
-                                                                        <strong>Dual PD:</strong>
-                                                                        Right: {{ $prescriptionData['pdDual']['right'] ?? 'N/A' }},
-                                                                        Left: {{ $prescriptionData['pdDual']['left'] ?? 'N/A' }}
-                                                                    </div>
-                                                                @endif
-                                                            </div>
-                                                        @endif
-                                                    @endif
+                                                            @endif
+                                                        </tbody>
+                                                    </table>
 
                                                     @if($item->prescription->image_uploaded && $item->prescription->prescription_image)
-                                                        <div class="row">
-                                                            <div class="col-12">
-                                                                <a href="{{ asset('uploads/prescriptions/' . $item->prescription->prescription_image) }}"
-                                                                   class="btn btn-primary" target="_blank">View Prescription Image</a>
-                                                            </div>
+                                                        <div class="mt-3">
+                                                            <a href="{{ asset('uploads/prescriptions/' . $item->prescription->prescription_image) }}"
+                                                               class="btn btn-primary" target="_blank">View Prescription Image</a>
                                                         </div>
                                                     @endif
                                                 </div>
                                             </div>
                                         @endif
                                     </td>
-                                    <td> {{ number_format($item->price, 2) }} PKR </td>
+                                    <td>
+                                        @if($item->product && $item->product->discountprice)
+                                            {{ number_format($item->product->discountprice, 2) }} PKR
+                                            <small class="text-muted text-decoration-line-through">{{ number_format($item->product->price, 2) }} PKR</small>
+                                        @else
+                                            {{ number_format($item->product->price ?? 0, 2) }} PKR
+                                        @endif
+                                    </td>
                                     <td> {{ $item->quantity }} </td>
                                     <td class="text-end"> {{ number_format($item->total, 2) }} PKR </td>
                                 </tr>
@@ -325,6 +333,11 @@
         </div> <!-- card-body end// -->
     </div> <!-- card end// -->
 @endsection
+
+
+
+
+
 
 
 

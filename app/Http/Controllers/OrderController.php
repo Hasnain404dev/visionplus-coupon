@@ -175,6 +175,46 @@ class OrderController extends Controller
             'order_notes' => $request->order_notes,
         ]);
 
+        // Create or update customer record
+        $customerData = [
+            'user_id' => $userId,
+            'first_name' => $request->fname,
+            'last_name' => $request->lname,
+            'email' => $request->email,
+            'phone' => $request->phone,
+            'company_name' => $request->cname,
+            'country' => $request->country ?? 'Pakistan',
+            'address' => $request->billing_address,
+            'address2' => $request->billing_address2,
+            'city' => $request->city,
+            'state' => $request->state,
+            'zipcode' => $request->zipcode,
+        ];
+
+        // If user is logged in, update or create their customer record
+        if ($userId) {
+            Customer::updateOrCreate(
+                ['user_id' => $userId],
+                $customerData
+            );
+        } else {
+            // For guest users, create a new customer record
+            Customer::create($customerData);
+        }
+
+        // Handle shipping data if different shipping is selected
+        if ($request->has('different_shipping') && $request->different_shipping) {
+            $order->update([
+                'different_shipping' => true,
+                'shipping_country' => $request->shipping_country,
+                'shipping_address' => $request->shipping_address,
+                'shipping_address2' => $request->shipping_address2,
+                'shipping_city' => $request->shipping_city,
+                'shipping_state' => $request->shipping_state,
+                'shipping_zipcode' => $request->shipping_zipcode,
+            ]);
+        }
+
         // Create order items from cart
         foreach ($cartItems as $item) {
             // Ensure price is not null by using the product's price if cart item price is null
@@ -221,6 +261,8 @@ class OrderController extends Controller
         return redirect()->route('frontend.orderComplete');
     }
 }
+
+
 
 
 

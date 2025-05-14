@@ -55,10 +55,10 @@
                             <tr>
                                 <td width="30%">
                                     <a href="{{ route('admin.customers.detail', $customer->id) }}" class="itemside">
-                                        <div class="left">
+                                        {{-- <div class="left">
                                             <img src="{{ asset('backend/assets/imgs/people/avatar-default.jpg') }}" class="img-sm img-avatar"
                                                 alt="Customer Avatar" />
-                                        </div>
+                                        </div> --}}
                                         <div class="info pl-3">
                                             <h6 class="mb-0 title">{{ $customer->first_name }} {{ $customer->last_name }}</h6>
                                             <small class="text-muted">Customer ID: #{{ $customer->id }}</small>
