@@ -21,7 +21,8 @@
     <link rel="stylesheet" href="{{ asset('frontend/assets/css/main.css') }}" />
     <!-- Custom CSS -->
     <link rel="stylesheet" href="{{ asset('frontend/assets/css/custom.css') }}" />
-    <script src="https://code.jquery.com/jquery-3.7.0.min.js" integrity="sha256-2Pmvv0kuTBOenSvLm6bvfBSSHrUJ+3A7x6P5Ebd07/g=" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"
+        integrity="sha256-2Pmvv0kuTBOenSvLm6bvfBSSHrUJ+3A7x6P5Ebd07/g=" crossorigin="anonymous"></script>
 
 </head>
 
@@ -34,18 +35,28 @@
         <div class="modal-dialog">
             <div class="modal-content">
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                <div class="modal-body" id="popup-content">
-                    <!-- Popup content will be loaded here via AJAX -->
-                    <div class="text-center py-4">
-                        <div class="spinner-border" role="status">
-                            <span class="visually-hidden">Loading...</span>
+                <div class="modal-body">
+                    <div class="deal" style="background-image: url('')"> <!-- Will be filled dynamically -->
+                        <div class="deal-top">
+                            <h2 class="text-brand"></h2> <!-- Title -->
+                            <h5></h5> <!-- Description -->
+                        </div>
+                        <div class="deal-content">
+                            <div class="product-price">
+                                <span class="new-price fw-bold"></span>
+                                <span class="old-price fw-bold"></span>
+                            </div>
+                        </div>
+                        <div class="deal-bottom">
+                            <p>Hurry Up! Offer End In:</p>
+                            <div class="deals-countdown" data-countdown=""></div>
+                            <a href="#" class="btn hover-up">Shop Now <i class="fi-rs-arrow-right"></i></a>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-
     <!-- Quick view -->
     <div class="modal fade custom-modal" id="quickViewModal" tabindex="-1" aria-labelledby="quickViewModalLabel"
         aria-hidden="true">
@@ -169,8 +180,8 @@
             <div class="container">
                 <div class="header-wrap">
                     <div class="logo logo-width-1">
-                        <a href="{{ route('frontend.home') }}"><img src="{{ asset('frontend/assets/imgs/theme/logo.svg') }}"
-                                alt="logo" /></a>
+                        <a href="{{ route('frontend.home') }}"><img
+                                src="{{ asset('frontend/assets/imgs/theme/logo.svg') }}" alt="logo" /></a>
 
                     </div>
                     <div class="header-right">
@@ -287,7 +298,8 @@
             <div class="container">
                 <div class="header-wrap header-space-between position-relative">
                     <div class="logo logo-width-1 d-block d-lg-none">
-                        <a href="index.html"><img src="{{ asset('frontend/assets/imgs/theme/logo.svg') }}" alt="logo" /></a>
+                        <a href="index.html"><img src="{{ asset('frontend/assets/imgs/theme/logo.svg') }}"
+                                alt="logo" /></a>
                     </div>
                     <div class="header-nav d-none d-lg-flex">
                         <div class="main-categori-wrap d-none d-lg-block">
@@ -635,7 +647,7 @@
                                     </li>
 
                                     <li>
-                                        <a href="page-about.html">
+                                        <a href="{{ route('frontend.aboutUs') }}">
                                             <span data-lang-en="About" data-lang-ur="ہمارے بارے میں">About</span>
                                         </a>
                                     </li>
@@ -656,13 +668,15 @@
                         <div class="header-action-2">
                             <div class="header-action-icon-2">
                                 <a href="shop-wishlist.html">
-                                    <img alt="Evara" src="{{ asset('frontend/assets/imgs/theme/icons/icon-heart.svg') }}" />
+                                    <img alt="Evara"
+                                        src="{{ asset('frontend/assets/imgs/theme/icons/icon-heart.svg') }}" />
                                     <span class="pro-count white">4</span>
                                 </a>
                             </div>
                             <div class="header-action-icon-2">
                                 <a class="mini-cart-icon" href="shop-cart.html">
-                                    <img alt="Evara" src="{{ asset('frontend/assets/imgs/theme/icons/icon-cart.svg') }}" />
+                                    <img alt="Evara"
+                                        src="{{ asset('frontend/assets/imgs/theme/icons/icon-cart.svg') }}" />
                                     <span class="pro-count white">2</span>
                                 </a>
                                 <div class="cart-dropdown-wrap cart-dropdown-hm2">
@@ -726,7 +740,8 @@
         <div class="mobile-header-wrapper-inner">
             <div class="mobile-header-top">
                 <div class="mobile-header-logo">
-                    <a href="index.html"><img src="{{ asset('frontend/assets/imgs/theme/logo.svg') }}" alt="logo" /></a>
+                    <a href="index.html"><img src="{{ asset('frontend/assets/imgs/theme/logo.svg') }}"
+                            alt="logo" /></a>
                 </div>
                 <div class="mobile-menu-close close-style-wrap close-style-position-inherit">
                     <button class="close-style search-close">
@@ -937,7 +952,8 @@
                     <div class="col-lg-7 mb-md-3 mb-lg-0">
                         <div class="row align-items-center">
                             <div class="col flex-horizontal-center">
-                                <img class="icon-email" src="{{ asset('frontend/assets/imgs/theme/icons/icon-email.svg') }}"
+                                <img class="icon-email"
+                                    src="{{ asset('frontend/assets/imgs/theme/icons/icon-email.svg') }}"
                                     alt="" />
                                 <h4 class="font-size-20 mb-0 ml-3">Update me Shayan</h4>
                             </div>
@@ -1004,10 +1020,10 @@
                     <div class="col-lg-2 col-md-3">
                         <h5 class="widget-title wow fadeIn animated">About</h5>
                         <ul class="footer-list wow fadeIn animated mb-sm-5 mb-md-0">
-                            <li><a href="page-about.html">About Us</a></li>
+                            <li><a href="{{ route('frontend.aboutUs') }}">About Us</a></li>
                             <li><a href="{{ route('frontend.contactUs') }}">Our Location</a></li>
-                            <li><a href="page-privacy-policy.html">Privacy Policy</a></li>
-                            <li><a href="page-terms.html">Terms &amp; Conditions</a></li>
+                            <li><a href="{{ route('frontend.privacyPolicy') }}">Privacy Policy</a></li>
+                            <li><a href="{{ route('frontend.termsConditions') }}">Terms &amp; Conditions</a></li>
                             <li><a href="{{ route('frontend.contactUs') }}">Contact Us</a></li>
                             <li>
                                 <a href="https://wa.me/923391339339?text=Hi%20Vision%20Plus%20Optical,%20I%20need%20assistance%20regarding%20my%20order,%20shipping,%20or%20product%20information.%20Please%20help%20me. "
@@ -1019,10 +1035,10 @@
                         <h5 class="widget-title wow fadeIn animated">My Account</h5>
                         <ul class="footer-list wow fadeIn animated">
                             <li><a href="{{ route('login') }}">Sign In</a></li>
-                            <li><a href="shop-cart.html">View Cart</a></li>
+                            <li><a href="{{ route('frontend.cart') }}">View Cart</a></li>
                             <li><a href="{{ route('frontend.wishList') }}">My Wishlist</a></li>
-                            <li><a href="page-purchase-guide.html">Help</a></li>
-                            <li><a href="page-contact.html">Our Outlets</a></li>
+                            <li><a href="{{ route('frontend.perchaseGuide') }}">Help</a></li>
+                            <li><a href="{{ route('frontend.contactUs') }}">Our Outlets</a></li>
                         </ul>
                     </div>
                     <div class="col-lg-4">
@@ -1048,7 +1064,8 @@
                                     Secured Payment Gateways
                                 </p>
                                 <img class="wow fadeIn animated"
-                                    src="{{ asset('frontend/assets/imgs/theme/payment-method.png') }}" alt="" />
+                                    src="{{ asset('frontend/assets/imgs/theme/payment-method.png') }}"
+                                    alt="" />
                             </div>
                         </div>
                     </div>
@@ -1137,7 +1154,6 @@
     <!-- Template JS -->
     <script src="{{ asset('frontend/assets/js/main.js') }}?v=3.4"></script>
     <script src="{{ asset('frontend/assets/js/shop.js') }}?v=3.4"></script>
-    <script src="{{ asset('frontend/assets/js/custom.js') }}?v=1.0"></script>
 
 
     <!-- Start language button  -->
@@ -1346,13 +1362,39 @@
         });
     </script>
     <!-- Add these before your script -->
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            fetch('/get-active-popup')
+                .then(response => {
+                    if (!response.ok) throw new Error('API request failed');
+                    return response.json();
+                })
+                .then(data => {
+                    // STRICT check for active popup
+                    if (data.success === true && data.popup) {
+                        const popup = data.popup;
+                        const modal = document.getElementById('onloadModal');
+
+                        // Update modal content
+                        modal.querySelector('.deal').style.backgroundImage = `url('${popup.image_url}')`;
+                        modal.querySelector('.deal-top h2').textContent = popup.title;
+                        modal.querySelector('.deal-top h5').textContent = popup.description;
+                        modal.querySelector('.new-price').textContent = popup.formatted_new_price;
+                        modal.querySelector('.old-price').textContent = popup.formatted_old_price;
+                        modal.querySelector('.deals-countdown').setAttribute('data-countdown', popup
+                            .offer_ends_at);
+                        modal.querySelector('.btn.hover-up').setAttribute('href', popup.offer_link);
+
+                        // Initialize modal
+                        const modalInstance = new bootstrap.Modal(modal);
+                        modalInstance.show();
+                    }
+                })
+                .catch(error => console.error('Popup error:', error));
+        });
+    </script>
     @stack('scripts')
 </body>
 
 </html>
-
-

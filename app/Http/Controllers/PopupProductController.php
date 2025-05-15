@@ -35,9 +35,17 @@ class PopupProductController extends Controller
                 ]);
             }
 
-            return response()->json(['success' => false, 'message' => 'No active popup found']);
+            // If no active popup found
+            return response()->json([
+                'success' => false,
+                'message' => 'No active popup found'
+            ]);
         } catch (\Exception $e) {
-            return response()->json(['success' => false, 'error' => 'Server error', 'message' => $e->getMessage()], 500);
+            return response()->json([
+                'success' => false,
+                'error' => 'Server error',
+                'message' => $e->getMessage()
+            ], 500);
         }
     }
 

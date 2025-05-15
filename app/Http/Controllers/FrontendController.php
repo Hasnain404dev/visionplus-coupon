@@ -30,6 +30,22 @@ class FrontendController extends Controller
         ));
     }
 
+    public function aboutUs()
+    {
+        return view('frontend.aboutUs');
+    }
+
+
+    public function termsConditions()
+    {
+        return view('frontend.termsConditions');
+    }
+
+    public function privacyPolicy()
+    {
+        return view('frontend.privacyPolicy');
+    }
+
     public function perchaseGuide()
     {
         return view('frontend.perchaseGuide');
@@ -161,6 +177,6 @@ class FrontendController extends Controller
         return view('frontend.orderComplete');
     }
 
-   
+
 }
 

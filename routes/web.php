@@ -24,6 +24,9 @@ Auth::routes();
 
 
 Route::get('/', [FrontendController::class, 'index'])->name('frontend.home');
+Route::get('/about-us', [FrontendController::class, 'aboutUs'])->name('frontend.aboutUs');
+Route::get('/terms-conditions', [FrontendController::class, 'termsConditions'])->name('frontend.termsConditions');
+Route::get('/privacy-policy', [FrontendController::class, 'privacyPolicy'])->name('frontend.privacyPolicy');
 Route::get('/perchase-guide', [FrontendController::class, 'perchaseGuide'])->name('frontend.perchaseGuide');
 Route::get('/contact-us', [FrontendController::class, 'contactUs'])->name('frontend.contactUs');
 Route::get('/quick-view/{product}', [FrontendController::class, 'quickView'])->name('frontend.quick-view');
