@@ -15,13 +15,13 @@
             <div class="container">
                 <div class="row">
                     <div class="col-12">
-                        @if(session('success'))
+                        @if (session('success'))
                             <div class="alert alert-success">
                                 {{ session('success') }}
                             </div>
                         @endif
 
-                        @if(session('error'))
+                        @if (session('error'))
                             <div class="alert alert-danger">
                                 {{ session('error') }}
                             </div>
@@ -39,15 +39,17 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    @if($wishlistItems->count() > 0)
-                                        @foreach($wishlistItems as $item)
+                                    @if ($wishlistItems->count() > 0)
+                                        @foreach ($wishlistItems as $item)
                                             <tr>
                                                 <td class="image product-thumbnail">
-                                                    <img src="{{ asset('uploads/products/' . $item->product->main_image) }}" alt="{{ $item->product->name }}">
+                                                    <img src="{{ asset('uploads/products/' . $item->product->main_image) }}"
+                                                        alt="{{ $item->product->name }}">
                                                 </td>
                                                 <td class="product-des product-name">
                                                     <h5 class="product-name">
-                                                        <a href="{{ route('frontend.productDetail', $item->product) }}">{{ $item->product->name }}</a>
+                                                        <a
+                                                            href="{{ route('frontend.productDetail', $item->product) }}">{{ $item->product->name }}</a>
                                                     </h5>
                                                     <p class="font-xs">
                                                         {{ $item->product->categories->pluck('name')->implode(', ') }}
@@ -55,20 +57,26 @@
                                                 </td>
                                                 <td class="price" data-title="Price">
                                                     <span>{{ $item->product->discountprice ?? $item->product->price }}</span>
-                                                    @if($item->product->discountprice)
+                                                    @if ($item->product->discountprice)
                                                         <span class="old-price">{{ $item->product->price }}</span>
                                                     @endif
                                                 </td>
                                                 <td class="text-center" data-title="Stock">
-                                                    <span class="color3 font-weight-bold">{{ $item->product->stock > 0 ? 'In Stock' : 'Out of Stock' }}</span>
+                                                    <span
+                                                        class="color3 font-weight-bold">{{ $item->product->stock > 0 ? 'In Stock' : 'Out of Stock' }}</span>
                                                 </td>
                                                 <td class="text-right" data-title="Cart">
-                                                    <button class="btn btn-sm add-to-cart" data-product-id="{{ $item->product->id }}">
-                                                        <i class="fi-rs-shopping-bag mr-5"></i>Add to cart
-                                                    </button>
+                                                    <form action="{{ route('frontend.wishlist.moveToCart', $item) }}"
+                                                        method="POST">
+                                                        @csrf
+                                                        <button type="submit" class="btn btn-sm">
+                                                            <i class="fi-rs-shopping-bag mr-5"></i>Add to cart
+                                                        </button>
+                                                    </form>
                                                 </td>
                                                 <td class="action" data-title="Remove">
-                                                    <form action="{{ route('frontend.removeFromWishList', $item) }}" method="POST">
+                                                    <form action="{{ route('frontend.removeFromWishList', $item) }}"
+                                                        method="POST">
                                                         @csrf
                                                         @method('DELETE')
                                                         <button type="submit" class="btn-remove">
@@ -83,7 +91,8 @@
                                             <td colspan="6" class="text-center">
                                                 <h4>Your wishlist is empty</h4>
                                                 <p>Explore our products and add items to your wishlist</p>
-                                                <a href="{{ route('frontend.shop') }}" class="btn btn-fill-out">Continue Shopping</a>
+                                                <a href="{{ route('frontend.shop') }}" class="btn btn-fill-out">Continue
+                                                    Shopping</a>
                                             </td>
                                         </tr>
                                     @endif
@@ -96,39 +105,3 @@
         </section>
     </main>
 @endsection
-
-@push('scripts')
-<script>
-    $(document).ready(function() {
-        // Add to cart functionality
-        $('.add-to-cart').on('click', function() {
-            const productId = $(this).data('product-id');
-
-            $.ajax({
-                url: '{{ route("frontend.addToCart") }}',
-                type: 'POST',
-                data: {
-                    product_id: productId,
-                    _token: '{{ csrf_token() }}'
-                },
-                success: function(response) {
-                    if(response.success) {
-                        toastr.success(response.message);
-                        // Update cart count in header if you have one
-                        if(response.cart_count) {
-                            $('.cart-count').text(response.cart_count);
-                        }
-                    } else {
-                        toastr.error(response.message);
-                    }
-                },
-                error: function() {
-                    toastr.error('Error adding product to cart');
-                }
-            });
-        });
-    });
-</script>
-@endpush
-
-

@@ -10,6 +10,7 @@ use App\Models\Wishlist;
 use App\Models\Prescription;
 use App\Models\Cart;
 use Illuminate\Support\Facades\Auth;
+
 class CartController extends Controller
 {
     /**
@@ -121,6 +122,7 @@ class CartController extends Controller
     {
         try {
             $productId = $request->product_id;
+            $wishlistItemId = $request->wishlist_item_id; // Add this line
             $quantity = $request->quantity ?? 1;
             $product = Product::findOrFail($productId);
             $identifier = $this->getCartIdentifier();
@@ -138,7 +140,7 @@ class CartController extends Controller
 
             // Check if product already in cart
             $cartItem = Cart::where('product_id', $productId)
-                ->where(function($query) use ($identifier) {
+                ->where(function ($query) use ($identifier) {
                     if ($identifier['user_id']) {
                         $query->where('user_id', $identifier['user_id']);
                     } else {
@@ -163,13 +165,19 @@ class CartController extends Controller
                 ]);
             }
 
+            // Remove from wishlist if wishlist item ID is provided
+            if ($wishlistItemId) {
+                Wishlist::where('id', $wishlistItemId)->delete();
+            }
+
             // Get cart count
             $cartCount = $this->getCartCount();
 
             return response()->json([
                 'success' => true,
                 'message' => 'Product added to cart successfully!',
-                'cart_count' => $cartCount
+                'cart_count' => $cartCount,
+                'redirect_url' => route('frontend.cart') // Add this line
             ]);
         } catch (\Exception $e) {
             \Log::error('Error adding to cart: ' . $e->getMessage());
@@ -188,7 +196,7 @@ class CartController extends Controller
         $identifier = $this->getCartIdentifier();
 
         // Get cart items from database
-        $cartItems = Cart::where(function($query) use ($identifier) {
+        $cartItems = Cart::where(function ($query) use ($identifier) {
             if ($identifier['user_id']) {
                 $query->where('user_id', $identifier['user_id']);
             } else {
@@ -226,7 +234,7 @@ class CartController extends Controller
         $key = $request->key;
         $cart = session()->get('cart', []);
 
-        if(isset($cart[$key])) {
+        if (isset($cart[$key])) {
             unset($cart[$key]);
             session()->put('cart', $cart);
         }
@@ -250,7 +258,7 @@ class CartController extends Controller
 
             // Find the cart item
             $cartItem = Cart::where('id', $cartItemId)
-                ->where(function($query) use ($identifier) {
+                ->where(function ($query) use ($identifier) {
                     if ($identifier['user_id']) {
                         $query->where('user_id', $identifier['user_id']);
                     } else {
@@ -304,6 +312,44 @@ class CartController extends Controller
         }
     }
 
+    public function moveToCart(Wishlist $wishlistItem)
+    {
+        // Add to cart
+        $product = $wishlistItem->product;
+        $price = $product->discountprice ?: $product->price;
+
+        $identifier = $this->getCartIdentifier();
+
+        // Check if already in cart
+        $cartItem = Cart::where('product_id', $product->id)
+            ->where(function ($query) use ($identifier) {
+                if ($identifier['user_id']) {
+                    $query->where('user_id', $identifier['user_id']);
+                } else {
+                    $query->where('session_id', $identifier['session_id']);
+                }
+            })
+            ->first();
+
+        if ($cartItem) {
+            $cartItem->quantity += 1;
+            $cartItem->total_price = $price * $cartItem->quantity;
+            $cartItem->save();
+        } else {
+            Cart::create([
+                'user_id' => $identifier['user_id'],
+                'session_id' => $identifier['session_id'],
+                'product_id' => $product->id,
+                'quantity' => 1,
+                'total_price' => $price
+            ]);
+        }
+
+        // Remove from wishlist
+        $wishlistItem->delete();
+
+        return redirect()->route('frontend.cart')->with('success', 'Product moved to cart');
+    }
     /**
      * Get cart count
      */
@@ -311,13 +357,13 @@ class CartController extends Controller
     {
         $identifier = $this->getCartIdentifier();
 
-        return Cart::where(function($query) use ($identifier) {
-                if ($identifier['user_id']) {
-                    $query->where('user_id', $identifier['user_id']);
-                } else {
-                    $query->where('session_id', $identifier['session_id']);
-                }
-            })
+        return Cart::where(function ($query) use ($identifier) {
+            if ($identifier['user_id']) {
+                $query->where('user_id', $identifier['user_id']);
+            } else {
+                $query->where('session_id', $identifier['session_id']);
+            }
+        })
             ->count();
     }
 
@@ -368,7 +414,7 @@ class CartController extends Controller
 
             // Find the cart item
             $cartItem = Cart::where('id', $cartItemId)
-                ->where(function($query) use ($identifier) {
+                ->where(function ($query) use ($identifier) {
                     if ($identifier['user_id']) {
                         $query->where('user_id', $identifier['user_id']);
                     } else {
@@ -408,7 +454,7 @@ class CartController extends Controller
         $userId = Auth::id();
         $sessionId = session()->getId();
 
-        $cartItems = Cart::where(function($query) use ($userId, $sessionId) {
+        $cartItems = Cart::where(function ($query) use ($userId, $sessionId) {
             if ($userId) {
                 $query->where('user_id', $userId);
             } else {
@@ -434,24 +480,3 @@ class CartController extends Controller
         return view('frontend.checkout', compact('cartItems', 'prescription'));
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

@@ -30,7 +30,7 @@
     <div id="particles-js"></div>
 
     <!-- Popup Modal -->
-    <div class="modal fade custom-modal" id="onloadModal" tabindex="-1" aria-labelledby="onloadModalLabel"
+    {{-- <div class="modal fade custom-modal" id="onloadModal" tabindex="-1" aria-labelledby="onloadModalLabel"
         aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -56,7 +56,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> --}}
     <!-- Quick view -->
     <div class="modal fade custom-modal" id="quickViewModal" tabindex="-1" aria-labelledby="quickViewModalLabel"
         aria-hidden="true">
@@ -1154,6 +1154,7 @@
     <!-- Template JS -->
     <script src="{{ asset('frontend/assets/js/main.js') }}?v=3.4"></script>
     <script src="{{ asset('frontend/assets/js/shop.js') }}?v=3.4"></script>
+    <script src="{{ asset('frontend/assets/js/custom.js') }}?v=3.4"></script>
 
 
     <!-- Start language button  -->
