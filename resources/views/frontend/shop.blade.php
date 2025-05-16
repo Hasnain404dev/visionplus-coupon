@@ -30,10 +30,14 @@
                                     </div>
                                     <div class="sort-by-dropdown">
                                         <ul>
-                                            <li><a class="{{ request('show') == 50 ? 'active' : '' }}" href="{{ request()->fullUrlWithQuery(['show' => 50]) }}">50</a></li>
-                                            <li><a class="{{ request('show') == 100 ? 'active' : '' }}" href="{{ request()->fullUrlWithQuery(['show' => 100]) }}">100</a></li>
-                                            <li><a class="{{ request('show') == 150 ? 'active' : '' }}" href="{{ request()->fullUrlWithQuery(['show' => 150]) }}">150</a></li>
-                                            <li><a class="{{ request('show') == 200 ? 'active' : '' }}" href="{{ request()->fullUrlWithQuery(['show' => 200]) }}">200</a></li>
+                                            <li><a class="{{ request('show') == 50 ? 'active' : '' }}"
+                                                    href="{{ request()->fullUrlWithQuery(['show' => 50]) }}">50</a></li>
+                                            <li><a class="{{ request('show') == 100 ? 'active' : '' }}"
+                                                    href="{{ request()->fullUrlWithQuery(['show' => 100]) }}">100</a></li>
+                                            <li><a class="{{ request('show') == 150 ? 'active' : '' }}"
+                                                    href="{{ request()->fullUrlWithQuery(['show' => 150]) }}">150</a></li>
+                                            <li><a class="{{ request('show') == 200 ? 'active' : '' }}"
+                                                    href="{{ request()->fullUrlWithQuery(['show' => 200]) }}">200</a></li>
                                         </ul>
                                     </div>
                                 </div>
@@ -44,13 +48,20 @@
                                         </div>
                                         <div class="sort-by-dropdown-wrap">
                                             <span>
-                                                @if(request('sort') == 'featured') Featured
-                                                @elseif(request('sort') == 'price_low') Price: Low to High
-                                                @elseif(request('sort') == 'price_high') Price: High to Low
-                                                @elseif(request('sort') == 'date') Release Date
-                                                @elseif(request('sort') == 'popular') Popular
-                                                @elseif(request('sort') == 'new') New
-                                                @else Featured
+                                                @if (request('sort') == 'featured')
+                                                    Featured
+                                                @elseif(request('sort') == 'price_low')
+                                                    Price: Low to High
+                                                @elseif(request('sort') == 'price_high')
+                                                    Price: High to Low
+                                                @elseif(request('sort') == 'date')
+                                                    Release Date
+                                                @elseif(request('sort') == 'popular')
+                                                    Popular
+                                                @elseif(request('sort') == 'new')
+                                                    New
+                                                @else
+                                                    Featured
                                                 @endif
                                                 <i class="fi-rs-angle-small-down"></i>
                                             </span>
@@ -58,12 +69,24 @@
                                     </div>
                                     <div class="sort-by-dropdown">
                                         <ul>
-                                            <li><a class="{{ request('sort') == 'featured' || !request('sort') ? 'active' : '' }}" href="{{ request()->fullUrlWithQuery(['sort' => 'featured']) }}">Featured</a></li>
-                                            <li><a class="{{ request('sort') == 'price_low' ? 'active' : '' }}" href="{{ request()->fullUrlWithQuery(['sort' => 'price_low']) }}">Price: Low to High</a></li>
-                                            <li><a class="{{ request('sort') == 'price_high' ? 'active' : '' }}" href="{{ request()->fullUrlWithQuery(['sort' => 'price_high']) }}">Price: High to Low</a></li>
-                                            <li><a class="{{ request('sort') == 'date' ? 'active' : '' }}" href="{{ request()->fullUrlWithQuery(['sort' => 'date']) }}">Release Date</a></li>
-                                            <li><a class="{{ request('sort') == 'popular' ? 'active' : '' }}" href="{{ request()->fullUrlWithQuery(['sort' => 'popular']) }}">Popular</a></li>
-                                            <li><a class="{{ request('sort') == 'new' ? 'active' : '' }}" href="{{ request()->fullUrlWithQuery(['sort' => 'new']) }}">New Arrivals</a></li>
+                                            <li><a class="{{ request('sort') == 'featured' || !request('sort') ? 'active' : '' }}"
+                                                    href="{{ request()->fullUrlWithQuery(['sort' => 'featured']) }}">Featured</a>
+                                            </li>
+                                            <li><a class="{{ request('sort') == 'price_low' ? 'active' : '' }}"
+                                                    href="{{ request()->fullUrlWithQuery(['sort' => 'price_low']) }}">Price:
+                                                    Low to High</a></li>
+                                            <li><a class="{{ request('sort') == 'price_high' ? 'active' : '' }}"
+                                                    href="{{ request()->fullUrlWithQuery(['sort' => 'price_high']) }}">Price:
+                                                    High to Low</a></li>
+                                            <li><a class="{{ request('sort') == 'date' ? 'active' : '' }}"
+                                                    href="{{ request()->fullUrlWithQuery(['sort' => 'date']) }}">Release
+                                                    Date</a></li>
+                                            <li><a class="{{ request('sort') == 'popular' ? 'active' : '' }}"
+                                                    href="{{ request()->fullUrlWithQuery(['sort' => 'popular']) }}">Popular</a>
+                                            </li>
+                                            <li><a class="{{ request('sort') == 'new' ? 'active' : '' }}"
+                                                    href="{{ request()->fullUrlWithQuery(['sort' => 'new']) }}">New
+                                                    Arrivals</a></li>
                                         </ul>
                                     </div>
                                 </div>
@@ -85,18 +108,22 @@
                                                 </a>
                                             </div>
                                             <div class="product-action-1">
-                                                <a aria-label="Quick view" class="action-btn hover-up"
+                                                <a aria-label="Quick view" class="action-btn hover-up quick-view-btn"
                                                     href="{{ route('frontend.quick-view', $product) }}"
-                                                    data-bs-toggle="modal" data-bs-target="#quickViewModal">
+                                                    data-bs-toggle="modal" data-bs-target="#quickViewModal"
+                                                    data-product-id="{{ $product->id }}">
                                                     <i class="fi-rs-eye"></i>
                                                 </a>
                                                 <a aria-label="Add To Wishlist" class="action-btn hover-up"
-                                                href="javascript:void(0);" onclick="event.preventDefault(); document.getElementById('add-to-wishlist-{{ $product->id }}').submit();">
-                                                <i class="fi-rs-heart"></i>
-                                            </a>
-                                            <form id="add-to-wishlist-{{ $product->id }}" action="{{ route('frontend.addToWishList', $product) }}" method="POST" style="display: none;">
-                                                @csrf
-                                            </form>
+                                                    href="javascript:void(0);"
+                                                    onclick="event.preventDefault(); document.getElementById('add-to-wishlist-{{ $product->id }}').submit();">
+                                                    <i class="fi-rs-heart"></i>
+                                                </a>
+                                                <form id="add-to-wishlist-{{ $product->id }}"
+                                                    action="{{ route('frontend.addToWishList', $product) }}" method="POST"
+                                                    style="display: none;">
+                                                    @csrf
+                                                </form>
                                             </div>
                                             <div class="product-badges product-badges-position product-badges-mrg">
                                                 <span class="hot">
@@ -111,7 +138,9 @@
                                                     {{ $product->categories->pluck('name')->implode(', ') }}
                                                 </a>
                                             </div>
-                                            <h2><a href="{{ route('frontend.productDetail', $product) }}">{{ $product->name }}</a></h2>
+                                            <h2><a
+                                                    href="{{ route('frontend.productDetail', $product) }}">{{ $product->name }}</a>
+                                            </h2>
                                             {{-- <div class="rating-result" title="90%">
                                                 <span>
                                                     <span>90%</span>
@@ -125,7 +154,8 @@
                                             </div>
                                             <div class="product-action-1 show">
                                                 <a aria-label="Add To Cart" class="action-btn hover-up"
-                                                    href="{{ route('frontend.productDetail', $product) }}"><i class="fi-rs-shopping-bag-add"></i></a>
+                                                    href="{{ route('frontend.productDetail', $product) }}"><i
+                                                        class="fi-rs-shopping-bag-add"></i></a>
                                             </div>
                                         </div>
                                     </div>
@@ -142,5 +172,3 @@
         </section>
     </main>
 @endsection
-
-

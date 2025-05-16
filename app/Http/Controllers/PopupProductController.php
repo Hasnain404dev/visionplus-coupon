@@ -22,6 +22,7 @@ class PopupProductController extends Controller
                     'popup' => [
                         'id' => $popupProduct->id,
                         'title' => $popupProduct->title,
+                        'is_active' => $popupProduct->is_active, // <-- Add this line
                         'description' => $popupProduct->description,
                         'new_price' => $popupProduct->new_price,
                         'old_price' => $popupProduct->old_price,

@@ -132,9 +132,10 @@
                                                 </a>
                                             </div>
                                             <div class="product-action-1">
-                                                <a aria-label="Quick view" class="action-btn hover-up"
+                                                <a aria-label="Quick view" class="action-btn hover-up quick-view-btn"
                                                     href="{{ route('frontend.quick-view', $product) }}"
-                                                    data-bs-toggle="modal" data-bs-target="#quickViewModal">
+                                                    data-bs-toggle="modal" data-bs-target="#quickViewModal"
+                                                    data-product-id="{{ $product->id }}">
                                                     <i class="fi-rs-eye"></i>
                                                 </a>
                                                 <a aria-label="Add To Wishlist" class="action-btn hover-up"
@@ -173,7 +174,8 @@
                                             </div>
                                             <div class="product-action-1 show">
                                                 <a aria-label="Add To Cart" class="action-btn hover-up"
-                                                    href="{{ route('frontend.productDetail', $product) }}"><i class="fi-rs-shopping-bag-add"></i></a>
+                                                    href="{{ route('frontend.productDetail', $product) }}"><i
+                                                        class="fi-rs-shopping-bag-add"></i></a>
                                             </div>
                                         </div>
                                     </div>
@@ -201,9 +203,10 @@
                                                 </a>
                                             </div>
                                             <div class="product-action-1">
-                                                <a aria-label="Quick view" class="action-btn hover-up"
+                                                <a aria-label="Quick view" class="action-btn hover-up quick-view-btn"
                                                     href="{{ route('frontend.quick-view', $product) }}"
-                                                    data-bs-toggle="modal" data-bs-target="#quickViewModal">
+                                                    data-bs-toggle="modal" data-bs-target="#quickViewModal"
+                                                    data-product-id="{{ $product->id }}">
                                                     <i class="fi-rs-eye"></i>
                                                 </a>
                                                 <a aria-label="Add To Wishlist" class="action-btn hover-up"
@@ -247,7 +250,8 @@
                                             </div>
                                             <div class="product-action-1 show">
                                                 <a aria-label="Add To Cart" class="action-btn hover-up"
-                                                    href="{{ route('frontend.productDetail', $product) }}"><i class="fi-rs-shopping-bag-add"></i></a>
+                                                    href="{{ route('frontend.productDetail', $product) }}"><i
+                                                        class="fi-rs-shopping-bag-add"></i></a>
                                             </div>
                                         </div>
                                     </div>
@@ -274,9 +278,10 @@
                                                 </a>
                                             </div>
                                             <div class="product-action-1">
-                                                <a aria-label="Quick view" class="action-btn hover-up"
+                                                <a aria-label="Quick view" class="action-btn hover-up quick-view-btn"
                                                     href="{{ route('frontend.quick-view', $product) }}"
-                                                    data-bs-toggle="modal" data-bs-target="#quickViewModal">
+                                                    data-bs-toggle="modal" data-bs-target="#quickViewModal"
+                                                    data-product-id="{{ $product->id }}">
                                                     <i class="fi-rs-eye"></i>
                                                 </a>
                                                 <a aria-label="Add To Wishlist" class="action-btn hover-up"
@@ -320,7 +325,8 @@
                                             </div>
                                             <div class="product-action-1 show">
                                                 <a aria-label="Add To Cart" class="action-btn hover-up"
-                                                    href="{{ route('frontend.productDetail', $product) }}"><i class="fi-rs-shopping-bag-add"></i></a>
+                                                    href="{{ route('frontend.productDetail', $product) }}"><i
+                                                        class="fi-rs-shopping-bag-add"></i></a>
                                             </div>
                                         </div>
                                     </div>
@@ -432,9 +438,9 @@
                                         </a>
                                     </div>
                                     <div class="product-action-1">
-                                        <a aria-label="Quick view" class="action-btn hover-up"
+                                        <a aria-label="Quick view" class="action-btn hover-up quick-view-btn"
                                             href="{{ route('frontend.quick-view', $product) }}" data-bs-toggle="modal"
-                                            data-bs-target="#quickViewModal">
+                                            data-bs-target="#quickViewModal" data-product-id="{{ $product->id }}">
                                             <i class="fi-rs-eye"></i>
                                         </a>
                                         <a aria-label="Add To Wishlist" class="action-btn hover-up"
@@ -485,15 +491,15 @@
               background-image: url('frontend/assets/imgs/banner/menu-banner-7.jpg');
             ">
                             <!-- <div class="deal-top">
-                                                                    <h2 class="text-brand">Deal of the Day</h2>
-                                                                    <h5>Limited quantities.</h5>
-                                                                </div> -->
+                                                                                        <h2 class="text-brand">Deal of the Day</h2>
+                                                                                        <h5>Limited quantities.</h5>
+                                                                                    </div> -->
                             <!-- <div class="deal-content">
-                                                                    <h6 class="product-title"><a href="shop-product-full.html">Summer Collection New Morden
-                                                                            Design</a></h6>
-                                                                    <div class="product-price"><span class="new-price">$139.00</span><span
-                                                                            class="old-price">$160.99</span></div>
-                                                                </div> -->
+                                                                                        <h6 class="product-title"><a href="shop-product-full.html">Summer Collection New Morden
+                                                                                                Design</a></h6>
+                                                                                        <div class="product-price"><span class="new-price">$139.00</span><span
+                                                                                                class="old-price">$160.99</span></div>
+                                                                                    </div> -->
                             <div class="deal-bottom">
                                 <!-- <p>Hurry Up! Offer End In:</p> -->
                                 <!-- <div class="deals-countdown" data-countdown="2025/03/25 00:00:00"></div> -->
@@ -507,20 +513,20 @@
               background-image: url('frontend/assets/imgs/banner/menu-banner-8.jpg');
             ">
                             <!-- <div class="deal-top">
-                                                                    <h2 class="text-brand">Men Clothing</h2>
-                                                                    <h5>Shirt & Bag</h5>
-                                                                </div> -->
+                                                                                        <h2 class="text-brand">Men Clothing</h2>
+                                                                                        <h5>Shirt & Bag</h5>
+                                                                                    </div> -->
                             <!-- <div class="deal-content">
-                                                                    <h6 class="product-title"><a href="shop-product-full.html">Try something new on
-                                                                            vacation</a></h6>
-                                                                    <div class="product-price"><span class="new-price">$178.00</span><span
-                                                                            class="old-price">$256.99</span></div>
-                                                                </div> -->
+                                                                                        <h6 class="product-title"><a href="shop-product-full.html">Try something new on
+                                                                                                vacation</a></h6>
+                                                                                        <div class="product-price"><span class="new-price">$178.00</span><span
+                                                                                                class="old-price">$256.99</span></div>
+                                                                                    </div> -->
                             <div class="deal-bottom">
                                 <!-- <p>Hurry Up! Offer End In:</p>
-                                                                    <div class="deals-countdown" data-countdown="2026/03/25 00:00:00"></div> -->
+                                                                                        <div class="deals-countdown" data-countdown="2026/03/25 00:00:00"></div> -->
                                 <!-- <a href="shop-grid-right.html" class="btn hover-up">Shop Now <i
-                                                                            class="fi-rs-arrow-right"></i></a> -->
+                                                                                                class="fi-rs-arrow-right"></i></a> -->
                             </div>
                         </div>
                     </div>
@@ -608,9 +614,10 @@
                                                 </a>
                                             </div>
                                             <div class="product-action-1">
-                                                <a aria-label="Quick view" class="action-btn hover-up"
+                                                <a aria-label="Quick view" class="action-btn hover-up quick-view-btn"
                                                     href="{{ route('frontend.quick-view', $product) }}"
-                                                    data-bs-toggle="modal" data-bs-target="#quickViewModal">
+                                                    data-bs-toggle="modal" data-bs-target="#quickViewModal"
+                                                    data-product-id="{{ $product->id }}">
                                                     <i class="fi-rs-eye"></i>
                                                 </a>
                                                 <a aria-label="Add To Wishlist" class="action-btn hover-up"
@@ -652,7 +659,8 @@
                                             </div>
                                             <div class="product-action-1 show">
                                                 <a aria-label="Add To Cart" class="action-btn hover-up"
-                                                    href="{{ route('frontend.productDetail', $product) }}"><i class="fi-rs-shopping-bag-add"></i></a>
+                                                    href="{{ route('frontend.productDetail', $product) }}"><i
+                                                        class="fi-rs-shopping-bag-add"></i></a>
                                             </div>
                                         </div>
                                     </div>

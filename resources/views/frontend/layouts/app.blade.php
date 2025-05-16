@@ -63,7 +63,7 @@
         <div class="modal-dialog">
             <div class="modal-content">
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                <div class="modal-body" id="quickview-content">
+                <div class="modal-body">
                     <!-- Content will be loaded here via AJAX -->
                     <div class="text-center py-5">
                         <div class="spinner-border" role="status">
@@ -1371,8 +1371,8 @@
                     return response.json();
                 })
                 .then(data => {
-                    // STRICT check for active popup
-                    if (data.success === true && data.popup) {
+                    // Show popup only if success=true AND popup exists AND popup is active
+                    if (data && data.success === true && data.popup && data.popup.is_active === 1) {
                         const popup = data.popup;
                         const modal = document.getElementById('onloadModal');
 
@@ -1386,12 +1386,83 @@
                             .offer_ends_at);
                         modal.querySelector('.btn.hover-up').setAttribute('href', popup.offer_link);
 
-                        // Initialize modal
+                        // Initialize and show modal
                         const modalInstance = new bootstrap.Modal(modal);
                         modalInstance.show();
                     }
                 })
-                .catch(error => console.error('Popup error:', error));
+                .catch(error => {
+                    console.error('Popup error:', error);
+                    const modal = document.getElementById('onloadModal');
+                    if (modal) {
+                        bootstrap.Modal.getInstance(modal)?.hide(); // Hide on error
+                    }
+                });
+        });
+    </script>
+
+    <script>
+        $(document).ready(function() {
+            $(document).on('click', '.quick-view-btn', function(e) {
+                e.preventDefault();
+
+                var productId = $(this).data('product-id');
+                var url = $(this).attr('href');
+
+                // Show loading spinner
+                $('#quickViewModal .modal-body').html(
+                    '<div class="text-center py-5"><div class="spinner-border" role="status"><span class="visually-hidden">Loading...</span></div></div>'
+                    );
+
+                // Fetch product data via AJAX
+                $.ajax({
+                    url: url,
+                    type: 'GET',
+                    dataType: 'json',
+                    success: function(response) {
+                        if (response.success) {
+                            // Update modal content
+                            $('#quickViewModal .modal-body').html(response.html);
+
+                            // Initialize product image slider
+                            initQuickViewSlider();
+                        }
+                    },
+                    error: function(xhr) {
+                        $('#quickViewModal .modal-body').html(
+                            '<div class="alert alert-danger">Error loading product details</div>'
+                            );
+                    }
+                });
+            });
+
+            function initQuickViewSlider() {
+                // Initialize your image slider here
+                // This depends on what slider plugin you're using
+                $('.product-image-slider').slick({
+                    slidesToShow: 1,
+                    slidesToScroll: 1,
+                    arrows: false,
+                    fade: true,
+                    asNavFor: '.slider-nav-thumbnails'
+                });
+
+                $('.slider-nav-thumbnails').slick({
+                    slidesToShow: 4,
+                    slidesToScroll: 1,
+                    asNavFor: '.product-image-slider',
+                    dots: false,
+                    focusOnSelect: true
+                });
+
+                // Color selection functionality
+                $('.color-button').on('click', function() {
+                    var index = $(this).data('index');
+                    $('.product-image-slider').slick('slickGoTo', index);
+                    $('.color-button').removeClass('active');
+                    $(this).addClass('active');
+                });
+            }
         });
     </script>
     @stack('scripts')
