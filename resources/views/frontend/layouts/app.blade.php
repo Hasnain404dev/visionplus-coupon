@@ -57,6 +57,24 @@
             </div>
         </div>
     </div> --}}
+
+    <div class="modal fade custom-modal" id="onloadModal" tabindex="-1" aria-labelledby="onloadModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <div class="modal-body" id="popup-content">
+                    <!-- Popup content will be loaded here via AJAX -->
+                    <div class="text-center py-4">
+                        <div class="spinner-border" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Quick view -->
     <div class="modal fade custom-modal" id="quickViewModal" tabindex="-1" aria-labelledby="quickViewModalLabel"
         aria-hidden="true">
@@ -651,7 +669,7 @@
                                             <span data-lang-en="About" data-lang-ur="ہمارے بارے میں">About</span>
                                         </a>
                                     </li>
-                                      <li>
+                                    <li>
                                         <a href="{{ route('frontend.blog') }}">
                                             <span data-lang-en="Blog" data-lang-ur="بلاگ">Blog</span>
                                         </a>
@@ -1418,7 +1436,7 @@
                 // Show loading spinner
                 $('#quickViewModal .modal-body').html(
                     '<div class="text-center py-5"><div class="spinner-border" role="status"><span class="visually-hidden">Loading...</span></div></div>'
-                    );
+                );
 
                 // Fetch product data via AJAX
                 $.ajax({
@@ -1437,7 +1455,7 @@
                     error: function(xhr) {
                         $('#quickViewModal .modal-body').html(
                             '<div class="alert alert-danger">Error loading product details</div>'
-                            );
+                        );
                     }
                 });
             });

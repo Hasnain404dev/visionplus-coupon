@@ -122,7 +122,6 @@ class CartController extends Controller
     {
         try {
             $productId = $request->product_id;
-            $wishlistItemId = $request->wishlist_item_id; // Add this line
             $quantity = $request->quantity ?? 1;
             $product = Product::findOrFail($productId);
             $identifier = $this->getCartIdentifier();
@@ -132,10 +131,7 @@ class CartController extends Controller
 
             // Check stock availability
             if ($product->stock < $quantity) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Only ' . $product->stock . ' items available in stock'
-                ], 400);
+                return back()->with('error', 'Only ' . $product->stock . ' items available in stock');
             }
 
             // Check if product already in cart
@@ -165,29 +161,12 @@ class CartController extends Controller
                 ]);
             }
 
-            // Remove from wishlist if wishlist item ID is provided
-            if ($wishlistItemId) {
-                Wishlist::where('id', $wishlistItemId)->delete();
-            }
-
-            // Get cart count
-            $cartCount = $this->getCartCount();
-
-            return response()->json([
-                'success' => true,
-                'message' => 'Product added to cart successfully!',
-                'cart_count' => $cartCount,
-                'redirect_url' => route('frontend.cart') // Add this line
-            ]);
+            return redirect()->route('frontend.cart')->with('success', 'Product added to cart successfully!');
         } catch (\Exception $e) {
             \Log::error('Error adding to cart: ' . $e->getMessage());
-            return response()->json([
-                'success' => false,
-                'message' => 'Error adding product to cart: ' . $e->getMessage()
-            ], 500);
+            return redirect()->back()->with('error', 'Error adding product to cart: ' . $e->getMessage());
         }
     }
-
     /**
      * View cart
      */
