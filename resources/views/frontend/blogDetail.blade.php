@@ -1,0 +1,74 @@
+@extends('frontend.layouts.app')
+
+@section('content')
+    <main class="main">
+        <div class="page-header breadcrumb-wrap">
+            <div class="container">
+                <div class="breadcrumb">
+                    <a href="index.html" rel="nofollow">Home</a>
+                    <span></span> Blog
+                    <span></span> {{ $blog->title }}
+                </div>
+            </div>
+        </div>
+        <section class="mt-50 mb-50">
+            <div class="container custom">
+                <div class="row">
+                    <div class="col-lg-10 m-auto">
+                        <div class="single-page pl-30">
+                            <div class="single-header style-2">
+                                <h1 class="mb-30">{{ $blog->title }}</h1>
+                                <div class="single-header-meta">
+                                    <div class="entry-meta meta-1 font-xs mt-15 mb-15">
+                                        <span class="post-on has-dot">{{ $blog->created_at->format('d M Y') }}</span>
+                                    </div>
+                                    {{-- <div class="social-icons single-share">
+                                        <ul class="text-grey-5 d-inline-block">
+                                            <li><strong class="mr-10">Share this:</strong></li>
+                                            <li class="social-facebook"><a href="#"><img
+                                                        src="frontend/assets/imgs/theme/icons/icon-facebook.svg" alt=""></a>
+                                            </li>
+                                            <li class="social-twitter"> <a href="#"><img
+                                                        src="frontend/assets/imgs/theme/icons/icon-twitter.svg" alt=""></a>
+                                            </li>
+                                            <li class="social-instagram"><a href="#"><img
+                                                        src="frontend/assets/imgs/theme/icons/icon-instagram.svg" alt=""></a>
+                                            </li>
+                                            <li class="social-linkedin"><a href="#"><img
+                                                        src="frontend/assets/imgs/theme/icons/icon-pinterest.svg" alt=""></a>
+                                            </li>
+                                        </ul>
+                                    </div> --}}
+                                </div>
+                            </div>
+                            <figure class="single-thumbnail">
+                                <img src="{{ asset('uploads/blogs/' . $blog->image) }}" alt="">
+                            </figure>
+                            <div class="single-content">
+                                {!! $blog->content !!}
+                            </div>
+                            {{-- <div class="entry-bottom mt-50 mb-30 wow fadeIn  animated"
+                                style="visibility: visible; animation-name: fadeIn;">
+                                <div class="social-icons single-share">
+                                    <ul class="text-grey-5 d-inline-block">
+                                        <li><strong class="mr-10">Share this:</strong></li>
+                                        <li class="social-facebook"><a href="#"><img
+                                                    src="assets/imgs/theme/icons/icon-facebook.svg" alt=""></a></li>
+                                        <li class="social-twitter"> <a href="#"><img
+                                                    src="assets/imgs/theme/icons/icon-twitter.svg" alt=""></a></li>
+                                        <li class="social-instagram"><a href="#"><img
+                                                    src="assets/imgs/theme/icons/icon-instagram.svg" alt=""></a>
+                                        </li>
+                                        <li class="social-linkedin"><a href="#"><img
+                                                    src="assets/imgs/theme/icons/icon-pinterest.svg" alt=""></a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div> --}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+@endsection

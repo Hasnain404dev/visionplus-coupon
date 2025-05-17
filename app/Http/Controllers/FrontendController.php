@@ -9,6 +9,7 @@ use App\Models\Category;
 use App\Models\Color;
 use App\Models\Wishlist;
 use App\Models\Cart;
+use App\Models\Blog;
 use Illuminate\Support\Facades\Auth;
 
 class FrontendController extends Controller
@@ -178,5 +179,14 @@ class FrontendController extends Controller
     }
 
 
+    public function blog()
+    {
+        $blogs = Blog::latest()->paginate(10);
+        return view('frontend.blog' , compact('blogs'));
+    }
+    public function blogDetail(Blog $blog)
+    {
+        return view('frontend.blogDetail' , compact('blog'));
+    }
 }
 

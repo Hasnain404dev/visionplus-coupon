@@ -120,11 +120,11 @@
 
                 <div class="bt-1 border-color-1 mt-30 mb-30"></div>
                 <div class="detail-extralink">
-                    <div class="detail-qty border radius">
+                    {{-- <div class="detail-qty border radius">
                         <a href="#" class="qty-down"><i class="fi-rs-angle-small-down"></i></a>
                         <span class="qty-val">1</span>
                         <a href="#" class="qty-up"><i class="fi-rs-angle-small-up"></i></a>
-                    </div>
+                    </div> --}}
                     <div class="product-extra-link2">
                          <button type="button" class="button button-add-to-cart add-to-cart-btn"
                                                     data-product-id="{{ $product->id }}">Add to cart</button>
@@ -138,7 +138,7 @@
                             @csrf
                         </form>
                     </div>
-                    <div class="selec-btns" style="display: flex; gap: 10px; flex-wrap: wrap">
+                    <div class="selec-btns mt-2" style="display: flex; gap: 10px; flex-wrap: wrap">
                        <a class="select-lens"
                                                 href="{{ route('prescription.show', $product->id) }}">Select
                                                 Lens</a>

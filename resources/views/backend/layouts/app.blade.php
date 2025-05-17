@@ -79,13 +79,12 @@
                         <span class="text">Popups</span>
                     </a>
                 </li>
-                {{-- <li class="menu-item">
-                    <a class="menu-link" href="page-transactions-1.html"> <i
-                            class="icon material-icons md-monetization_on"></i>
-                        <span class="text">Transactions</span>
+                <li class="menu-item {{ request()->routeIs('admin.blog*') ? 'active' : '' }}">
+                    <a class="menu-link" href="{{ route('admin.blog.index') }}">
+                        <i class="icon material-icons md-book"></i>
+                        <span class="text">Blogs</span>
                     </a>
-
-                </li> --}}
+                </li>
             </ul>
             <br>
             <br>

@@ -14,6 +14,7 @@ use App\Http\Controllers\FrontendController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\PrescriptionController;
+use App\Http\Controllers\BlogController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -33,6 +34,10 @@ Route::get('/quick-view/{product}', [FrontendController::class, 'quickView'])->n
 Route::get('/search', [FrontendController::class, 'search'])->name('frontend.search');
 Route::get('/shop', [FrontendController::class, 'shop'])->name('frontend.shop');
 Route::get('/product-detail/{product}', [FrontendController::class, 'productDetail'])->name('frontend.productDetail');
+
+Route::get('/blog', [FrontendController::class, 'blog'])->name('frontend.blog');
+Route::get('/blog/{blog:slug}', [FrontendController::class, 'blogDetail'])->name('frontend.blogDetail');
+
 Route::get('/wishlist', [CartController::class, 'wishList'])->name('frontend.wishList');
 Route::post('/wishlist/add/{product}', [CartController::class, 'addToWishList'])->name('frontend.addToWishList');
 Route::delete('/wishlist/{wishlist}', [CartController::class, 'removeFromWishList'])->name('frontend.removeFromWishList');
@@ -46,6 +51,16 @@ Route::post('/update-cart', [CartController::class, 'updateCart'])->name('fronte
 
 Route::get('/checkout', [CartController::class, 'checkout'])->name('frontend.checkout');
 
+// Prescription routes
+Route::get('/prescription/{productId}', [PrescriptionController::class, 'show'])->name('prescription.show');
+Route::post('/prescriptions/store', [PrescriptionController::class, 'store'])->name('prescription.store');
+
+// Product API route
+Route::get('/products/{id}', [PrescriptionController::class, 'getProductData']);
+
+Route::post('/place-order', [OrderController::class, 'placeOrder'])->name('frontend.placeOrder');
+Route::get('/order-complete', [FrontendController::class, 'orderComplete'])->name('frontend.orderComplete');
+
 // Cart routes
 Route::post('/add-to-cart', [CartController::class, 'addToCart'])->name('frontend.addToCart');
 Route::post('/remove-cart-item', [CartController::class, 'removeCartItem'])->name('frontend.removeCartItem');
@@ -53,6 +68,8 @@ Route::post('/update-cart-item', [CartController::class, 'updateCartItem'])->nam
 
 // Frontend review route
 Route::post('/product/{product}/review', [App\Http\Controllers\ReviewController::class, 'store'])->name('frontend.review.store');
+
+
 
 /*------------------------------------------
 --------------------------------------------
@@ -122,21 +139,19 @@ Route::middleware(['auth', 'user-access:admin'])->group(function () {
     Route::get('/admin/reviews', [ReviewController::class, 'index'])->name('admin.reviews');
     Route::put('/admin/reviews/{review}/update-status', [ReviewController::class, 'updateStatus'])->name('admin.reviews.update-status');
     Route::delete('/admin/reviews/{review}', [ReviewController::class, 'destroy'])->name('admin.reviews.destroy');
+
+
+    Route::get('/admin/blogs', [BlogController::class, 'index'])->name('admin.blog.index');
+    Route::get('/admin/blogs/create', [BlogController::class, 'create'])->name('admin.blog.create');
+    Route::post('/admin/blogs/store', [BlogController::class, 'store'])->name('admin.blog.store');
+    Route::get('/admin/blogs/{blog}/edit', [BlogController::class, 'edit'])->name('admin.blog.edit');
+    Route::put('/admin/blogs/{blog}', [BlogController::class, 'update'])->name('admin.blog.update');
+    Route::delete('/admin/blogs/{blog}', [BlogController::class, 'destroy'])->name('admin.blog.destroy');
 });
 
 Route::get('/virtual-try-on/{product_id}', [VirtualTryOnController::class, 'index'])->name('virtual.try.on');
 
 // Popup route - make sure this is outside any middleware groups
 Route::get('/get-active-popup', [PopupProductController::class, 'getActivePopup'])->name('get-active-popup');
-
-// Prescription routes
-Route::get('/prescription/{productId}', [PrescriptionController::class, 'show'])->name('prescription.show');
-Route::post('/prescriptions/store', [PrescriptionController::class, 'store'])->name('prescription.store');
-
-// Product API route
-Route::get('/products/{id}', [PrescriptionController::class, 'getProductData']);
-
-Route::post('/place-order', [OrderController::class, 'placeOrder'])->name('frontend.placeOrder');
-Route::get('/order-complete', [FrontendController::class, 'orderComplete'])->name('frontend.orderComplete');
 
 

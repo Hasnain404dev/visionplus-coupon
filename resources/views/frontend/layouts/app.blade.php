@@ -651,6 +651,11 @@
                                             <span data-lang-en="About" data-lang-ur="ہمارے بارے میں">About</span>
                                         </a>
                                     </li>
+                                      <li>
+                                        <a href="{{ route('frontend.blog') }}">
+                                            <span data-lang-en="Blog" data-lang-ur="بلاگ">Blog</span>
+                                        </a>
+                                    </li>
                                 </ul>
                             </nav>
                         </div>
