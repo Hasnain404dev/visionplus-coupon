@@ -8,48 +8,15 @@ use Illuminate\Support\Facades\File;
 
 class PopupProductController extends Controller
 {
-    public function getActivePopup()
-    {
-        try {
-            $popupProduct = PopupProduct::where('is_active', 1)
-                ->where('offer_ends_at', '>', now())
-                ->orderBy('created_at', 'desc')
-                ->first();
+   public function getActivePopup()
+{
+    $activePopup = PopupProduct::where('is_active', 1)
+        ->where('offer_ends_at', '>', now())
+        ->latest()
+        ->first();
 
-            if ($popupProduct) {
-                return response()->json([
-                    'success' => true,
-                    'popup' => [
-                        'id' => $popupProduct->id,
-                        'title' => $popupProduct->title,
-                        'is_active' => $popupProduct->is_active, // <-- Add this line
-                        'description' => $popupProduct->description,
-                        'new_price' => $popupProduct->new_price,
-                        'old_price' => $popupProduct->old_price,
-                        'image_path' => $popupProduct->image_path,
-                        'image_url' => asset($popupProduct->image_path),
-                        'offer_link' => $popupProduct->offer_link,
-                        'offer_ends_at' => $popupProduct->offer_ends_at->format('Y/m/d H:i:s'),
-                        'formatted_new_price' => $popupProduct->formatted_new_price,
-                        'formatted_old_price' => $popupProduct->formatted_old_price,
-                    ]
-                ]);
-            }
-
-            // If no active popup found
-            return response()->json([
-                'success' => false,
-                'message' => 'No active popup found'
-            ]);
-        } catch (\Exception $e) {
-            return response()->json([
-                'success' => false,
-                'error' => 'Server error',
-                'message' => $e->getMessage()
-            ], 500);
-        }
-    }
-
+    return $activePopup;
+}
     // Admin methods
     public function index()
     {

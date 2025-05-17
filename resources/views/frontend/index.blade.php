@@ -2,6 +2,56 @@
 
 @section('content')
     <main class="main">
+
+        {{-- popup section --}}
+
+        @if ($activePopup)
+            <!-- Modal -->
+            <div class="modal fade custom-modal" id="onloadModal" tabindex="-1" aria-labelledby="onloadModalLabel"
+                aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <div class="modal-body">
+                            <div class="deal" style="background-image: url('{{ asset($activePopup->image_path) }}')">
+                                <div class="deal-top">
+                                    <h2 class="text-brand">{{ $activePopup->title }}</h2>
+                                    <h5>{{ $activePopup->description }}</h5>
+                                </div>
+                                <div class="deal-content">
+                                    <div class="product-price">
+                                        <span class="new-price fw-bold">Just {{ $activePopup->new_price }} PKR!</span>
+                                        @if ($activePopup->old_price)
+                                            <span class="old-price fw-bold">{{ $activePopup->old_price }}/-</span>
+                                        @endif
+                                    </div>
+                                </div>
+
+                                <div class="deal-bottom">
+                                    <p>Hurry Up! Offer End In:</p>
+                                    <div class="deals-countdown"
+                                        data-countdown="{{ $activePopup->offer_ends_at->format('Y/m/d H:i:s') }}"></div>
+                                    <a href="{{ $activePopup->offer_link }}" class="btn hover-up">Shop Now <i
+                                            class="fi-rs-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <script>
+                // Show the modal when page loads if it exists
+                document.addEventListener('DOMContentLoaded', function() {
+                    if (document.getElementById('onloadModal')) {
+                        var modal = new bootstrap.Modal(document.getElementById('onloadModal'));
+                        modal.show();
+                    }
+                });
+            </script>
+        @endif
+
+
         {{-- slider section --}}
         <section class="home-slider position-relative pt-50">
             <div class="hero-slider-1 dot-style-1 dot-style-1-position-1">
@@ -21,7 +71,8 @@
                                             {{ $slider->paragraph }}
                                         </p>
                                         @if ($slider->button_name && $slider->button_link)
-                                            <a class="animated btn btn-brush btn-brush-3" href="{{ $slider->button_link }}">
+                                            <a class="animated btn btn-brush btn-brush-3"
+                                                href="{{ $slider->button_link }}">
                                                 {{ $slider->button_name }}
                                             </a>
                                         @endif
@@ -491,15 +542,15 @@
               background-image: url('frontend/assets/imgs/banner/menu-banner-7.jpg');
             ">
                             <!-- <div class="deal-top">
-                                                                                        <h2 class="text-brand">Deal of the Day</h2>
-                                                                                        <h5>Limited quantities.</h5>
-                                                                                    </div> -->
+                                                                                                <h2 class="text-brand">Deal of the Day</h2>
+                                                                                                <h5>Limited quantities.</h5>
+                                                                                            </div> -->
                             <!-- <div class="deal-content">
-                                                                                        <h6 class="product-title"><a href="shop-product-full.html">Summer Collection New Morden
-                                                                                                Design</a></h6>
-                                                                                        <div class="product-price"><span class="new-price">$139.00</span><span
-                                                                                                class="old-price">$160.99</span></div>
-                                                                                    </div> -->
+                                                                                                <h6 class="product-title"><a href="shop-product-full.html">Summer Collection New Morden
+                                                                                                        Design</a></h6>
+                                                                                                <div class="product-price"><span class="new-price">$139.00</span><span
+                                                                                                        class="old-price">$160.99</span></div>
+                                                                                            </div> -->
                             <div class="deal-bottom">
                                 <!-- <p>Hurry Up! Offer End In:</p> -->
                                 <!-- <div class="deals-countdown" data-countdown="2025/03/25 00:00:00"></div> -->
@@ -513,20 +564,20 @@
               background-image: url('frontend/assets/imgs/banner/menu-banner-8.jpg');
             ">
                             <!-- <div class="deal-top">
-                                                                                        <h2 class="text-brand">Men Clothing</h2>
-                                                                                        <h5>Shirt & Bag</h5>
-                                                                                    </div> -->
+                                                                                                <h2 class="text-brand">Men Clothing</h2>
+                                                                                                <h5>Shirt & Bag</h5>
+                                                                                            </div> -->
                             <!-- <div class="deal-content">
-                                                                                        <h6 class="product-title"><a href="shop-product-full.html">Try something new on
-                                                                                                vacation</a></h6>
-                                                                                        <div class="product-price"><span class="new-price">$178.00</span><span
-                                                                                                class="old-price">$256.99</span></div>
-                                                                                    </div> -->
+                                                                                                <h6 class="product-title"><a href="shop-product-full.html">Try something new on
+                                                                                                        vacation</a></h6>
+                                                                                                <div class="product-price"><span class="new-price">$178.00</span><span
+                                                                                                        class="old-price">$256.99</span></div>
+                                                                                            </div> -->
                             <div class="deal-bottom">
                                 <!-- <p>Hurry Up! Offer End In:</p>
-                                                                                        <div class="deals-countdown" data-countdown="2026/03/25 00:00:00"></div> -->
+                                                                                                <div class="deals-countdown" data-countdown="2026/03/25 00:00:00"></div> -->
                                 <!-- <a href="shop-grid-right.html" class="btn hover-up">Shop Now <i
-                                                                                                class="fi-rs-arrow-right"></i></a> -->
+                                                                                                        class="fi-rs-arrow-right"></i></a> -->
                             </div>
                         </div>
                     </div>

@@ -10,6 +10,7 @@ use App\Models\Color;
 use App\Models\Wishlist;
 use App\Models\Cart;
 use App\Models\Blog;
+use App\Models\PopupProduct;
 use Illuminate\Support\Facades\Auth;
 
 class FrontendController extends Controller
@@ -22,12 +23,16 @@ class FrontendController extends Controller
         $popularProducts = Product::with('categories')->where('status', 'popular')->get();
         $newProducts = Product::with('categories')->where('status', 'new')->get();
         $products = Product::with('categories')->get();
+
+        $popupController = new PopupProductController();
+        $activePopup = $popupController->getActivePopup();
         return view('frontend.index', compact(
             'sliders',
             'featuredProducts',
             'popularProducts',
             'newProducts',
-            'products'
+            'products',
+            'activePopup'
         ));
     }
 
@@ -102,17 +107,18 @@ class FrontendController extends Controller
         ));
     }
 
-    public function productDetail(Product $product, Request $request){
+    public function productDetail(Product $product, Request $request)
+    {
         // Load the product with its relationships
         $product->load(['categories', 'colors']);
 
         // Get related products from the same categories
-        $relatedProducts = Product::whereHas('categories', function($query) use ($product) {
+        $relatedProducts = Product::whereHas('categories', function ($query) use ($product) {
             $query->whereIn('categories.id', $product->categories->pluck('id'));
         })
-        ->where('id', '!=', $product->id)
-        ->take(4)
-        ->get();
+            ->where('id', '!=', $product->id)
+            ->take(4)
+            ->get();
 
         return view('frontend.productDetail', compact('product', 'relatedProducts'));
     }
@@ -182,11 +188,10 @@ class FrontendController extends Controller
     public function blog()
     {
         $blogs = Blog::latest()->paginate(10);
-        return view('frontend.blog' , compact('blogs'));
+        return view('frontend.blog', compact('blogs'));
     }
     public function blogDetail(Blog $blog)
     {
-        return view('frontend.blogDetail' , compact('blog'));
+        return view('frontend.blogDetail', compact('blog'));
     }
 }
-

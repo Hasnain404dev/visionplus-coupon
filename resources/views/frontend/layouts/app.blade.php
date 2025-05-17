@@ -29,51 +29,7 @@
 <body>
     <div id="particles-js"></div>
 
-    <!-- Popup Modal -->
-    {{-- <div class="modal fade custom-modal" id="onloadModal" tabindex="-1" aria-labelledby="onloadModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                <div class="modal-body">
-                    <div class="deal" style="background-image: url('')"> <!-- Will be filled dynamically -->
-                        <div class="deal-top">
-                            <h2 class="text-brand"></h2> <!-- Title -->
-                            <h5></h5> <!-- Description -->
-                        </div>
-                        <div class="deal-content">
-                            <div class="product-price">
-                                <span class="new-price fw-bold"></span>
-                                <span class="old-price fw-bold"></span>
-                            </div>
-                        </div>
-                        <div class="deal-bottom">
-                            <p>Hurry Up! Offer End In:</p>
-                            <div class="deals-countdown" data-countdown=""></div>
-                            <a href="#" class="btn hover-up">Shop Now <i class="fi-rs-arrow-right"></i></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div> --}}
 
-    <div class="modal fade custom-modal" id="onloadModal" tabindex="-1" aria-labelledby="onloadModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                <div class="modal-body" id="popup-content">
-                    <!-- Popup content will be loaded here via AJAX -->
-                    <div class="text-center py-4">
-                        <div class="spinner-border" role="status">
-                            <span class="visually-hidden">Loading...</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
 
     <!-- Quick view -->
     <div class="modal fade custom-modal" id="quickViewModal" tabindex="-1" aria-labelledby="quickViewModalLabel"
@@ -1387,44 +1343,7 @@
     </script>
     <!-- Add these before your script -->
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            fetch('/get-active-popup')
-                .then(response => {
-                    if (!response.ok) throw new Error('API request failed');
-                    return response.json();
-                })
-                .then(data => {
-                    // Show popup only if success=true AND popup exists AND popup is active
-                    if (data && data.success === true && data.popup && data.popup.is_active === 1) {
-                        const popup = data.popup;
-                        const modal = document.getElementById('onloadModal');
-
-                        // Update modal content
-                        modal.querySelector('.deal').style.backgroundImage = `url('${popup.image_url}')`;
-                        modal.querySelector('.deal-top h2').textContent = popup.title;
-                        modal.querySelector('.deal-top h5').textContent = popup.description;
-                        modal.querySelector('.new-price').textContent = popup.formatted_new_price;
-                        modal.querySelector('.old-price').textContent = popup.formatted_old_price;
-                        modal.querySelector('.deals-countdown').setAttribute('data-countdown', popup
-                            .offer_ends_at);
-                        modal.querySelector('.btn.hover-up').setAttribute('href', popup.offer_link);
-
-                        // Initialize and show modal
-                        const modalInstance = new bootstrap.Modal(modal);
-                        modalInstance.show();
-                    }
-                })
-                .catch(error => {
-                    console.error('Popup error:', error);
-                    const modal = document.getElementById('onloadModal');
-                    if (modal) {
-                        bootstrap.Modal.getInstance(modal)?.hide(); // Hide on error
-                    }
-                });
-        });
-    </script>
-
+    <!-- Quick view functionality -->
     <script>
         $(document).ready(function() {
             $(document).on('click', '.quick-view-btn', function(e) {
@@ -1489,6 +1408,10 @@
             }
         });
     </script>
+
+    <!-- Add this script to handle the preloader -->
+
+
     @stack('scripts')
 </body>
 
