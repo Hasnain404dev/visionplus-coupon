@@ -30,10 +30,10 @@ Route::get('/terms-conditions', [FrontendController::class, 'termsConditions'])-
 Route::get('/privacy-policy', [FrontendController::class, 'privacyPolicy'])->name('frontend.privacyPolicy');
 Route::get('/perchase-guide', [FrontendController::class, 'perchaseGuide'])->name('frontend.perchaseGuide');
 Route::get('/contact-us', [FrontendController::class, 'contactUs'])->name('frontend.contactUs');
-Route::get('/quick-view/{product}', [FrontendController::class, 'quickView'])->name('frontend.quick-view');
+Route::get('/quick-view/{product:slug}', [FrontendController::class, 'quickView'])->name('frontend.quick-view');
 Route::get('/search', [FrontendController::class, 'search'])->name('frontend.search');
 Route::get('/shop', [FrontendController::class, 'shop'])->name('frontend.shop');
-Route::get('/product-detail/{product}', [FrontendController::class, 'productDetail'])->name('frontend.productDetail');
+Route::get('/product-detail/{product:slug}', [FrontendController::class, 'productDetail'])->name('frontend.productDetail');
 
 Route::get('/blog', [FrontendController::class, 'blog'])->name('frontend.blog');
 Route::get('/blog/{blog:slug}', [FrontendController::class, 'blogDetail'])->name('frontend.blogDetail');
@@ -149,7 +149,7 @@ Route::middleware(['auth', 'user-access:admin'])->group(function () {
     Route::delete('/admin/blogs/{blog}', [BlogController::class, 'destroy'])->name('admin.blog.destroy');
 });
 
-Route::get('/virtual-try-on/{product_id}', [VirtualTryOnController::class, 'index'])->name('virtual.try.on');
+Route::get('/virtual-try-on/{product:slug}', [VirtualTryOnController::class, 'index'])->name('virtual.try.on');
 
 // Popup route - make sure this is outside any middleware groups
 Route::get('/get-active-popup', [PopupProductController::class, 'getActivePopup'])->name('get-active-popup');

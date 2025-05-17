@@ -5,8 +5,13 @@
         <div class="row justify-content-center">
             <div class="col-md-10">
                 <div class="card">
-                    <div class="card-header">
+                  <div class="card-header">
                         <h3>Virtual Try-On: {{ $product->name }}</h3>
+                        <div class="product-meta">
+                            <a href="{{ route('frontend.productDetail', $product->slug) }}" class="btn btn-sm btn-outline-secondary">
+                                ← Back to Product Details
+                            </a>
+                        </div>
                     </div>
                     <div class="card-body">
                         <div class="try-on-container position-relative mx-auto" style="width: 640px; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.1);">
@@ -78,7 +83,7 @@
             const loadingMessage = document.getElementById('loading-message');
 
             // Correct path for public/uploads/products
-            const glassesSrc = "{{ asset('uploads/products/' . $product->main_image) }}";
+           const glassesSrc = "{{ asset('uploads/products/virtual_try_on/' . $product->virtual_try_on_image) }}";
             console.log('Glasses image path:', glassesSrc);
 
             let isRunning = false;

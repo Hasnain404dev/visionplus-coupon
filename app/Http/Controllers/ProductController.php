@@ -6,6 +6,7 @@ use App\Models\Product;
 use Illuminate\Http\Request;
 use App\Models\Category;
 use App\Models\Color;
+use Illuminate\Support\Str;
 
 
 class ProductController extends Controller
@@ -58,6 +59,8 @@ class ProductController extends Controller
             'color_name.*' => 'required|string',
             'color_image' => 'array',
             'color_image.*' => 'required|image',
+            'virtual_try_on_image' => 'nullable|image', // Added validation
+
         ]);
 
         // Upload main image
@@ -66,6 +69,13 @@ class ProductController extends Controller
             $mainImage = $request->file('main_image');
             $mainImageName = time() . '_' . $mainImage->getClientOriginalName();
             $mainImage->move(public_path('uploads/products'), $mainImageName);
+        }
+        // Upload virtual try on image
+        $virtualTryOnImageName = null;
+        if ($request->hasFile('virtual_try_on_image')) {
+            $virtualTryOnImage = $request->file('virtual_try_on_image');
+            $virtualTryOnImageName = time() . '_' . $virtualTryOnImage->getClientOriginalName();
+            $virtualTryOnImage->move(public_path('uploads/products/virtual_try_on'), $virtualTryOnImageName);
         }
 
         // Calculate discount
@@ -77,9 +87,16 @@ class ProductController extends Controller
             $discount = (($price - $discountPrice) / $price) * 100;
         }
 
+        // Generate slug
+        $slug = Str::slug($request->name);
+        $count = Product::where('slug', $slug)->count();
+        if ($count > 0) {
+            $slug = $slug . '-' . ($count + 1);
+        }
         // Create product
         $product = Product::create([
             'name' => $request->name,
+            'slug' => $slug,
             'description' => $request->description,
             'longDescription' => $request->longDescription,
             'price' => $price,
@@ -94,6 +111,7 @@ class ProductController extends Controller
             'tags' => $request->tags,
             'stock' => $request->stock,
             'main_image' => $mainImageName,
+            'virtual_try_on_image' => $virtualTryOnImageName,
         ]);
 
         // Save colors if they exist
@@ -121,8 +139,6 @@ class ProductController extends Controller
         return redirect()->route('admin.products')->with('success', 'Product added successfully!');
     }
 
-
-
     public function productUpdate(Request $request, $id)
     {
         // Validate the request
@@ -139,6 +155,7 @@ class ProductController extends Controller
             'new_color_name.*' => 'required_with:new_color_image.*|string',
             'new_color_image' => 'array',
             'new_color_image.*' => 'required_with:new_color_name.*|image',
+            'virtual_try_on_image' => 'nullable|image', // Added validation
         ]);
 
         // Find the product
@@ -159,6 +176,20 @@ class ProductController extends Controller
             $mainImageName = $request->main_image_old;
         }
 
+        // Handle virtual try on image
+        $virtualTryOnImageName = $product->virtual_try_on_image;
+        if ($request->hasFile('virtual_try_on_image')) {
+            // Delete old image if exists
+            if ($virtualTryOnImageName && file_exists(public_path('uploads/products/virtual_try_on/' . $virtualTryOnImageName))) {
+                unlink(public_path('uploads/products/virtual_try_on/' . $virtualTryOnImageName));
+            }
+
+            $virtualTryOnImage = $request->file('virtual_try_on_image');
+            $virtualTryOnImageName = time() . '_' . $virtualTryOnImage->getClientOriginalName();
+            $virtualTryOnImage->move(public_path('uploads/products/virtual_try_on'), $virtualTryOnImageName);
+        } elseif ($request->has('virtual_try_on_image_old')) {
+            $virtualTryOnImageName = $request->virtual_try_on_image_old;
+        }
         // Calculate discount
         $price = $request->price;
         $discountPrice = $request->discountprice;
@@ -168,9 +199,19 @@ class ProductController extends Controller
             $discount = (($price - $discountPrice) / $price) * 100;
         }
 
+        // Update slug if name changed
+        $slug = $product->slug;
+        if ($product->name != $request->name) {
+            $slug = Str::slug($request->name);
+            $count = Product::where('slug', $slug)->where('id', '!=', $product->id)->count();
+            if ($count > 0) {
+                $slug = $slug . '-' . ($count + 1);
+            }
+        }
         // Update product
         $product->update([
             'name' => $request->name,
+            'slug' => $slug,
             'description' => $request->description,
             'longDescription' => $request->longDescription,
             'price' => $price,
@@ -185,6 +226,7 @@ class ProductController extends Controller
             'tags' => $request->tags,
             'stock' => $request->stock,
             'main_image' => $mainImageName,
+            'virtual_try_on_image' => $virtualTryOnImageName,
         ]);
 
         // Handle existing colors
@@ -255,7 +297,6 @@ class ProductController extends Controller
         return redirect()->route('admin.products')->with('success', 'Product updated successfully!');
     }
 
-
     public function deleteProduct($id)
     {
         $product = Product::findOrFail($id);
@@ -281,10 +322,4 @@ class ProductController extends Controller
 
         return redirect()->route('admin.products')->with('success', 'Product deleted successfully!');
     }
-
-    /**
-     * Get product data for API
-     */
-
 }
-

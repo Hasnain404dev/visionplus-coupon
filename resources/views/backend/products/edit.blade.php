@@ -24,53 +24,73 @@
                         <div class="card-body">
                             <div class="mb-4">
                                 <label for="name" class="form-label">Product Name</label>
-                                <input type="text" name="name" class="form-control" value="{{ $product->name }}" placeholder="Type here" required>
+                                <input type="text" name="name" id="productName" class="form-control"
+                                       value="{{ old('name', $product->name) }}" placeholder="Type here" required>
+                                @error('name')
+                                    <div class="text-danger">{{ $message }}</div>
+                                @enderror
+                            </div>
+                            <div class="mb-4">
+                                <label for="slug" class="form-label">Product Slug</label>
+                                <input type="text" name="slug" id="productSlug" class="form-control"
+                                       value="{{ old('slug', $product->slug) }}" placeholder="Will be auto-generated" required>
+                                <small class="text-muted">Leave blank to auto-generate from product name</small>
+                                @error('slug')
+                                    <div class="text-danger">{{ $message }}</div>
+                                @enderror
                             </div>
                             <div class="mb-4">
                                 <label class="form-label">Product Description</label>
-                                <textarea name="description" class="form-control" rows="4" placeholder="Type here">{{ $product->description }}</textarea>
+                                <textarea name="description" class="form-control" rows="4"
+                                          placeholder="Short description for product listing">{{ old('description', $product->description) }}</textarea>
                             </div>
                             <div class="mb-4">
                                 <label class="form-label">Product Long Description</label>
-                                <textarea name="longDescription" class="form-control" rows="4" placeholder="Type here">{{ $product->longDescription }}</textarea>
+                                <textarea name="longDescription" class="form-control" rows="4"
+                                          placeholder="Detailed description for product page">{{ old('longDescription', $product->longDescription) }}</textarea>
                             </div>
                             <div class="row">
                                 <div class="col-lg-6 mb-4">
                                     <label class="form-label">Product Price</label>
                                     <input type="number" name="price" class="form-control" id="productPrice"
-                                        step="0.01" value="{{ $product->price }}" required>
+                                        step="0.01" min="0" value="{{ old('price', $product->price) }}" required>
                                 </div>
 
                                 <div class="col-lg-6 mb-4">
                                     <label class="form-label">Product Discount Price</label>
                                     <input type="number" name="discountprice" class="form-control" id="discountPrice"
-                                        step="0.01" value="{{ $product->discountprice }}" >
+                                        step="0.01" min="0" value="{{ old('discountprice', $product->discountprice) }}">
                                 </div>
 
                                 <div class="col-lg-6 mb-4">
                                     <label class="form-label">Discount %</label>
                                     <input type="number" name="discount" class="form-control" id="discountPercentage"
-                                        step="0.01" value="{{ $product->discount }}" readonly>
+                                        step="0.01" value="{{ old('discount', $product->discount) }}" readonly>
                                 </div>
                                 <div class="col-lg-6 mb-4">
                                     <label class="form-label">Product Size</label>
-                                    <input type="text" name="size" class="form-control" value="{{ $product->size }}">
+                                    <input type="text" name="size" class="form-control"
+                                           value="{{ old('size', $product->size) }}" placeholder="e.g., 50-20-140">
                                 </div>
                                 <div class="col-lg-6 mb-4">
                                     <label class="form-label">Product Color</label>
-                                    <input type="text" name="color" class="form-control" value="{{ $product->color }}">
+                                    <input type="text" name="color" class="form-control"
+                                           value="{{ old('color', $product->color) }}" placeholder="Primary color">
                                 </div>
                                 <div class="col-lg-6 mb-4">
                                     <label class="form-label">Product Material</label>
-                                    <input type="text" name="material" class="form-control" value="{{ $product->material }}">
+                                    <input type="text" name="material" class="form-control"
+                                           value="{{ old('material', $product->material) }}" placeholder="e.g., Acetate, Metal">
                                 </div>
                                 <div class="col-lg-6 mb-4">
                                     <label class="form-label">Product Shape</label>
-                                    <input type="text" name="shape" class="form-control" value="{{ $product->shape }}">
+                                    <input type="text" name="shape" class="form-control"
+                                           value="{{ old('shape', $product->shape) }}" placeholder="e.g., Round, Square">
                                 </div>
                                 <div class="col-lg-6 mb-4">
                                     <label class="form-label">Product Rim</label>
-                                    <input type="text" name="rim" class="form-control" value="{{ $product->rim }}">
+                                    <input type="text" name="rim" class="form-control"
+                                           value="{{ old('rim', $product->rim) }}" placeholder="e.g., Full Rim, Half Rim">
                                 </div>
                             </div>
                         </div>
@@ -90,7 +110,7 @@
                                             <div class="form-group">
                                                 <label class="form-label">Color Name</label>
                                                 <input type="text" name="existing_color_name[{{ $color->id }}]" class="form-control"
-                                                    value="{{ $color->color_name }}" required>
+                                                    value="{{ old("existing_color_name.$color->id", $color->color_name) }}" required>
                                             </div>
                                         </div>
                                         <div class="col-md-6">
@@ -101,7 +121,8 @@
                                                     <div class="mt-2">
                                                         <img src="{{ asset('uploads/products/colors/' . $color->image) }}"
                                                             alt="{{ $color->color_name }}" style="max-width: 100px;">
-                                                        <input type="hidden" name="existing_color_image_old[{{ $color->id }}]" value="{{ $color->image }}">
+                                                        <input type="hidden" name="existing_color_image_old[{{ $color->id }}]"
+                                                               value="{{ $color->image }}">
                                                     </div>
                                                 @endif
                                             </div>
@@ -113,7 +134,9 @@
                                 </div>
                                 @endforeach
                             </div>
-                            <button type="button" class="btn btn-info" id="addColor">Add New Color</button>
+                            <button type="button" class="btn btn-info" id="addColor">
+                                <i class="fas fa-plus me-1"></i> Add New Color
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -126,9 +149,10 @@
                             <div class="mb-4">
                                 <label class="form-label">Product status</label>
                                 <select name="status" class="form-select">
-                                    <option value="Featured" {{ $product->status == 'Featured' ? 'selected' : '' }}>Featured</option>
-                                    <option value="Popular" {{ $product->status == 'Popular' ? 'selected' : '' }}>Popular</option>
-                                    <option value="New" {{ $product->status == 'New' ? 'selected' : '' }}>New</option>
+                                    <option value="Featured" {{ old('status', $product->status) == 'Featured' ? 'selected' : '' }}>Featured</option>
+                                    <option value="Popular" {{ old('status', $product->status) == 'Popular' ? 'selected' : '' }}>Popular</option>
+                                    <option value="New" {{ old('status', $product->status) == 'New' ? 'selected' : '' }}>New</option>
+                                    <option value="Regular" {{ old('status', $product->status) == 'Regular' ? 'selected' : '' }}>Regular</option>
                                 </select>
                             </div>
                             <div class="mb-4">
@@ -139,7 +163,7 @@
                                             <div class="form-check">
                                                 <input class="form-check-input" type="checkbox" name="categories[]"
                                                     value="{{ $category->id }}" id="category{{ $category->id }}"
-                                                    {{ in_array($category->id, $product->categories->pluck('id')->toArray()) ? 'checked' : '' }}>
+                                                    {{ in_array($category->id, old('categories', $product->categories->pluck('id')->toArray())) ? 'checked' : '' }}>
                                                 <label class="form-check-label" for="category{{ $category->id }}">
                                                     {{ $category->name }}
                                                 </label>
@@ -150,41 +174,75 @@
                             </div>
                             <div class="mb-4">
                                 <label class="form-label">Tags</label>
-                                <input type="text" name="tags" class="form-control" value="{{ $product->tags }}" placeholder="Comma separated">
+                                <input type="text" name="tags" class="form-control"
+                                       value="{{ old('tags', $product->tags) }}" placeholder="Comma separated (eyeglasses, sunglasses)">
                             </div>
                         </div>
                     </div>
 
                     <div class="card mb-4">
                         <div class="card-header">
-                            <h4>Product Image</h4>
+                            <h4>Product Images</h4>
                         </div>
                         <div class="card-body">
                             <div class="mb-3">
                                 <label class="form-label">Main Image</label>
-                                <input type="file" name="main_image" id="mainImage" class="form-control">
+                                <input type="file" name="main_image" id="mainImage" class="form-control" accept="image/*">
+                                <small class="text-muted">Primary product image</small>
                                 @if($product->main_image)
                                     <div class="mt-2">
                                         <img id="mainImagePreview" src="{{ asset('uploads/products/' . $product->main_image) }}"
-                                            alt="Current Image" style="max-width: 100%;" />
+                                            alt="Current Image" style="max-width: 100%; max-height: 200px;" />
                                         <input type="hidden" name="main_image_old" value="{{ $product->main_image }}">
                                     </div>
                                 @else
                                     <div class="mt-2">
-                                        <img id="mainImagePreview" src="#" alt="Preview" style="max-width: 100%; display: none;" />
+                                        <img id="mainImagePreview" src="#" alt="Preview" style="max-width: 100%; max-height: 200px; display: none;" />
                                     </div>
                                 @endif
+                                @error('main_image')
+                                    <div class="text-danger">{{ $message }}</div>
+                                @enderror
                             </div>
                         </div>
                     </div>
 
                     <div class="card mb-4">
                         <div class="card-header">
-                            <h4>Stock</h4>
+                            <h4>Virtual Try-On Image</h4>
                         </div>
                         <div class="card-body">
                             <div class="mb-3">
-                                <input type="number" name="stock" placeholder="Number of stock of this project" value="{{ $product->stock }}" class="form-control">
+                                <label class="form-label">3D/AR Image</label>
+                                <input type="file" name="virtual_try_on_image" id="virtualTryOnImage" class="form-control" accept="image/*">
+                                <small class="text-muted">Image optimized for virtual try-on feature</small>
+                                @if($product->virtual_try_on_image)
+                                    <div class="mt-2">
+                                        <img id="virtualTryOnPreview" src="{{ asset('uploads/products/virtual_try_on/' . $product->virtual_try_on_image) }}"
+                                            alt="Current Virtual Try-On Image" style="max-width: 100%; max-height: 200px;" />
+                                        <input type="hidden" name="virtual_try_on_image_old" value="{{ $product->virtual_try_on_image }}">
+                                    </div>
+                                @else
+                                    <div class="mt-2">
+                                        <img id="virtualTryOnPreview" src="#" alt="Preview" style="max-width: 100%; max-height: 200px; display: none;" />
+                                    </div>
+                                @endif
+                                @error('virtual_try_on_image')
+                                    <div class="text-danger">{{ $message }}</div>
+                                @enderror
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h4>Inventory</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label class="form-label">Stock Quantity</label>
+                                <input type="number" name="stock" class="form-control"
+                                       value="{{ old('stock', $product->stock) }}" placeholder="Available quantity" min="0">
                             </div>
                         </div>
                     </div>
@@ -194,10 +252,46 @@
     </div>
 
     <script>
+        // Auto-generate slug from product name
+        document.getElementById('productName').addEventListener('input', function() {
+            const nameInput = this;
+            const slugInput = document.getElementById('productSlug');
+
+            // Only auto-generate if slug is empty or matches the previous name
+            if (!slugInput.value || slugInput.value === slugify(nameInput.previousValue || '')) {
+                nameInput.previousValue = nameInput.value;
+                slugInput.value = slugify(nameInput.value);
+            }
+        });
+
+        function slugify(text) {
+            return text.toString().toLowerCase()
+                .replace(/\s+/g, '-')           // Replace spaces with -
+                .replace(/[^\w\-]+/g, '')       // Remove all non-word chars
+                .replace(/\-\-+/g, '-')         // Replace multiple - with single -
+                .replace(/^-+/, '')             // Trim - from start of text
+                .replace(/-+$/, '');            // Trim - from end of text
+        }
+
         // Preview Main Image
         document.getElementById("mainImage").addEventListener("change", function(event) {
             const input = event.target;
             const preview = document.getElementById("mainImagePreview");
+
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.style.display = "block";
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        });
+
+        // Preview Virtual Try-On Image
+        document.getElementById("virtualTryOnImage").addEventListener("change", function(event) {
+            const input = event.target;
+            const preview = document.getElementById("virtualTryOnPreview");
 
             if (input.files && input.files[0]) {
                 const reader = new FileReader();
@@ -253,7 +347,9 @@
                             </div>
                         </div>
                     </div>
-                    <button type="button" class="btn btn-danger btn-sm remove-color mt-2">Remove</button>
+                    <button type="button" class="btn btn-danger btn-sm remove-color mt-2">
+                        <i class="fas fa-trash me-1"></i> Remove
+                    </button>
                 `;
 
                 colorInputsContainer.appendChild(colorField);

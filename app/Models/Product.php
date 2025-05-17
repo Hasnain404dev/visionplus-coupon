@@ -23,6 +23,8 @@ class Product extends Model
         'tags',
         'stock',
         'main_image',
+        'virtual_try_on_image',
+        'slug', // Added slug field
     ];
 
     public function categories()

@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('products', function (Blueprint $table) {
             $table->id();
             $table->string('name');
+            $table->string('slug')->unique(); // Added slug field
             $table->text('description')->nullable();
             $table->text('longDescription')->nullable();
             $table->decimal('price', 10, 2);
@@ -29,6 +30,8 @@ return new class extends Migration
             $table->string('tags')->nullable();
             $table->string('stock')->nullable();
             $table->string('main_image')->nullable(); // single image
+            $table->string('virtual_try_on_image')->nullable(); // Added virtual try on image field
+
             $table->timestamps();
         });
     }
