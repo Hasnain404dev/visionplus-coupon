@@ -37,7 +37,7 @@
             <div class="card card-body mb-4">
                 <article class="icontext">
                     <span class="icon icon-sm rounded-circle bg-primary-light"><i
-                            class="text-primary material-icons md-monetization_on"></i></span>
+                            class="text-primary material-icons md-account_circle"></i></span>
                     <div class="text">
                         <h6 class="mb-1 card-title">Users</h6>
                         <span>{{$customers}}</span>

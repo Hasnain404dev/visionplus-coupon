@@ -15,7 +15,8 @@ return [
     */
 
     'default' => env('MAIL_MAILER', 'log'),
-
+    'admin_email' => env('ADMIN_EMAIL', 'shayanhaider873@gmail.com'),
+    
     /*
     |--------------------------------------------------------------------------
     | Mailer Configurations
