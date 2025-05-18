@@ -85,6 +85,12 @@
                         <span class="text">Blogs</span>
                     </a>
                 </li>
+                <li class="menu-item {{ request()->routeIs('admin.contactList*') ? 'active' : '' }}">
+                    <a class="menu-link" href="{{ route('admin.contactList') }}">
+                        <i class="icon material-icons md-mail_outline"></i>
+                        <span class="text">Contact List</span>
+                    </a>
+                </li>
             </ul>
             <br>
             <br>

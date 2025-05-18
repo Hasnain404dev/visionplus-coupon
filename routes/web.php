@@ -30,6 +30,7 @@ Route::get('/terms-conditions', [FrontendController::class, 'termsConditions'])-
 Route::get('/privacy-policy', [FrontendController::class, 'privacyPolicy'])->name('frontend.privacyPolicy');
 Route::get('/perchase-guide', [FrontendController::class, 'perchaseGuide'])->name('frontend.perchaseGuide');
 Route::get('/contact-us', [FrontendController::class, 'contactUs'])->name('frontend.contactUs');
+Route::post('/contact-us/store', [FrontendController::class, 'contactStore'])->name('frontend.contactUs.store');
 Route::get('/quick-view/{product:slug}', [FrontendController::class, 'quickView'])->name('frontend.quick-view');
 Route::get('/search', [FrontendController::class, 'search'])->name('frontend.search');
 Route::get('/shop', [FrontendController::class, 'shop'])->name('frontend.shop');
@@ -110,6 +111,9 @@ Route::middleware(['auth', 'user-access:admin'])->group(function () {
 
 
 
+    Route::get('/admin/contact-list', [DashboardController::class, 'contactList'])->name('admin.contactList');
+    Route::delete('/admin/contact-list/delete/{id}', [DashboardController::class, 'contactDelete'])->name('admin.contactList.delete');
+
 
     Route::get('/admin/reviews', [DashboardController::class, 'reviews'])->name('admin.reviews');
 
@@ -147,6 +151,8 @@ Route::middleware(['auth', 'user-access:admin'])->group(function () {
     Route::get('/admin/blogs/{blog}/edit', [BlogController::class, 'edit'])->name('admin.blog.edit');
     Route::put('/admin/blogs/{blog}', [BlogController::class, 'update'])->name('admin.blog.update');
     Route::delete('/admin/blogs/{blog}', [BlogController::class, 'destroy'])->name('admin.blog.destroy');
+
+
 });
 
 Route::get('/virtual-try-on/{product:slug}', [VirtualTryOnController::class, 'index'])->name('virtual.try.on');

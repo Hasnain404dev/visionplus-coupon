@@ -13,6 +13,10 @@ use App\Models\Blog;
 use App\Models\PopupProduct;
 use Illuminate\Support\Facades\Auth;
 
+use App\Models\ContactUs;
+use App\Mail\ContactUsMessage;
+use Illuminate\Support\Facades\Mail;
+
 class FrontendController extends Controller
 {
     public function index()
@@ -193,5 +197,25 @@ class FrontendController extends Controller
     public function blogDetail(Blog $blog)
     {
         return view('frontend.blogDetail', compact('blog'));
+    }
+
+
+    public function contactStore(Request $request)
+    {
+        $validated = $request->validate([
+            'name'      => 'required|string|max:255',
+            'email'     => 'required|email',
+            'telephone' => 'nullable|string|max:30',
+            'subject'   => 'required|string|max:255',
+            'message'   => 'required|string',
+        ]);
+
+        // Store in database
+        $contact = ContactUs::create($validated);
+
+        // Send email to admin
+        Mail::to(config('mail.admin_email'))->send(new ContactUsMessage($contact));
+
+        return back()->with('success', 'Thank you for contacting us!');
     }
 }

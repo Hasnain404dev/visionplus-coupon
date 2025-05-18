@@ -5,6 +5,7 @@ use Illuminate\Http\Request;
 use App\Models\Product;
 use App\Models\Order;
 use App\Models\Customer;
+use App\Models\ContactUs;
 
 class DashboardController extends Controller
 {
@@ -114,6 +115,26 @@ class DashboardController extends Controller
         };
 
         return response()->stream($callback, 200, $headers);
+    }
+
+
+    public function contactList()
+    {
+        // Fetch all contact messages
+        $contactMessages = ContactUs::orderBy('created_at', 'desc')->get();
+        return view('backend.contactList' , compact('contactMessages'));
+    }
+
+    public function contactDelete($id)
+    {
+        // Find the contact message by ID
+        $contactMessage = ContactUs::findOrFail($id);
+
+        // Delete the contact message
+        $contactMessage->delete();
+
+        // Redirect back with a success message
+        return redirect()->back()->with('success', 'Contact message deleted successfully.');
     }
 }
 
