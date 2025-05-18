@@ -776,6 +776,11 @@
                                         </div>
                                         <div class="custome-radio">
                                             <input class="form-check-input" required="" type="radio"
+                                                name="payment_option" id="exampleRadios2" value="jazzchash">
+                                            <label class="form-check-label" for="exampleRadios2" data-bs-toggle="collapse" data-target="#jazzchash" aria-controls="jazzchash">JazzChash</label>
+                                        </div>
+                                        <div class="custome-radio">
+                                            <input class="form-check-input" required="" type="radio"
                                                 name="payment_option" id="exampleRadios4" value="paypal">
                                             <label class="form-check-label" for="exampleRadios4" data-bs-toggle="collapse" data-target="#paypal" aria-controls="paypal">Paypal</label>
                                         </div>

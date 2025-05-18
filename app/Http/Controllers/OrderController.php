@@ -398,12 +398,8 @@ class OrderController extends Controller
 
             // Send emails with error handling
             try {
-                // Queue emails for better performance
-                Mail::to(config('mail.admin_email'))
-                    ->queue(new AdminOrderNotification($order));
-
-                Mail::to($order->email)
-                    ->queue(new CustomerOrderConfirmation($order));
+                Mail::to(config('mail.admin_email'))->send(new AdminOrderNotification($order));
+                Mail::to($order->email)->send(new CustomerOrderConfirmation($order));
             } catch (\Exception $e) {
                 \Log::error("Order #{$order->order_number} email failed: " . $e->getMessage());
                 // Continue even if email fails
