@@ -76,12 +76,12 @@
                                 <ul>
                                     <li>
                                         Get great devices up to 50% off
-                                        <a href="shop-fullwidth.html">View details</a>
+                                        <a href="{{ route('frontend.shop') }}">View details</a>
                                     </li>
                                     <li>Supper Value Deals - Save more with coupons</li>
                                     <li>
                                         Trendy 25silver jewelry, save up 35% off today
-                                        <a href="shop-fullwidth.html">Shop now</a>
+                                        <a href="{{ route('frontend.shop') }}">Shop now</a>
                                     </li>
                                 </ul>
                             </div>
@@ -301,7 +301,8 @@
                                         </a>
                                         <ul class="mega-menu">
                                             <li class="sub-mega-menu sub-mega-menu-width-22">
-                                                 <a class="menu-title" href="{{ route('frontend.shop', ['category' => 'eyeglasses', 'type' => 'men']) }}">Men</a>
+                                                <a class="menu-title"
+                                                    href="{{ route('frontend.shop', ['category' => 'eyeglasses', 'type' => 'men']) }}">Men</a>
                                                 <ul>
                                                     <li>
                                                         <a href="{{ route('frontend.shop') }}">Club Master</a>
@@ -324,7 +325,8 @@
                                                 </ul>
                                             </li>
                                             <li class="sub-mega-menu sub-mega-menu-width-22">
-                                                <a class="menu-title" href="{{ route('frontend.shop', ['category' => 'eyeglasses', 'type' => 'women']) }}">Women</a>
+                                                <a class="menu-title"
+                                                    href="{{ route('frontend.shop', ['category' => 'eyeglasses', 'type' => 'women']) }}">Women</a>
                                                 <ul>
                                                     <li>
                                                         <a href="{{ route('frontend.shop') }}">Transparent</a>
@@ -348,7 +350,8 @@
                                                 </ul>
                                             </li>
                                             <li class="sub-mega-menu sub-mega-menu-width-22">
-                                                <a class="menu-title" href="{{ route('frontend.shop', ['category' => 'eyeglasses', 'type' => 'kid']) }}">Kids</a>
+                                                <a class="menu-title"
+                                                    href="{{ route('frontend.shop', ['category' => 'eyeglasses', 'type' => 'kid']) }}">Kids</a>
                                                 <ul>
                                                     <li>
                                                         <a href="{{ route('frontend.shop') }}">Gaming glasses</a>
@@ -420,15 +423,15 @@
                                     </li>
                                     <!-- eyeglasses start end -->
                                     <li class="position-static">
-                                        <a href="shop-fullwidth.html">
-                                            <span data-lang-en="Sunglasses" data-lang-ur="سن گلاسز">Sunglasses</span>
-                                            <i class="fi-rs-angle-down"></i>
+                                        <a href="{{ route('frontend.shop', ['category' => 'sun-glasses']) }}">
+                                            <span data-lang-en="Screen Glasses"
+                                                data-lang-ur="اسکرین لائٹ سے حفاظت کے چشمے">Sun Glasses</span>
                                         </a>
 
                                         <ul class="mega-menu">
                                             <li class="sub-mega-menu sub-mega-menu-width-22">
-                                                <a class="menu-title" href="{{ route('frontend.shop') }}">Women's
-                                                    Sunglasses</a>
+                                                <a class="menu-title"
+                                                    href="{{ route('frontend.shop', ['category' => 'sunglasses', 'type' => 'women']) }}">Women</a>
                                                 <ul>
                                                     <li><a href="{{ route('frontend.shop') }}"></a></li>
                                                     <li>
@@ -447,7 +450,7 @@
                                                 </ul>
                                             </li>
                                             <li class="sub-mega-menu sub-mega-menu-width-22">
-                                                <a class="menu-title" href="{{ route('frontend.shop') }}">Men's
+                                                <a class="menu-title" href="{{ route('frontend.shop', ['category' => 'sunglasses', 'type' => 'men']) }}">Men's
                                                     Sunglasses</a>
                                                 <ul>
                                                     <li>
@@ -521,13 +524,13 @@
                                         </ul>
                                     </li>
                                     <li class="position-static">
-                                        <a href="shop-fullwidth.html">
+                                        <a href="{{ route('frontend.shop', ['category' => 'screen-glasses']) }}">
                                             <span data-lang-en="Screen Glasses"
                                                 data-lang-ur="اسکرین لائٹ سے حفاظت کے چشمے">Screen Glasses</span>
                                         </a>
                                     </li>
                                     <li class="position-static">
-                                        <a href="#">
+                                        <a href="{{ route('frontend.shop', ['category' => 'lense']) }}">
                                             <span data-lang-en="Lenses" data-lang-ur="کانٹیکٹ لینسز">
                                                 Lenses</span>
                                             <i class="fi-rs-angle-down"></i>
@@ -535,32 +538,32 @@
 
                                         <ul class="mega-menu">
                                             <li class="sub-mega-menu sub-mega-menu-width-22">
-                                                <a class="menu-title" href="shop-fullwidth.html">Transparent
+                                                <a class="menu-title" href="{{ route('frontend.shop') }}">Transparent
                                                     Lenses</a>
                                                 <ul>
                                                     <li>
-                                                        <a href="shop-fullwidth.html">Daily Disposable</a>
+                                                        <a href="{{ route('frontend.shop') }}">Daily Disposable</a>
                                                     </li>
                                                     <li>
-                                                        <a href="shop-fullwidth.html">Monthly Disposable</a>
+                                                        <a href="{{ route('frontend.shop') }}">Monthly Disposable</a>
                                                     </li>
                                                     <li>
-                                                        <a href="shop-fullwidth.html">Toric Lenses (Monthly
+                                                        <a href="{{ route('frontend.shop') }}">Toric Lenses (Monthly
                                                             Disposable)</a>
                                                     </li>
                                                     <li>
-                                                        <a href="shop-fullwidth.html">Yearly Disposable</a>
+                                                        <a href="{{ route('frontend.shop') }}">Yearly Disposable</a>
                                                     </li>
                                                 </ul>
                                             </li>
                                             <li class="sub-mega-menu sub-mega-menu-width-22">
-                                                <a class="menu-title" href="shop-fullwidth.html">Colored Lenses</a>
+                                                <a class="menu-title" href="{{ route('frontend.shop') }}">Colored Lenses</a>
                                                 <ul>
                                                     <li>
-                                                        <a href="shop-fullwidth.html">Daily Disposable</a>
+                                                        <a href="{{ route('frontend.shop') }}">Daily Disposable</a>
                                                     </li>
                                                     <li>
-                                                        <a href="shop-fullwidth.html">Monthly Disposable</a>
+                                                        <a href="{{ route('frontend.shop') }}">Monthly Disposable</a>
                                                     </li>
                                                 </ul>
                                             </li>
@@ -863,16 +866,16 @@
                                         <span class="menu-expand"></span><a href="#">Transparent Lenses</a>
                                         <ul class="dropdown">
                                             <li>
-                                                <a href="shop-fullwidth.html">Daily Disposable</a>
+                                                <a href="{{ route('frontend.shop') }}">Daily Disposable</a>
                                             </li>
                                             <li>
-                                                <a href="shop-fullwidth.html">Monthly Disposable</a>
+                                                <a href="{{ route('frontend.shop') }}">Monthly Disposable</a>
                                             </li>
                                             <li>
-                                                <a href="shop-fullwidth.html">Toric Lenses (Monthly Disposable)</a>
+                                                <a href="{{ route('frontend.shop') }}">Toric Lenses (Monthly Disposable)</a>
                                             </li>
                                             <li>
-                                                <a href="shop-fullwidth.html">Yearly Disposable</a>
+                                                <a href="{{ route('frontend.shop') }}">Yearly Disposable</a>
                                             </li>
                                         </ul>
                                     </li>
@@ -880,10 +883,10 @@
                                         <span class="menu-expand"></span><a href="#">Color Lenses</a>
                                         <ul class="dropdown">
                                             <li>
-                                                <a href="shop-fullwidth.html">Daily Disposable</a>
+                                                <a href="{{ route('frontend.shop') }}">Daily Disposable</a>
                                             </li>
                                             <li>
-                                                <a href="shop-fullwidth.html">Monthly Disposable</a>
+                                                <a href="{{ route('frontend.shop') }}">Monthly Disposable</a>
                                             </li>
                                         </ul>
                                     </li>
