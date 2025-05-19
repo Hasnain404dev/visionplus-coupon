@@ -294,79 +294,79 @@
 
                                     <!-- eyeglasses start -->
                                     <li class="position-static">
-                                        <a href="shop-fullwidth.html">
+                                        <a href="{{ route('frontend.shop', ['category' => 'eyeglasses']) }}">
                                             <span data-lang-en="Eyeglasses"
                                                 data-lang-ur="نظر کے چشمے">Eyeglasses</span>
                                             <i class="fi-rs-angle-down"></i>
                                         </a>
-
                                         <ul class="mega-menu">
                                             <li class="sub-mega-menu sub-mega-menu-width-22">
-                                                <a class="menu-title" href="shop-product-full.html">Men</a>
+                                                 <a class="menu-title" href="{{ route('frontend.shop', ['category' => 'eyeglasses', 'type' => 'men']) }}">Men</a>
                                                 <ul>
                                                     <li>
-                                                        <a href="shop-product-full.html">Club Master</a>
+                                                        <a href="{{ route('frontend.shop') }}">Club Master</a>
                                                     </li>
                                                     <li>
-                                                        <a href="shop-product-full.html">Rayban - Wafarer</a>
+                                                        <a href="{{ route('frontend.shop') }}">Rayban - Wafarer</a>
                                                     </li>
                                                     <li>
-                                                        <a href="shop-product-full.html">Aviator</a>
+                                                        <a href="{{ route('frontend.shop') }}">Aviator</a>
                                                     </li>
                                                     <li>
-                                                        <a href="shop-product-full.html">Round Shape</a>
+                                                        <a href="{{ route('frontend.shop') }}">Round Shape</a>
                                                     </li>
                                                     <li>
-                                                        <a href="shop-product-full.html">Square Shape</a>
+                                                        <a href="{{ route('frontend.shop') }}">Square Shape</a>
                                                     </li>
                                                     <li>
-                                                        <a href="shop-product-full.html">Transparent</a>
+                                                        <a href="{{ route('frontend.shop') }}">Transparent</a>
                                                     </li>
                                                 </ul>
                                             </li>
                                             <li class="sub-mega-menu sub-mega-menu-width-22">
-                                                <a class="menu-title" href="shop-product-full.html">Women</a>
+                                                <a class="menu-title" href="{{ route('frontend.shop', ['category' => 'eyeglasses', 'type' => 'women']) }}">Women</a>
                                                 <ul>
                                                     <li>
-                                                        <a href="shop-product-full.html">Transparent</a>
+                                                        <a href="{{ route('frontend.shop') }}">Transparent</a>
                                                     </li>
                                                     <li>
-                                                        <a href="shop-product-full.html">Square Shape</a>
+                                                        <a href="{{ route('frontend.shop') }}">Square Shape</a>
                                                     </li>
                                                     <li>
-                                                        <a href="shop-product-full.html">Round Shape</a>
+                                                        <a href="{{ route('frontend.shop') }}">Round Shape</a>
                                                     </li>
                                                     <li>
-                                                        <a href="shop-product-full.html">Aviator</a>
+                                                        <a href="{{ route('frontend.shop') }}">Aviator</a>
                                                     </li>
                                                     <li>
-                                                        <a href="shop-product-full.html">Rayban - Wafarer</a>
+                                                        <a href="{{ route('frontend.shop') }}">Rayban - Wafarer</a>
                                                     </li>
                                                     <li>
-                                                        <a href="shop-product-full.html">Rayban - Club Master</a>
+                                                        <a href="{{ route('frontend.shop') }}">Rayban - Club
+                                                            Master</a>
                                                     </li>
                                                 </ul>
                                             </li>
                                             <li class="sub-mega-menu sub-mega-menu-width-22">
-                                                <a class="menu-title" href="#">Kids</a>
+                                                <a class="menu-title" href="{{ route('frontend.shop', ['category' => 'eyeglasses', 'type' => 'kid']) }}">Kids</a>
                                                 <ul>
                                                     <li>
-                                                        <a href="shop-product-full.html">Gaming glasses</a>
+                                                        <a href="{{ route('frontend.shop') }}">Gaming glasses</a>
                                                     </li>
                                                     <li>
-                                                        <a href="shop-product-full.html">Screen Protection</a>
+                                                        <a href="{{ route('frontend.shop') }}">Screen Protection</a>
                                                     </li>
                                                     <li>
-                                                        <a href="shop-product-full.html">Transparent</a>
+                                                        <a href="{{ route('frontend.shop') }}">Transparent</a>
                                                     </li>
                                                     <li>
-                                                        <a href="shop-product-full.html">Round Shape</a>
+                                                        <a href="{{ route('frontend.shop') }}">Round Shape</a>
                                                     </li>
                                                 </ul>
                                             </li>
                                             <li class="sub-mega-menu sub-mega-menu-width-34">
                                                 <div class="menu-banner-wrap">
-                                                    <a href="shop-product-full.html"><img
+                                                    <a href="{{ route('frontend.shop') }}"><img
                                                             src="{{ asset('frontend/assets/imgs/banner/menu-banner.jpg') }}"
                                                             alt="Evara" /></a>
                                                     <div class="menu-banner-content">
@@ -379,7 +379,7 @@
                                                             <span class="new-price text-success">Save to 50%</span>
                                                         </div>
                                                         <div class="menu-banner-btn">
-                                                            <a href="shop-product-full.html">Shop now</a>
+                                                            <a href="{{ route('frontend.shop') }}">Shop now</a>
                                                         </div>
                                                     </div>
                                                     <div class="menu-banner-discount">
@@ -392,7 +392,7 @@
                                             </li>
                                             <li class="sub-mega-menu sub-mega-menu-width-34">
                                                 <div class="menu-banner-wrap">
-                                                    <a href="shop-product-full.html"><img
+                                                    <a href="{{ route('frontend.shop') }}"><img
                                                             src="{{ asset('frontend/assets/imgs/banner/menu-banner.jpg') }}"
                                                             alt="Evara" /></a>
                                                     <div class="menu-banner-content">
@@ -405,7 +405,7 @@
                                                             <span class="new-price text-success">Save to 50%</span>
                                                         </div>
                                                         <div class="menu-banner-btn">
-                                                            <a href="shop-product-full.html">Shop now</a>
+                                                            <a href="{{ route('frontend.shop') }}">Shop now</a>
                                                         </div>
                                                     </div>
                                                     <div class="menu-banner-discount">
@@ -427,48 +427,48 @@
 
                                         <ul class="mega-menu">
                                             <li class="sub-mega-menu sub-mega-menu-width-22">
-                                                <a class="menu-title" href="shop-product-full.html">Women's
+                                                <a class="menu-title" href="{{ route('frontend.shop') }}">Women's
                                                     Sunglasses</a>
                                                 <ul>
-                                                    <li><a href="shop-product-full.html"></a></li>
+                                                    <li><a href="{{ route('frontend.shop') }}"></a></li>
                                                     <li>
-                                                        <a href="shop-product-full.html">Rayban A+</a>
+                                                        <a href="{{ route('frontend.shop') }}">Rayban A+</a>
                                                     </li>
-                                                    <li><a href="shop-product-full.html">LV A+</a></li>
+                                                    <li><a href="{{ route('frontend.shop') }}">LV A+</a></li>
                                                     <li>
-                                                        <a href="shop-product-full.html">Round Shape</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="shop-product-full.html">Square shape</a>
+                                                        <a href="{{ route('frontend.shop') }}">Round Shape</a>
                                                     </li>
                                                     <li>
-                                                        <a href="shop-product-full.html">Rectangle</a>
+                                                        <a href="{{ route('frontend.shop') }}">Square shape</a>
+                                                    </li>
+                                                    <li>
+                                                        <a href="{{ route('frontend.shop') }}">Rectangle</a>
                                                     </li>
                                                 </ul>
                                             </li>
                                             <li class="sub-mega-menu sub-mega-menu-width-22">
-                                                <a class="menu-title" href="shop-product-full.html">Men's
+                                                <a class="menu-title" href="{{ route('frontend.shop') }}">Men's
                                                     Sunglasses</a>
                                                 <ul>
                                                     <li>
-                                                        <a href="shop-product-full.html">Rayban A+</a>
+                                                        <a href="{{ route('frontend.shop') }}">Rayban A+</a>
                                                     </li>
-                                                    <li><a href="shop-product-full.html">LV A+</a></li>
+                                                    <li><a href="{{ route('frontend.shop') }}">LV A+</a></li>
                                                     <li>
-                                                        <a href="shop-product-full.html">Square shape</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="shop-product-full.html">Round Shape</a>
+                                                        <a href="{{ route('frontend.shop') }}">Square shape</a>
                                                     </li>
                                                     <li>
-                                                        <a href="shop-product-full.html">Rectangle</a>
+                                                        <a href="{{ route('frontend.shop') }}">Round Shape</a>
+                                                    </li>
+                                                    <li>
+                                                        <a href="{{ route('frontend.shop') }}">Rectangle</a>
                                                     </li>
                                                 </ul>
                                             </li>
 
                                             <li class="sub-mega-menu sub-mega-menu-width-34">
                                                 <div class="menu-banner-wrap">
-                                                    <a href="shop-product-full.html"><img
+                                                    <a href="{{ route('frontend.shop') }}"><img
                                                             src="{{ asset('frontend/assets/imgs/banner/menu-banner.jpg') }}"
                                                             alt="Evara" /></a>
                                                     <div class="menu-banner-content">
@@ -481,7 +481,7 @@
                                                             <span class="new-price text-success">Save to 50%</span>
                                                         </div>
                                                         <div class="menu-banner-btn">
-                                                            <a href="shop-product-full.html">Shop now</a>
+                                                            <a href="{{ route('frontend.shop') }}">Shop now</a>
                                                         </div>
                                                     </div>
                                                     <div class="menu-banner-discount">
@@ -494,7 +494,7 @@
                                             </li>
                                             <li class="sub-mega-menu sub-mega-menu-width-34">
                                                 <div class="menu-banner-wrap">
-                                                    <a href="shop-product-full.html"><img
+                                                    <a href="{{ route('frontend.shop') }}"><img
                                                             src="{{ asset('frontend/assets/imgs/banner/menu-banner.jpg') }}"
                                                             alt="Evara" /></a>
                                                     <div class="menu-banner-content">
@@ -507,7 +507,7 @@
                                                             <span class="new-price text-success">Save to 50%</span>
                                                         </div>
                                                         <div class="menu-banner-btn">
-                                                            <a href="shop-product-full.html">Shop now</a>
+                                                            <a href="{{ route('frontend.shop') }}">Shop now</a>
                                                         </div>
                                                     </div>
                                                     <div class="menu-banner-discount">
@@ -567,7 +567,7 @@
 
                                             <li class="sub-mega-menu sub-mega-menu-width-34">
                                                 <div class="menu-banner-wrap">
-                                                    <a href="shop-product-full.html"><img
+                                                    <a href="{{ route('frontend.shop') }}"><img
                                                             src="{{ asset('frontend/assets/imgs/banner/menu-banner.jpg') }}"
                                                             alt="Evara" /></a>
                                                     <div class="menu-banner-content">
@@ -580,7 +580,7 @@
                                                             <span class="new-price text-success">Save to 50%</span>
                                                         </div>
                                                         <div class="menu-banner-btn">
-                                                            <a href="shop-product-full.html">Shop now</a>
+                                                            <a href="{{ route('frontend.shop') }}">Shop now</a>
                                                         </div>
                                                     </div>
                                                     <div class="menu-banner-discount">
@@ -593,7 +593,7 @@
                                             </li>
                                             <li class="sub-mega-menu sub-mega-menu-width-34">
                                                 <div class="menu-banner-wrap">
-                                                    <a href="shop-product-full.html"><img
+                                                    <a href="{{ route('frontend.shop') }}"><img
                                                             src="{{ asset('frontend/assets/imgs/banner/menu-banner.jpg') }}"
                                                             alt="Evara" /></a>
                                                     <div class="menu-banner-content">
@@ -606,7 +606,7 @@
                                                             <span class="new-price text-success">Save to 50%</span>
                                                         </div>
                                                         <div class="menu-banner-btn">
-                                                            <a href="shop-product-full.html">Shop now</a>
+                                                            <a href="{{ route('frontend.shop') }}">Shop now</a>
                                                         </div>
                                                     </div>
                                                     <div class="menu-banner-discount">
@@ -662,12 +662,12 @@
                                     <ul>
                                         <li>
                                             <div class="shopping-cart-img">
-                                                <a href="shop-product-full.html"><img alt="Evara"
+                                                <a href="{{ route('frontend.shop') }}"><img alt="Evara"
                                                         src="{{ asset('frontend/assets/imgs/shop/thumbnail-3.jpg') }}" /></a>
                                             </div>
                                             <div class="shopping-cart-title">
                                                 <h4>
-                                                    <a href="shop-product-full.html">Plain Striola Shirts</a>
+                                                    <a href="{{ route('frontend.shop') }}">Plain Striola Shirts</a>
                                                 </h4>
                                                 <h3><span>1 × </span>$800.00</h3>
                                             </div>
@@ -677,12 +677,12 @@
                                         </li>
                                         <li>
                                             <div class="shopping-cart-img">
-                                                <a href="shop-product-full.html"><img alt="Evara"
+                                                <a href="{{ route('frontend.shop') }}"><img alt="Evara"
                                                         src="{{ asset('frontend/assets/imgs/shop/thumbnail-4.jpg') }}" /></a>
                                             </div>
                                             <div class="shopping-cart-title">
                                                 <h4>
-                                                    <a href="shop-product-full.html">Macbook Pro 2022</a>
+                                                    <a href="{{ route('frontend.shop') }}">Macbook Pro 2022</a>
                                                 </h4>
                                                 <h3><span>1 × </span>$3500.00</h3>
                                             </div>
@@ -771,27 +771,27 @@
                                     <li class="menu-item-has-children">
                                         <span class="menu-expand"></span><a href="#">Women</a>
                                         <ul class="dropdown">
-                                            <li><a href="shop-product-full.html">Dresses</a></li>
+                                            <li><a href="{{ route('frontend.shop') }}">Dresses</a></li>
                                             <li>
-                                                <a href="shop-product-full.html">Blouses & Shirts</a>
+                                                <a href="{{ route('frontend.shop') }}">Blouses & Shirts</a>
                                             </li>
                                             <li>
-                                                <a href="shop-product-full.html">Hoodies & Sweatshirts</a>
+                                                <a href="{{ route('frontend.shop') }}">Hoodies & Sweatshirts</a>
                                             </li>
                                             <li>
-                                                <a href="shop-product-full.html">Women's Sets</a>
+                                                <a href="{{ route('frontend.shop') }}">Women's Sets</a>
                                             </li>
                                         </ul>
                                     </li>
                                     <li class="menu-item-has-children">
                                         <span class="menu-expand"></span><a href="#">Men</a>
                                         <ul class="dropdown">
-                                            <li><a href="shop-product-full.html">Jackets</a></li>
+                                            <li><a href="{{ route('frontend.shop') }}">Jackets</a></li>
                                             <li>
-                                                <a href="shop-product-full.html">Casual Faux Leather</a>
+                                                <a href="{{ route('frontend.shop') }}">Casual Faux Leather</a>
                                             </li>
                                             <li>
-                                                <a href="shop-product-full.html">Genuine Leather</a>
+                                                <a href="{{ route('frontend.shop') }}">Genuine Leather</a>
                                             </li>
                                         </ul>
                                     </li>
@@ -799,17 +799,17 @@
                                         <span class="menu-expand"></span><a href="#">kids</a>
                                         <ul class="dropdown">
                                             <li>
-                                                <a href="shop-product-full.html">Gaming Laptops</a>
+                                                <a href="{{ route('frontend.shop') }}">Gaming Laptops</a>
                                             </li>
                                             <li>
-                                                <a href="shop-product-full.html">Ultraslim Laptops</a>
+                                                <a href="{{ route('frontend.shop') }}">Ultraslim Laptops</a>
                                             </li>
-                                            <li><a href="shop-product-full.html">Tablets</a></li>
+                                            <li><a href="{{ route('frontend.shop') }}">Tablets</a></li>
                                             <li>
-                                                <a href="shop-product-full.html">Laptop Accessories</a>
+                                                <a href="{{ route('frontend.shop') }}">Laptop Accessories</a>
                                             </li>
                                             <li>
-                                                <a href="shop-product-full.html">Tablet Accessories</a>
+                                                <a href="{{ route('frontend.shop') }}">Tablet Accessories</a>
                                             </li>
                                         </ul>
                                     </li>
@@ -828,27 +828,27 @@
                                     <li class="menu-item-has-children">
                                         <span class="menu-expand"></span><a href="#">Men</a>
                                         <ul class="dropdown">
-                                            <li><a href="shop-product-full.html">Dresses</a></li>
+                                            <li><a href="{{ route('frontend.shop') }}">Dresses</a></li>
                                             <li>
-                                                <a href="shop-product-full.html">Blouses & Shirts</a>
+                                                <a href="{{ route('frontend.shop') }}">Blouses & Shirts</a>
                                             </li>
                                             <li>
-                                                <a href="shop-product-full.html">Hoodies & Sweatshirts</a>
+                                                <a href="{{ route('frontend.shop') }}">Hoodies & Sweatshirts</a>
                                             </li>
                                             <li>
-                                                <a href="shop-product-full.html">Women's Sets</a>
+                                                <a href="{{ route('frontend.shop') }}">Women's Sets</a>
                                             </li>
                                         </ul>
                                     </li>
                                     <li class="menu-item-has-children">
                                         <span class="menu-expand"></span><a href="#">Women</a>
                                         <ul class="dropdown">
-                                            <li><a href="shop-product-full.html">Jackets</a></li>
+                                            <li><a href="{{ route('frontend.shop') }}">Jackets</a></li>
                                             <li>
-                                                <a href="shop-product-full.html">Casual Faux Leather</a>
+                                                <a href="{{ route('frontend.shop') }}">Casual Faux Leather</a>
                                             </li>
                                             <li>
-                                                <a href="shop-product-full.html">Genuine Leather</a>
+                                                <a href="{{ route('frontend.shop') }}">Genuine Leather</a>
                                             </li>
                                         </ul>
                                     </li>

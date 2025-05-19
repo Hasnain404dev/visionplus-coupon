@@ -16,11 +16,24 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\PrescriptionController;
 use App\Http\Controllers\BlogController;
 
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\RegisterController;
+
+
 Route::get('/', function () {
     return view('welcome');
 });
 
 Auth::routes();
+
+
+
+// // Route::get('/login', [LoginController::class, 'login'])->name('login');
+// Route::get('/login', [HomeController::class, 'login'])->name('login');
+// Route::post('/login-submite', [LoginController::class, 'login'])->name('login.submit');
+
+// Route::get('/register', [RegisterController::class, 'showRegistrationForm'])->name('register');
+// Route::post('/register', [RegisterController::class, 'register'])->name('register.submit');
 
 
 
@@ -151,13 +164,9 @@ Route::middleware(['auth', 'user-access:admin'])->group(function () {
     Route::get('/admin/blogs/{blog}/edit', [BlogController::class, 'edit'])->name('admin.blog.edit');
     Route::put('/admin/blogs/{blog}', [BlogController::class, 'update'])->name('admin.blog.update');
     Route::delete('/admin/blogs/{blog}', [BlogController::class, 'destroy'])->name('admin.blog.destroy');
-
-
 });
 
 Route::get('/virtual-try-on/{product:slug}', [VirtualTryOnController::class, 'index'])->name('virtual.try.on');
 
 // Popup route - make sure this is outside any middleware groups
 Route::get('/get-active-popup', [PopupProductController::class, 'getActivePopup'])->name('get-active-popup');
-
-
