@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\DB;
 use App\Mail\AdminOrderNotification;
 use App\Mail\CustomerOrderConfirmation;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Validation\ValidationException;
 
 class OrderController extends Controller
 {

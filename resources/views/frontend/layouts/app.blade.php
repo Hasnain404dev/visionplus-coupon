@@ -121,26 +121,25 @@
                                             </a>
                                         @endif
                                     @else
-                                    <li class="dropdown">
-                                        <i class="fi-rs-user"></i><a id="navbarDropdown" href="#" role="button"
-                                            data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
-                                            <span>{{ Auth::user()->name }}</span>
-                                        </a>
-
-                                        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-                                            <a class="dropdown-item" href="{{ route('logout') }}"
-                                                onclick="event.preventDefault();
-                                                                 document.getElementById('logout-form').submit();">
-                                                <span data-lang-en="Logout" data-lang-ur="لاگ آؤٹ">Logout</span>
+                                        <li class="dropdown">
+                                            <i class="fi-rs-user"></i><a id="navbarDropdown" href="#" role="button"
+                                                data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
+                                                <span>{{ Auth::user()->name }}</span>
                                             </a>
 
-                                            <form id="logout-form" action="{{ route('logout') }}" method="POST"
-                                                class="d-none">
-                                                @csrf
-                                            </form>
-                                        </div>
-                                    </li>
-                                @endguest
+                                            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                                <a class="dropdown-item" href="{{ route('logout') }}" onclick="event.preventDefault();
+                                                                         document.getElementById('logout-form').submit();">
+                                                    <span data-lang-en="Logout" data-lang-ur="لاگ آؤٹ">Logout</span>
+                                                </a>
+
+                                                <form id="logout-form" action="{{ route('logout') }}" method="POST"
+                                                    class="d-none">
+                                                    @csrf
+                                                </form>
+                                            </div>
+                                        </li>
+                                    @endguest
                                 </li>
                             </ul>
                         </div>
@@ -223,8 +222,7 @@
                                                 @php $cartTotal += $item->total_price; @endphp
                                                 <li>
                                                     <div class="shopping-cart-img">
-                                                        <a
-                                                            href="{{ route('frontend.productDetail', $item->product) }}">
+                                                        <a href="{{ route('frontend.productDetail', $item->product) }}">
                                                             <img alt="{{ $item->product->name }}"
                                                                 src="{{ asset('uploads/products/' . $item->product->main_image) }}" />
                                                         </a>
@@ -235,12 +233,12 @@
                                                                 href="{{ route('frontend.productDetail', $item->product) }}">{{ Str::limit($item->product->name, 20) }}</a>
                                                         </h4>
                                                         <h4><span>{{ $item->quantity }} × </span>Rs.
-                                                            {{ number_format($item->product->price, 2) }}</h4>
+                                                            {{ number_format($item->product->price, 2) }}
+                                                        </h4>
                                                     </div>
                                                     <div class="shopping-cart-delete">
                                                         <a href="#" class="remove-from-cart-header"
-                                                            data-id="{{ $item->id }}"><i
-                                                                class="fi-rs-cross-small"></i></a>
+                                                            data-id="{{ $item->id }}"><i class="fi-rs-cross-small"></i></a>
                                                     </div>
                                                 </li>
                                             @empty
@@ -295,8 +293,7 @@
                                     <!-- eyeglasses start -->
                                     <li class="position-static">
                                         <a href="{{ route('frontend.shop', ['category' => 'eyeglasses']) }}">
-                                            <span data-lang-en="Eyeglasses"
-                                                data-lang-ur="نظر کے چشمے">Eyeglasses</span>
+                                            <span data-lang-en="Eyeglasses" data-lang-ur="نظر کے چشمے">Eyeglasses</span>
                                             <i class="fi-rs-angle-down"></i>
                                         </a>
                                         <ul class="mega-menu">
@@ -450,7 +447,8 @@
                                                 </ul>
                                             </li>
                                             <li class="sub-mega-menu sub-mega-menu-width-22">
-                                                <a class="menu-title" href="{{ route('frontend.shop', ['category' => 'sunglasses', 'type' => 'men']) }}">Men's
+                                                <a class="menu-title"
+                                                    href="{{ route('frontend.shop', ['category' => 'sunglasses', 'type' => 'men']) }}">Men's
                                                     Sunglasses</a>
                                                 <ul>
                                                     <li>
@@ -557,7 +555,8 @@
                                                 </ul>
                                             </li>
                                             <li class="sub-mega-menu sub-mega-menu-width-22">
-                                                <a class="menu-title" href="{{ route('frontend.shop') }}">Colored Lenses</a>
+                                                <a class="menu-title" href="{{ route('frontend.shop') }}">Colored
+                                                    Lenses</a>
                                                 <ul>
                                                     <li>
                                                         <a href="{{ route('frontend.shop') }}">Daily Disposable</a>
@@ -722,8 +721,7 @@
         <div class="mobile-header-wrapper-inner">
             <div class="mobile-header-top">
                 <div class="mobile-header-logo">
-                    <a href="index.html"><img src="{{ asset('frontend/assets/imgs/theme/logo.svg') }}"
-                            alt="logo" /></a>
+                    <a href="index.html"><img src="{{ asset('frontend/assets/imgs/theme/logo.svg') }}" alt="logo" /></a>
                 </div>
                 <div class="mobile-menu-close close-style-wrap close-style-position-inherit">
                     <button class="close-style search-close">
@@ -741,24 +739,8 @@
                 </div>
                 <div class="mobile-menu-wrap mobile-header-border">
                     <div class="main-categori-wrap mobile-header-border">
-                        <!-- <a class="categori-button-active-2" href="#">
-                        <span class="fi-rs-apps"></span>Purchse Guide
-                    </a> -->
                         <a class="active" href="page-purchase-guide.html"><span class="fi-rs-apps"></span>Purchase
                             Guide</a>
-
-                        <!-- <div class="categori-dropdown-wrap categori-dropdown-active-small">
-                        <ul>
-                            <li><a href="shop-grid-right.html"><i class="evara-font-dress"></i>Women's Eyeglasses</a></li>
-                            <li><a href="shop-grid-right.html"><i class="evara-font-tshirt"></i>Men's Eyeglasses</a></li>
-                            <li> <a href="shop-grid-right.html"><i class="evara-font-smartphone"></i> Kids Eyeglasses</a></li>
-                            <li><a href="shop-grid-right.html"><i class="evara-font-desktop"></i>Men's Sunglasses</a></li>
-                            <li><a href="shop-grid-right.html"><i class="evara-font-cpu"></i>Women's Sunglasses</a></li>
-                            <li><a href="shop-grid-right.html"><i class="evara-font-home"></i>Contact Lenses</a></li>
-                            <li><a href="shop-grid-right.html"><i class="evara-font-high-heels"></i>Color Lenses</a></li>
-                            <li><a href="shop-grid-right.html"><i class="evara-font-teddy-bear"></i>Transparent Lenses</a></li>
-                        </ul>
-                    </div> -->
                     </div>
                     <!-- mobile menu start -->
                     <nav>
@@ -787,7 +769,7 @@
                                         </ul>
                                     </li>
                                     <li class="menu-item-has-children">
-                                        <span class="menu-expand"></span><a href="#">Men</a>
+                                        <span class="menu-expand"></span><a href="{{ route('frontend.shop') }}">Men</a>
                                         <ul class="dropdown">
                                             <li><a href="{{ route('frontend.shop') }}">Jackets</a></li>
                                             <li>
@@ -872,7 +854,8 @@
                                                 <a href="{{ route('frontend.shop') }}">Monthly Disposable</a>
                                             </li>
                                             <li>
-                                                <a href="{{ route('frontend.shop') }}">Toric Lenses (Monthly Disposable)</a>
+                                                <a href="{{ route('frontend.shop') }}">Toric Lenses (Monthly
+                                                    Disposable)</a>
                                             </li>
                                             <li>
                                                 <a href="{{ route('frontend.shop') }}">Yearly Disposable</a>
@@ -935,8 +918,7 @@
                         <div class="row align-items-center">
                             <div class="col flex-horizontal-center">
                                 <img class="icon-email"
-                                    src="{{ asset('frontend/assets/imgs/theme/icons/icon-email.svg') }}"
-                                    alt="" />
+                                    src="{{ asset('frontend/assets/imgs/theme/icons/icon-email.svg') }}" alt="" />
                                 <h4 class="font-size-20 mb-0 ml-3">Update me Shayan</h4>
                             </div>
                             <div class="col my-4 my-md-0 des">
@@ -1046,8 +1028,7 @@
                                     Secured Payment Gateways
                                 </p>
                                 <img class="wow fadeIn animated"
-                                    src="{{ asset('frontend/assets/imgs/theme/payment-method.png') }}"
-                                    alt="" />
+                                    src="{{ asset('frontend/assets/imgs/theme/payment-method.png') }}" alt="" />
                             </div>
                         </div>
                     </div>
@@ -1272,7 +1253,7 @@
     <script type="text/javascript">
         var Tawk_API = Tawk_API || {},
             Tawk_LoadStart = new Date();
-        (function() {
+        (function () {
             var s1 = document.createElement("script"),
                 s0 = document.getElementsByTagName("script")[0];
             s1.async = true;
@@ -1316,9 +1297,9 @@
     <!--Live sales notification  End-->
 
     <script>
-        $(document).ready(function() {
+        $(document).ready(function () {
             // Remove item from cart in header
-            $('.remove-from-cart-header').on('click', function(e) {
+            $('.remove-from-cart-header').on('click', function (e) {
                 e.preventDefault();
                 const itemId = $(this).data('id');
 
@@ -1329,7 +1310,7 @@
                         id: itemId,
                         _token: '{{ csrf_token() }}'
                     },
-                    success: function(response) {
+                    success: function (response) {
                         if (response.success) {
                             // Reload the page to update cart
                             location.reload();
@@ -1337,7 +1318,7 @@
                             toastr.error(response.message);
                         }
                     },
-                    error: function() {
+                    error: function () {
                         toastr.error('Error removing item from cart');
                     }
                 });
@@ -1348,8 +1329,8 @@
 
     <!-- Quick view functionality -->
     <script>
-        $(document).ready(function() {
-            $(document).on('click', '.quick-view-btn', function(e) {
+        $(document).ready(function () {
+            $(document).on('click', '.quick-view-btn', function (e) {
                 e.preventDefault();
 
                 var productId = $(this).data('product-id');
@@ -1365,7 +1346,7 @@
                     url: url,
                     type: 'GET',
                     dataType: 'json',
-                    success: function(response) {
+                    success: function (response) {
                         if (response.success) {
                             // Update modal content
                             $('#quickViewModal .modal-body').html(response.html);
@@ -1374,7 +1355,7 @@
                             initQuickViewSlider();
                         }
                     },
-                    error: function(xhr) {
+                    error: function (xhr) {
                         $('#quickViewModal .modal-body').html(
                             '<div class="alert alert-danger">Error loading product details</div>'
                         );
@@ -1402,7 +1383,7 @@
                 });
 
                 // Color selection functionality
-                $('.color-button').on('click', function() {
+                $('.color-button').on('click', function () {
                     var index = $(this).data('index');
                     $('.product-image-slider').slick('slickGoTo', index);
                     $('.color-button').removeClass('active');
