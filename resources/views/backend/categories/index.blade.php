@@ -2,14 +2,12 @@
 
 @section('content')
     <div class="content-header">
-        <div class="d-flex justify-content-between align-items-center">
             <h2 class="content-title card-title">Category List</h2>
             <div class="">
                 <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createCategoryModal">
                     <i class="material-icons md-add"></i> Add Category
                 </button>
             </div>
-        </div>
     </div>
 
     <div class="col-12">

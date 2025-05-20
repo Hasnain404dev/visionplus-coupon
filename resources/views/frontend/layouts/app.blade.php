@@ -128,8 +128,9 @@
                                             </a>
 
                                             <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-                                                <a class="dropdown-item" href="{{ route('logout') }}" onclick="event.preventDefault();
-                                                                         document.getElementById('logout-form').submit();">
+                                                <a class="dropdown-item" href="{{ route('logout') }}"
+                                                    onclick="event.preventDefault();
+                                                                                         document.getElementById('logout-form').submit();">
                                                     <span data-lang-en="Logout" data-lang-ur="لاگ آؤٹ">Logout</span>
                                                 </a>
 
@@ -290,337 +291,49 @@
                                         </a>
                                     </li>
 
-                                    <!-- eyeglasses start -->
-                                    <li class="position-static">
-                                        <a href="{{ route('frontend.shop', ['category' => 'eyeglasses']) }}">
-                                            <span data-lang-en="Eyeglasses" data-lang-ur="نظر کے چشمے">Eyeglasses</span>
-                                            <i class="fi-rs-angle-down"></i>
-                                        </a>
-                                        <ul class="mega-menu">
-                                            <li class="sub-mega-menu sub-mega-menu-width-22">
-                                                <a class="menu-title"
-                                                    href="{{ route('frontend.shop', ['category' => 'eyeglasses', 'type' => 'men']) }}">Men</a>
-                                                <ul>
-                                                    <li>
-                                                        <a href="{{ route('frontend.shop') }}">Club Master</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="{{ route('frontend.shop') }}">Rayban - Wafarer</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="{{ route('frontend.shop') }}">Aviator</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="{{ route('frontend.shop') }}">Round Shape</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="{{ route('frontend.shop') }}">Square Shape</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="{{ route('frontend.shop') }}">Transparent</a>
-                                                    </li>
-                                                </ul>
-                                            </li>
-                                            <li class="sub-mega-menu sub-mega-menu-width-22">
-                                                <a class="menu-title"
-                                                    href="{{ route('frontend.shop', ['category' => 'eyeglasses', 'type' => 'women']) }}">Women</a>
-                                                <ul>
-                                                    <li>
-                                                        <a href="{{ route('frontend.shop') }}">Transparent</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="{{ route('frontend.shop') }}">Square Shape</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="{{ route('frontend.shop') }}">Round Shape</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="{{ route('frontend.shop') }}">Aviator</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="{{ route('frontend.shop') }}">Rayban - Wafarer</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="{{ route('frontend.shop') }}">Rayban - Club
-                                                            Master</a>
-                                                    </li>
-                                                </ul>
-                                            </li>
-                                            <li class="sub-mega-menu sub-mega-menu-width-22">
-                                                <a class="menu-title"
-                                                    href="{{ route('frontend.shop', ['category' => 'eyeglasses', 'type' => 'kid']) }}">Kids</a>
-                                                <ul>
-                                                    <li>
-                                                        <a href="{{ route('frontend.shop') }}">Gaming glasses</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="{{ route('frontend.shop') }}">Screen Protection</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="{{ route('frontend.shop') }}">Transparent</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="{{ route('frontend.shop') }}">Round Shape</a>
-                                                    </li>
-                                                </ul>
-                                            </li>
-                                            <li class="sub-mega-menu sub-mega-menu-width-34">
-                                                <div class="menu-banner-wrap">
-                                                    <a href="{{ route('frontend.shop') }}"><img
-                                                            src="{{ asset('frontend/assets/imgs/banner/menu-banner.jpg') }}"
-                                                            alt="Evara" /></a>
-                                                    <div class="menu-banner-content">
-                                                        <h4>Hot deals</h4>
-                                                        <h3>
-                                                            Don't miss<br />
-                                                            Trending
-                                                        </h3>
-                                                        <div class="menu-banner-price">
-                                                            <span class="new-price text-success">Save to 50%</span>
-                                                        </div>
-                                                        <div class="menu-banner-btn">
-                                                            <a href="{{ route('frontend.shop') }}">Shop now</a>
-                                                        </div>
-                                                    </div>
-                                                    <div class="menu-banner-discount">
-                                                        <h3>
-                                                            <span>35%</span>
-                                                            off
-                                                        </h3>
-                                                    </div>
-                                                </div>
-                                            </li>
-                                            <li class="sub-mega-menu sub-mega-menu-width-34">
-                                                <div class="menu-banner-wrap">
-                                                    <a href="{{ route('frontend.shop') }}"><img
-                                                            src="{{ asset('frontend/assets/imgs/banner/menu-banner.jpg') }}"
-                                                            alt="Evara" /></a>
-                                                    <div class="menu-banner-content">
-                                                        <h4>Hot deals</h4>
-                                                        <h3>
-                                                            Don't miss<br />
-                                                            Trending
-                                                        </h3>
-                                                        <div class="menu-banner-price">
-                                                            <span class="new-price text-success">Save to 50%</span>
-                                                        </div>
-                                                        <div class="menu-banner-btn">
-                                                            <a href="{{ route('frontend.shop') }}">Shop now</a>
-                                                        </div>
-                                                    </div>
-                                                    <div class="menu-banner-discount">
-                                                        <h3>
-                                                            <span>35%</span>
-                                                            off
-                                                        </h3>
-                                                    </div>
-                                                </div>
-                                            </li>
-                                        </ul>
-                                    </li>
-                                    <!-- eyeglasses start end -->
-                                    <li class="position-static">
-                                        <a href="{{ route('frontend.shop', ['category' => 'sun-glasses']) }}">
-                                            <span data-lang-en="Screen Glasses"
-                                                data-lang-ur="اسکرین لائٹ سے حفاظت کے چشمے">Sun Glasses</span>
-                                        </a>
+                                    @foreach($categories as $category)
+                                        <li class="position-static">
+                                            <a href="{{ route('frontend.shop', ['category' => $category->slug]) }}">
+                                                <span data-lang-en="{{ $category->name }}"
+                                                    data-lang-ur="{{ $category->name_ur ?? $category->name }}">
+                                                    {{ $category->name }}
+                                                </span>
+                                                @if($category->children->count()) <i class="fi-rs-angle-down"></i> @endif
+                                            </a>
 
-                                        <ul class="mega-menu">
-                                            <li class="sub-mega-menu sub-mega-menu-width-22">
-                                                <a class="menu-title"
-                                                    href="{{ route('frontend.shop', ['category' => 'sunglasses', 'type' => 'women']) }}">Women</a>
-                                                <ul>
-                                                    <li><a href="{{ route('frontend.shop') }}"></a></li>
-                                                    <li>
-                                                        <a href="{{ route('frontend.shop') }}">Rayban A+</a>
-                                                    </li>
-                                                    <li><a href="{{ route('frontend.shop') }}">LV A+</a></li>
-                                                    <li>
-                                                        <a href="{{ route('frontend.shop') }}">Round Shape</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="{{ route('frontend.shop') }}">Square shape</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="{{ route('frontend.shop') }}">Rectangle</a>
-                                                    </li>
-                                                </ul>
-                                            </li>
-                                            <li class="sub-mega-menu sub-mega-menu-width-22">
-                                                <a class="menu-title"
-                                                    href="{{ route('frontend.shop', ['category' => 'sunglasses', 'type' => 'men']) }}">Men's
-                                                    Sunglasses</a>
-                                                <ul>
-                                                    <li>
-                                                        <a href="{{ route('frontend.shop') }}">Rayban A+</a>
-                                                    </li>
-                                                    <li><a href="{{ route('frontend.shop') }}">LV A+</a></li>
-                                                    <li>
-                                                        <a href="{{ route('frontend.shop') }}">Square shape</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="{{ route('frontend.shop') }}">Round Shape</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="{{ route('frontend.shop') }}">Rectangle</a>
-                                                    </li>
-                                                </ul>
-                                            </li>
+                                            @if($category->children->count())
+                                                <ul class="mega-menu">
+                                                    @foreach($category->children->chunk(ceil($category->children->count() / 3)) as $chunk)
+                                                        <li class="sub-mega-menu sub-mega-menu-width-22">
+                                                            @foreach($chunk as $subcategory)
+                                                                <a class="menu-title"
+                                                                    href="{{ route('frontend.shop', ['category' => $category->slug, 'type' => $subcategory->slug]) }}">
+                                                                    {{ $subcategory->name }}
+                                                                </a>
+                                                                <ul>
+                                                                    @foreach($subcategory->children as $child)
+                                                                        <li>
+                                                                            <a
+                                                                                href="{{ route('frontend.shop', ['category' => $category->slug, 'type' => $child->slug]) }}">
+                                                                                {{ $child->name }}
+                                                                            </a>
+                                                                        </li>
+                                                                    @endforeach
+                                                                </ul>
+                                                            @endforeach
+                                                        </li>
+                                                    @endforeach
 
-                                            <li class="sub-mega-menu sub-mega-menu-width-34">
-                                                <div class="menu-banner-wrap">
-                                                    <a href="{{ route('frontend.shop') }}"><img
-                                                            src="{{ asset('frontend/assets/imgs/banner/menu-banner.jpg') }}"
-                                                            alt="Evara" /></a>
-                                                    <div class="menu-banner-content">
-                                                        <h4>Hot deals</h4>
-                                                        <h3>
-                                                            Don't miss<br />
-                                                            Trending
-                                                        </h3>
-                                                        <div class="menu-banner-price">
-                                                            <span class="new-price text-success">Save to 50%</span>
+                                                    <!-- Banner areas -->
+                                                    <li class="sub-mega-menu sub-mega-menu-width-34">
+                                                        <div class="menu-banner-wrap">
+                                                            <!-- Your banner content -->
                                                         </div>
-                                                        <div class="menu-banner-btn">
-                                                            <a href="{{ route('frontend.shop') }}">Shop now</a>
-                                                        </div>
-                                                    </div>
-                                                    <div class="menu-banner-discount">
-                                                        <h3>
-                                                            <span>35%</span>
-                                                            off
-                                                        </h3>
-                                                    </div>
-                                                </div>
-                                            </li>
-                                            <li class="sub-mega-menu sub-mega-menu-width-34">
-                                                <div class="menu-banner-wrap">
-                                                    <a href="{{ route('frontend.shop') }}"><img
-                                                            src="{{ asset('frontend/assets/imgs/banner/menu-banner.jpg') }}"
-                                                            alt="Evara" /></a>
-                                                    <div class="menu-banner-content">
-                                                        <h4>Hot deals</h4>
-                                                        <h3>
-                                                            Don't miss<br />
-                                                            Trending
-                                                        </h3>
-                                                        <div class="menu-banner-price">
-                                                            <span class="new-price text-success">Save to 50%</span>
-                                                        </div>
-                                                        <div class="menu-banner-btn">
-                                                            <a href="{{ route('frontend.shop') }}">Shop now</a>
-                                                        </div>
-                                                    </div>
-                                                    <div class="menu-banner-discount">
-                                                        <h3>
-                                                            <span>35%</span>
-                                                            off
-                                                        </h3>
-                                                    </div>
-                                                </div>
-                                            </li>
-                                        </ul>
-                                    </li>
-                                    <li class="position-static">
-                                        <a href="{{ route('frontend.shop', ['category' => 'screen-glasses']) }}">
-                                            <span data-lang-en="Screen Glasses"
-                                                data-lang-ur="اسکرین لائٹ سے حفاظت کے چشمے">Screen Glasses</span>
-                                        </a>
-                                    </li>
-                                    <li class="position-static">
-                                        <a href="{{ route('frontend.shop', ['category' => 'lense']) }}">
-                                            <span data-lang-en="Lenses" data-lang-ur="کانٹیکٹ لینسز">
-                                                Lenses</span>
-                                            <i class="fi-rs-angle-down"></i>
-                                        </a>
-
-                                        <ul class="mega-menu">
-                                            <li class="sub-mega-menu sub-mega-menu-width-22">
-                                                <a class="menu-title" href="{{ route('frontend.shop') }}">Transparent
-                                                    Lenses</a>
-                                                <ul>
-                                                    <li>
-                                                        <a href="{{ route('frontend.shop') }}">Daily Disposable</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="{{ route('frontend.shop') }}">Monthly Disposable</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="{{ route('frontend.shop') }}">Toric Lenses (Monthly
-                                                            Disposable)</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="{{ route('frontend.shop') }}">Yearly Disposable</a>
                                                     </li>
                                                 </ul>
-                                            </li>
-                                            <li class="sub-mega-menu sub-mega-menu-width-22">
-                                                <a class="menu-title" href="{{ route('frontend.shop') }}">Colored
-                                                    Lenses</a>
-                                                <ul>
-                                                    <li>
-                                                        <a href="{{ route('frontend.shop') }}">Daily Disposable</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="{{ route('frontend.shop') }}">Monthly Disposable</a>
-                                                    </li>
-                                                </ul>
-                                            </li>
-
-                                            <li class="sub-mega-menu sub-mega-menu-width-34">
-                                                <div class="menu-banner-wrap">
-                                                    <a href="{{ route('frontend.shop') }}"><img
-                                                            src="{{ asset('frontend/assets/imgs/banner/menu-banner.jpg') }}"
-                                                            alt="Evara" /></a>
-                                                    <div class="menu-banner-content">
-                                                        <h4>Hot deals</h4>
-                                                        <h3>
-                                                            Don't miss<br />
-                                                            Trending
-                                                        </h3>
-                                                        <div class="menu-banner-price">
-                                                            <span class="new-price text-success">Save to 50%</span>
-                                                        </div>
-                                                        <div class="menu-banner-btn">
-                                                            <a href="{{ route('frontend.shop') }}">Shop now</a>
-                                                        </div>
-                                                    </div>
-                                                    <div class="menu-banner-discount">
-                                                        <h3>
-                                                            <span>35%</span>
-                                                            off
-                                                        </h3>
-                                                    </div>
-                                                </div>
-                                            </li>
-                                            <li class="sub-mega-menu sub-mega-menu-width-34">
-                                                <div class="menu-banner-wrap">
-                                                    <a href="{{ route('frontend.shop') }}"><img
-                                                            src="{{ asset('frontend/assets/imgs/banner/menu-banner.jpg') }}"
-                                                            alt="Evara" /></a>
-                                                    <div class="menu-banner-content">
-                                                        <h4>Hot deals</h4>
-                                                        <h3>
-                                                            Don't miss<br />
-                                                            Trending
-                                                        </h3>
-                                                        <div class="menu-banner-price">
-                                                            <span class="new-price text-success">Save to 50%</span>
-                                                        </div>
-                                                        <div class="menu-banner-btn">
-                                                            <a href="{{ route('frontend.shop') }}">Shop now</a>
-                                                        </div>
-                                                    </div>
-                                                    <div class="menu-banner-discount">
-                                                        <h3>
-                                                            <span>35%</span>
-                                                            off
-                                                        </h3>
-                                                    </div>
-                                                </div>
-                                            </li>
-                                        </ul>
-                                    </li>
+                                            @endif
+                                        </li>
+                                    @endforeach
 
                                     <li>
                                         <a href="{{ route('frontend.aboutUs') }}">
@@ -1394,7 +1107,41 @@
     </script>
 
     <!-- Add this script to handle the preloader -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Handle menu expand/collapse
+            document.querySelectorAll('.menu-expand').forEach(expand => {
+                expand.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const parent = this.parentElement;
+                    parent.classList.toggle('active');
 
+                    // Close other open menus at the same level
+                    if (parent.classList.contains('active')) {
+                        const siblings = parent.parentElement.querySelectorAll('.menu-item-has-children');
+                        siblings.forEach(sib => {
+                            if (sib !== parent) {
+                                sib.classList.remove('active');
+                            }
+                        });
+                    }
+                });
+            });
+
+            // Highlight current category
+            const currentCategory = "{{ request()->input('category') }}";
+            if (currentCategory) {
+                document.querySelectorAll(`a[href*="${currentCategory}"]`).forEach(link => {
+                    let parent = link.closest('.menu-item-has-children');
+                    while (parent) {
+                        parent.classList.add('active');
+                        parent = parent.parentElement.closest('.menu-item-has-children');
+                    }
+                    link.classList.add('active');
+                });
+            }
+        });
+    </script>
 
     @stack('scripts')
 </body>

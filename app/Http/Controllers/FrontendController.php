@@ -6,18 +6,23 @@ use Illuminate\Http\Request;
 use App\Models\Slider;
 use App\Models\Product;
 use App\Models\Category;
-use App\Models\Color;
-use App\Models\Wishlist;
-use App\Models\Cart;
 use App\Models\Blog;
-use App\Models\PopupProduct;
-use Illuminate\Support\Facades\Auth;
 
 use App\Models\ContactUs;
 use App\Mail\ContactUsMessage;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\View;
 
-class FrontendController extends Controller
+
+class BaseFrontendController extends Controller
+{
+    public function __construct()
+    {
+        $categories = Category::with('children')->whereNull('parent_id')->get();
+        View::share('categories', $categories);
+    }
+}
+class FrontendController extends BaseFrontendController
 {
     public function index()
     {
@@ -70,6 +75,32 @@ class FrontendController extends Controller
     {
         $query = Product::with('categories');
 
+        // Category filtering
+        if ($request->has('category') && !empty($request->get('category'))) {
+            $categorySlug = $request->get('category');
+            $category = Category::where('slug', $categorySlug)->first();
+
+            if ($category) {
+                // If type (subcategory) is specified
+                if ($request->has('type') && !empty($request->get('type'))) {
+                    $typeSlug = $request->get('type');
+                    $subcategory = $category->children()->where('slug', $typeSlug)->first();
+
+                    if ($subcategory) {
+                        $query->whereHas('categories', function ($q) use ($subcategory) {
+                            $q->where('categories.id', $subcategory->id);
+                        });
+                    }
+                } else {
+                    // Filter by main category and all its subcategories
+                    $categoryIds = $category->children->pluck('id')->push($category->id);
+                    $query->whereHas('categories', function ($q) use ($categoryIds) {
+                        $q->whereIn('categories.id', $categoryIds);
+                    });
+                }
+            }
+        }
+
         // Sort by status if provided
         if ($request->has('sort') && !empty($request->get('sort'))) {
             $sort = $request->get('sort');
@@ -103,14 +134,15 @@ class FrontendController extends Controller
         $popularProducts = Product::with('categories')->where('status', 'popular')->take(8)->get();
         $newProducts = Product::with('categories')->where('status', 'new')->take(8)->get();
 
+        // Get categories for sidebar/filtering
+
         return view('frontend.shop', compact(
             'featuredProducts',
             'popularProducts',
             'newProducts',
-            'products'
+            'products',
         ));
     }
-
     public function productDetail(Product $product, Request $request)
     {
         // Load the product with its relationships
@@ -147,42 +179,31 @@ class FrontendController extends Controller
 
     public function search(Request $request)
     {
-        $query = Product::with('categories');
+        $query = Product::query()->with('categories');
 
-        // Filter by search term
-        if ($request->has('query') && !empty($request->get('query'))) {
-            $searchTerm = $request->get('query');
-            $query->where(function ($q) use ($searchTerm) {
-                $q->where('name', 'like', '%' . $searchTerm . '%')
-                    ->orWhere('description', 'like', '%' . $searchTerm . '%')
-                    ->orWhere('tags', 'like', '%' . $searchTerm . '%');
-            });
+        // Search by product name
+        if ($request->filled('query')) {
+            $query->where('name', 'like', '%' . $request->input('query') . '%');
         }
 
-        // Filter by category
-        if ($request->has('category') && !empty($request->get('category'))) {
+        // Filter by category - FIXED: Specify categories.id
+        if ($request->filled('category')) {
             $query->whereHas('categories', function ($q) use ($request) {
-                $q->where('categories.id', $request->get('category'));
+                $q->where('categories.id', $request->input('category'));
             });
         }
 
         $products = $query->paginate(12);
 
-        // Get other data needed for the index page
-        $sliders = Slider::where('is_active', true)->orderBy('order', 'asc')->get();
-        $featuredProducts = Product::with('categories')->where('status', 'featured')->get();
-        $popularProducts = Product::with('categories')->where('status', 'popular')->get();
-        $newProducts = Product::with('categories')->where('status', 'new')->get();
-
-        return view('frontend.index', compact(
-            'sliders',
-            'featuredProducts',
-            'popularProducts',
-            'newProducts',
-            'products'
-        ));
+        return view('frontend.index', [
+            'products' => $products,
+            // Include other data needed for the index page
+            'sliders' => Slider::active()->ordered()->get(),
+            'featuredProducts' => Product::with('categories')->featured()->get(),
+            'popularProducts' => Product::with('categories')->popular()->get(),
+            'newProducts' => Product::with('categories')->new()->get(),
+        ]);
     }
-
     public function orderComplete()
     {
         return view('frontend.orderComplete');
