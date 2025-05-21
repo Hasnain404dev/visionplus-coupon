@@ -93,14 +93,14 @@
                         </div>
                         <div class="card-body">
                             <div class="input-upload">
-                                <img id="image-preview" src="https://via.placeholder.com/300x300?text=Upload+Image"
+                                <img id="image-preview" src=""
                                      alt="Preview" class="img-thumbnail w-100 mb-3" style="height: 250px; object-fit: cover;">
                                 <input class="form-control @error('image') is-invalid @enderror" type="file"
                                        id="image" name="image" required onchange="previewImage(this)">
                                 @error('image')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
-                                <small class="text-muted">Recommended size: 600x600px</small>
+                                <small class="text-muted">Recommended size: 600x600px (max 2MB)</small>
                             </div>
                         </div>
                     </div>

@@ -5,6 +5,15 @@
             @if (session('success'))
                 <div class="alert alert-success">{{ session('success') }}</div>
             @endif
+            @if ($errors->any())
+                <div class="alert alert-danger">
+                    <ul>
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
         </div>
         <div class="col-9">
             <div class="content-header d-flex justify-content-between align-items-center">
@@ -22,8 +31,8 @@
                         </div>
                         <div class="card-body">
                             <div class="mb-4">
-                                <label for="name" class="form-label">Product Name</label>
-                                <input type="text" name="name" id="productName" class="form-control" placeholder="Type here"
+                                <label for="name" class="form-label required">Product Name</label>
+                                <input type="text" name="name" id="productName" class="form-control @error('name') is-invalid @enderror" placeholder="Type here"
                                     required>
                                 @error('name')
                                     <div class="text-danger">{{ $message }}</div>
@@ -149,8 +158,8 @@
                         <div class="card-body">
                             <div class="mb-3">
                                 <label class="form-label">Main Image</label>
-                                <input type="file" name="main_image" id="mainImage" class="form-control" accept="image/*">
-                                <small class="text-muted">Primary product image (required)</small>
+                                <input type="file" name="main_image" id="mainImage" class="form-control @error('main_image') is-invalid @enderror" accept="image/*">
+                                <small class="text-muted">Primary product image (required, max 2MB)</small>
                                 <div class="mt-2">
                                     <img id="mainImagePreview" src="#" alt="Preview"
                                         style="max-width: 100%; max-height: 200px; display: none;" />
@@ -169,9 +178,9 @@
                         <div class="card-body">
                             <div class="mb-3">
                                 <label class="form-label">3D/AR Image</label>
-                                <input type="file" name="virtual_try_on_image" id="virtualTryOnImage" class="form-control"
+                                <input type="file" name="virtual_try_on_image" id="virtualTryOnImage" class="form-control  @error('virtual_try_on_image') is-invalid @enderror"
                                     accept="image/*">
-                                <small class="text-muted">Image optimized for virtual try-on feature</small>
+                                        <small class="text-muted">Image optimized for virtual try-on feature (max 2MB)</small>
                                 <div class="mt-2">
                                     <img id="virtualTryOnPreview" src="#" alt="Virtual Try-On Preview"
                                         style="max-width: 100%; max-height: 200px; display: none;" />
@@ -270,79 +279,79 @@
         document.getElementById('discountPrice').addEventListener('input', calculateDiscount);
     </script>
 
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const colorInputsContainer = document.getElementById('colorInputs');
-        const addColorButton = document.getElementById('addColor');
-        
-        // Predefined color options
-        const colorOptions = [
-            'Black', 'WHITE', 'MATTE BLACK', 'GOLD', 'SILVER', 
-            'Transparent', 'Mahroon', 'Brown', 'Tortoise', 'Blue', 
-            'PURPLE', 'gray', 'GREEN', 'PINK', 'SKIN', 
-            'RED', 'ORANGE', 'YELLOW'
-        ];
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const colorInputsContainer = document.getElementById('colorInputs');
+            const addColorButton = document.getElementById('addColor');
 
-        // Add first color field by default
-        addColorField();
+            // Predefined color options
+            const colorOptions = [
+                'Black', 'WHITE', 'MATTE BLACK', 'GOLD', 'SILVER',
+                'Transparent', 'Mahroon', 'Brown', 'Tortoise', 'Blue',
+                'PURPLE', 'gray', 'GREEN', 'PINK', 'SKIN',
+                'RED', 'ORANGE', 'YELLOW'
+            ];
 
-        addColorButton.addEventListener('click', addColorField);
+            // Add first color field by default
+            addColorField();
 
-        function addColorField() {
-            const colorFieldId = Date.now(); // Unique ID for each field set
+            addColorButton.addEventListener('click', addColorField);
 
-            const colorField = document.createElement('div');
-            colorField.className = 'color-field-group mb-3 p-3 border rounded';
-            colorField.innerHTML = `
-                <div class="row">
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label class="form-label">Color Name</label>
-                            <select name="color_name[]" class="form-select color-select" data-id="${colorFieldId}">
-                                <option value="">Select a color or type custom</option>
-                                ${colorOptions.map(color => `<option value="${color}">${color}</option>`).join('')}
-                                <option value="custom">Custom Color...</option>
-                            </select>
-                            <input type="text" name="custom_color_name[]" 
-                                   class="form-control mt-2 custom-color-input" 
-                                   placeholder="Enter custom color" 
-                                   id="custom-color-${colorFieldId}"
-                                   style="display: none;">
+            function addColorField() {
+                const colorFieldId = Date.now(); // Unique ID for each field set
+
+                const colorField = document.createElement('div');
+                colorField.className = 'color-field-group mb-3 p-3 border rounded';
+                colorField.innerHTML = `
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Color Name</label>
+                                <select name="color_name[]" class="form-select color-select" data-id="${colorFieldId}">
+                                    <option value="">Select a color or type custom</option>
+                                    ${colorOptions.map(color => `<option value="${color}">${color}</option>`).join('')}
+                                    <option value="custom">Custom Color...</option>
+                                </select>
+                                <input type="text" name="custom_color_name[]" 
+                                       class="form-control mt-2 custom-color-input" 
+                                       placeholder="Enter custom color" 
+                                       id="custom-color-${colorFieldId}"
+                                       style="display: none;">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Color Image (max 2MB)</label>
+                                <input type="file" name="color_image[]" class="form-control" required>
+                            </div>
                         </div>
                     </div>
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label class="form-label">Color Image</label>
-                            <input type="file" name="color_image[]" class="form-control" required>
-                        </div>
-                    </div>
-                </div>
-                <button type="button" class="btn btn-danger btn-sm remove-color mt-2">
-                    <i class="fas fa-trash me-1"></i> Remove
-                </button>
-            `;
+                    <button type="button" class="btn btn-danger btn-sm remove-color mt-2">
+                        <i class="fas fa-trash me-1"></i> Remove
+                    </button>
+                `;
 
-            colorInputsContainer.appendChild(colorField);
+                colorInputsContainer.appendChild(colorField);
 
-            // Add event listener for remove button
-            colorField.querySelector('.remove-color').addEventListener('click', function() {
-                colorInputsContainer.removeChild(colorField);
-            });
+                // Add event listener for remove button
+                colorField.querySelector('.remove-color').addEventListener('click', function () {
+                    colorInputsContainer.removeChild(colorField);
+                });
 
-            // Add event listener for color select change
-            const selectElement = colorField.querySelector('.color-select');
-            selectElement.addEventListener('change', function() {
-                const customInput = colorField.querySelector('.custom-color-input');
-                if (this.value === 'custom') {
-                    customInput.style.display = 'block';
-                    customInput.required = true;
-                } else {
-                    customInput.style.display = 'none';
-                    customInput.required = false;
-                    customInput.value = '';
-                }
-            });
-        }
-    });
-</script>
+                // Add event listener for color select change
+                const selectElement = colorField.querySelector('.color-select');
+                selectElement.addEventListener('change', function () {
+                    const customInput = colorField.querySelector('.custom-color-input');
+                    if (this.value === 'custom') {
+                        customInput.style.display = 'block';
+                        customInput.required = true;
+                    } else {
+                        customInput.style.display = 'none';
+                        customInput.required = false;
+                        customInput.value = '';
+                    }
+                });
+            }
+        });
+    </script>
 @endsection

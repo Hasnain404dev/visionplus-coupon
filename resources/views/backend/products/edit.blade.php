@@ -1,9 +1,18 @@
 @extends('backend.layouts.app')
 @section('content')
     <div class="row">
-        <div class="col-12">
+       <div class="col-12">
             @if (session('success'))
                 <div class="alert alert-success">{{ session('success') }}</div>
+            @endif
+            @if ($errors->any())
+                <div class="alert alert-danger">
+                    <ul>
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
             @endif
         </div>
         <div class="col-9">
@@ -220,8 +229,8 @@
                         <div class="card-body">
                             <div class="mb-3">
                                 <label class="form-label">Main Image</label>
-                                <input type="file" name="main_image" id="mainImage" class="form-control" accept="image/*">
-                                <small class="text-muted">Primary product image</small>
+                                <input type="file" name="main_image" id="mainImage" class="form-control @error('main_image') is-invalid @enderror" accept="image/*">
+                                <small class="text-muted">Primary product image (max 2MB)</small>
                                 @if($product->main_image)
                                     <div class="mt-2">
                                         <img id="mainImagePreview" src="{{ asset('uploads/products/' . $product->main_image) }}"
@@ -247,8 +256,8 @@
                         <div class="card-body">
                             <div class="mb-3">
                                 <label class="form-label">3D/AR Image</label>
-                                <input type="file" name="virtual_try_on_image" id="virtualTryOnImage" class="form-control" accept="image/*">
-                                <small class="text-muted">Image optimized for virtual try-on feature</small>
+                                <input type="file" name="virtual_try_on_image" id="virtualTryOnImage" class="form-control @error('virtual_try_on_image') is-invalid @enderror" accept="image/*">
+                                <small class="text-muted">Image optimized for virtual try-on feature (max 2MB)</small>
                                 @if($product->virtual_try_on_image)
                                     <div class="mt-2">
                                         <img id="virtualTryOnPreview" src="{{ asset('uploads/products/virtual_try_on/' . $product->virtual_try_on_image) }}"
