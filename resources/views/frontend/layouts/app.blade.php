@@ -27,9 +27,6 @@
 </head>
 
 <body>
-    <div id="particles-js"></div>
-
-
 
     <!-- Quick view -->
     <div class="modal fade custom-modal" id="quickViewModal" tabindex="-1" aria-labelledby="quickViewModalLabel"
@@ -121,26 +118,26 @@
                                             </a>
                                         @endif
                                     @else
-                                        <li class="dropdown">
-                                            <i class="fi-rs-user"></i><a id="navbarDropdown" href="#" role="button"
-                                                data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
-                                                <span>{{ Auth::user()->name }}</span>
+                                    <li class="dropdown">
+                                        <i class="fi-rs-user"></i><a id="navbarDropdown" href="#" role="button"
+                                            data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
+                                            <span>{{ Auth::user()->name }}</span>
+                                        </a>
+
+                                        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                            <a class="dropdown-item" href="{{ route('logout') }}"
+                                                onclick="event.preventDefault();
+                                                                                         document.getElementById('logout-form').submit();">
+                                                <span data-lang-en="Logout" data-lang-ur="لاگ آؤٹ">Logout</span>
                                             </a>
 
-                                            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-                                                <a class="dropdown-item" href="{{ route('logout') }}"
-                                                    onclick="event.preventDefault();
-                                                                                         document.getElementById('logout-form').submit();">
-                                                    <span data-lang-en="Logout" data-lang-ur="لاگ آؤٹ">Logout</span>
-                                                </a>
-
-                                                <form id="logout-form" action="{{ route('logout') }}" method="POST"
-                                                    class="d-none">
-                                                    @csrf
-                                                </form>
-                                            </div>
-                                        </li>
-                                    @endguest
+                                            <form id="logout-form" action="{{ route('logout') }}" method="POST"
+                                                class="d-none">
+                                                @csrf
+                                            </form>
+                                        </div>
+                                    </li>
+                                @endguest
                                 </li>
                             </ul>
                         </div>
@@ -150,6 +147,7 @@
                 </div>
             </div>
         </div>
+
         <div class="header-middle header-middle-ptb-1 d-none d-lg-block">
             <div class="container">
                 <div class="header-wrap">
@@ -167,9 +165,12 @@
                                         <option value="{{ $category->id }}">{{ $category->name }}</option>
                                     @endforeach
                                 </select>
-                                <input type="text" name="query" placeholder="Search for products..." />
+                                <input type="text" name="query" id="search-input"
+                                    placeholder="Search for products..." autocomplete="off" />
                                 <button type="submit" class="d-none">Search</button>
                             </form>
+                            <div class="search-results-dropdown" id="search-results-dropdown" style="display: none;">
+                            </div>
                         </div>
                         <div class="header-action-right">
                             <div class="header-action-2">
@@ -223,7 +224,8 @@
                                                 @php $cartTotal += $item->total_price; @endphp
                                                 <li>
                                                     <div class="shopping-cart-img">
-                                                        <a href="{{ route('frontend.productDetail', $item->product) }}">
+                                                        <a
+                                                            href="{{ route('frontend.productDetail', $item->product) }}">
                                                             <img alt="{{ $item->product->name }}"
                                                                 src="{{ asset('uploads/products/' . $item->product->main_image) }}" />
                                                         </a>
@@ -239,7 +241,8 @@
                                                     </div>
                                                     <div class="shopping-cart-delete">
                                                         <a href="#" class="remove-from-cart-header"
-                                                            data-id="{{ $item->id }}"><i class="fi-rs-cross-small"></i></a>
+                                                            data-id="{{ $item->id }}"><i
+                                                                class="fi-rs-cross-small"></i></a>
                                                     </div>
                                                 </li>
                                             @empty
@@ -267,6 +270,7 @@
                 </div>
             </div>
         </div>
+
         <div class="header-bottom header-bottom-bg-color sticky-bar">
             <div class="container">
                 <div class="header-wrap header-space-between position-relative">
@@ -291,27 +295,29 @@
                                         </a>
                                     </li>
 
-                                    @foreach($categories as $category)
+                                    @foreach ($categories as $category)
                                         <li class="position-static">
                                             <a href="{{ route('frontend.shop', ['category' => $category->slug]) }}">
                                                 <span data-lang-en="{{ $category->name }}"
                                                     data-lang-ur="{{ $category->name_ur ?? $category->name }}">
                                                     {{ $category->name }}
                                                 </span>
-                                                @if($category->children->count()) <i class="fi-rs-angle-down"></i> @endif
+                                                @if ($category->children->count())
+                                                    <i class="fi-rs-angle-down"></i>
+                                                @endif
                                             </a>
 
-                                            @if($category->children->count())
+                                            @if ($category->children->count())
                                                 <ul class="mega-menu">
-                                                    @foreach($category->children->chunk(ceil($category->children->count() / 3)) as $chunk)
+                                                    @foreach ($category->children->chunk(ceil($category->children->count() / 3)) as $chunk)
                                                         <li class="sub-mega-menu sub-mega-menu-width-22">
-                                                            @foreach($chunk as $subcategory)
+                                                            @foreach ($chunk as $subcategory)
                                                                 <a class="menu-title"
                                                                     href="{{ route('frontend.shop', ['category' => $category->slug, 'type' => $subcategory->slug]) }}">
                                                                     {{ $subcategory->name }}
                                                                 </a>
                                                                 <ul>
-                                                                    @foreach($subcategory->children as $child)
+                                                                    @foreach ($subcategory->children as $child)
                                                                         <li>
                                                                             <a
                                                                                 href="{{ route('frontend.shop', ['category' => $category->slug, 'type' => $child->slug]) }}">
@@ -430,11 +436,13 @@
             </div>
         </div>
     </header>
+
     <div class="mobile-header-active mobile-header-wrapper-style">
         <div class="mobile-header-wrapper-inner">
             <div class="mobile-header-top">
                 <div class="mobile-header-logo">
-                    <a href="index.html"><img src="{{ asset('frontend/assets/imgs/theme/logo.svg') }}" alt="logo" /></a>
+                    <a href="index.html"><img src="{{ asset('frontend/assets/imgs/theme/logo.svg') }}"
+                            alt="logo" /></a>
                 </div>
                 <div class="mobile-menu-close close-style-wrap close-style-position-inherit">
                     <button class="close-style search-close">
@@ -482,7 +490,8 @@
                                         </ul>
                                     </li>
                                     <li class="menu-item-has-children">
-                                        <span class="menu-expand"></span><a href="{{ route('frontend.shop') }}">Men</a>
+                                        <span class="menu-expand"></span><a
+                                            href="{{ route('frontend.shop') }}">Men</a>
                                         <ul class="dropdown">
                                             <li><a href="{{ route('frontend.shop') }}">Jackets</a></li>
                                             <li>
@@ -631,7 +640,8 @@
                         <div class="row align-items-center">
                             <div class="col flex-horizontal-center">
                                 <img class="icon-email"
-                                    src="{{ asset('frontend/assets/imgs/theme/icons/icon-email.svg') }}" alt="" />
+                                    src="{{ asset('frontend/assets/imgs/theme/icons/icon-email.svg') }}"
+                                    alt="" />
                                 <h4 class="font-size-20 mb-0 ml-3">Update me Shayan</h4>
                             </div>
                             <div class="col my-4 my-md-0 des">
@@ -741,7 +751,8 @@
                                     Secured Payment Gateways
                                 </p>
                                 <img class="wow fadeIn animated"
-                                    src="{{ asset('frontend/assets/imgs/theme/payment-method.png') }}" alt="" />
+                                    src="{{ asset('frontend/assets/imgs/theme/payment-method.png') }}"
+                                    alt="" />
                             </div>
                         </div>
                     </div>
@@ -893,80 +904,11 @@
         animateDots();
     </script>
 
-    <script>
-        particlesJS("particles-js", {
-            particles: {
-                number: {
-                    value: 100,
-                    density: {
-                        enable: true,
-                        value_area: 800,
-                    },
-                },
-                color: {
-                    value: "#D0F3EC",
-                },
-                shape: {
-                    type: "circle",
-                },
-                opacity: {
-                    value: 0.8,
-                    random: false,
-                },
-                size: {
-                    value: 3,
-                    random: true,
-                },
-                line_linked: {
-                    enable: true,
-                    distance: 150,
-                    color: "#D0F3EC",
-                    opacity: 0.5,
-                    width: 1,
-                },
-                move: {
-                    enable: true,
-                    speed: 3,
-                    direction: "none",
-                    random: false,
-                    straight: false,
-                    out_mode: "out",
-                    attract: {
-                        enable: true,
-                        rotateX: 600,
-                        rotateY: 1200,
-                    },
-                },
-            },
-            interactivity: {
-                detect_on: "canvas",
-                events: {
-                    onhover: {
-                        enable: true,
-                        mode: "grab",
-                    },
-                    onclick: {
-                        enable: false,
-                    },
-                    resize: true,
-                },
-                modes: {
-                    grab: {
-                        distance: 200,
-                        line_linked: {
-                            opacity: 0.6,
-                        },
-                    },
-                },
-            },
-            retina_detect: true,
-        });
-    </script>
     <!--Start of Tawk.to Script-->
     <script type="text/javascript">
         var Tawk_API = Tawk_API || {},
             Tawk_LoadStart = new Date();
-        (function () {
+        (function() {
             var s1 = document.createElement("script"),
                 s0 = document.getElementsByTagName("script")[0];
             s1.async = true;
@@ -1010,9 +952,9 @@
     <!--Live sales notification  End-->
 
     <script>
-        $(document).ready(function () {
+        $(document).ready(function() {
             // Remove item from cart in header
-            $('.remove-from-cart-header').on('click', function (e) {
+            $('.remove-from-cart-header').on('click', function(e) {
                 e.preventDefault();
                 const itemId = $(this).data('id');
 
@@ -1023,7 +965,7 @@
                         id: itemId,
                         _token: '{{ csrf_token() }}'
                     },
-                    success: function (response) {
+                    success: function(response) {
                         if (response.success) {
                             // Reload the page to update cart
                             location.reload();
@@ -1031,7 +973,7 @@
                             toastr.error(response.message);
                         }
                     },
-                    error: function () {
+                    error: function() {
                         toastr.error('Error removing item from cart');
                     }
                 });
@@ -1042,8 +984,8 @@
 
     <!-- Quick view functionality -->
     <script>
-        $(document).ready(function () {
-            $(document).on('click', '.quick-view-btn', function (e) {
+        $(document).ready(function() {
+            $(document).on('click', '.quick-view-btn', function(e) {
                 e.preventDefault();
 
                 var productId = $(this).data('product-id');
@@ -1059,7 +1001,7 @@
                     url: url,
                     type: 'GET',
                     dataType: 'json',
-                    success: function (response) {
+                    success: function(response) {
                         if (response.success) {
                             // Update modal content
                             $('#quickViewModal .modal-body').html(response.html);
@@ -1068,7 +1010,7 @@
                             initQuickViewSlider();
                         }
                     },
-                    error: function (xhr) {
+                    error: function(xhr) {
                         $('#quickViewModal .modal-body').html(
                             '<div class="alert alert-danger">Error loading product details</div>'
                         );
@@ -1096,7 +1038,7 @@
                 });
 
                 // Color selection functionality
-                $('.color-button').on('click', function () {
+                $('.color-button').on('click', function() {
                     var index = $(this).data('index');
                     $('.product-image-slider').slick('slickGoTo', index);
                     $('.color-button').removeClass('active');
@@ -1108,17 +1050,18 @@
 
     <!-- Add this script to handle the preloader -->
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', function() {
             // Handle menu expand/collapse
             document.querySelectorAll('.menu-expand').forEach(expand => {
-                expand.addEventListener('click', function (e) {
+                expand.addEventListener('click', function(e) {
                     e.preventDefault();
                     const parent = this.parentElement;
                     parent.classList.toggle('active');
 
                     // Close other open menus at the same level
                     if (parent.classList.contains('active')) {
-                        const siblings = parent.parentElement.querySelectorAll('.menu-item-has-children');
+                        const siblings = parent.parentElement.querySelectorAll(
+                            '.menu-item-has-children');
                         siblings.forEach(sib => {
                             if (sib !== parent) {
                                 sib.classList.remove('active');
@@ -1142,6 +1085,8 @@
             }
         });
     </script>
+
+
 
     @stack('scripts')
 </body>

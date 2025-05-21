@@ -179,31 +179,26 @@ class FrontendController extends BaseFrontendController
 
     public function search(Request $request)
     {
-        $query = Product::query()->with('categories');
+        $query = $request->input('query');
+        $categoryId = $request->input('category');
 
-        // Search by product name
-        if ($request->filled('query')) {
-            $query->where('name', 'like', '%' . $request->input('query') . '%');
-        }
+        $products = Product::query()
+            ->with('categories') // eager load categories
+            ->where('name', 'LIKE', "%{$query}%")
+            ->where('status', 1);
 
-        // Filter by category - FIXED: Specify categories.id
-        if ($request->filled('category')) {
-            $query->whereHas('categories', function ($q) use ($request) {
-                $q->where('categories.id', $request->input('category'));
+        if ($categoryId) {
+            $products->whereHas('categories', function ($q) use ($categoryId) {
+                $q->where('categories.id', $categoryId);
             });
         }
 
-        $products = $query->paginate(12);
+        // For AJAX requests (dropdown results)
 
-        return view('frontend.index', [
-            'products' => $products,
-            // Include other data needed for the index page
-            'sliders' => Slider::active()->ordered()->get(),
-            'featuredProducts' => Product::with('categories')->featured()->get(),
-            'popularProducts' => Product::with('categories')->popular()->get(),
-            'newProducts' => Product::with('categories')->new()->get(),
-        ]);
+        $results = $products->limit(10)->get();
+        return view('frontend.partials.search_results', compact('results'))->render();
     }
+
     public function orderComplete()
     {
         return view('frontend.orderComplete');
