@@ -64,8 +64,8 @@
                                 <td><input type="checkbox"></td>
                                 <td>
                                     @if ($product->main_image)
-                                        <img src="{{ asset('uploads/products/' . $product->main_image) }}"
-                                            class="img-thumbnail" width="60" alt="Product Image">
+                                        <img src="{{ asset('uploads/products/' . $product->main_image) }}" class="img-thumbnail"
+                                            width="60" alt="Product Image">
                                     @else
                                         <span class="text-muted">No image</span>
                                     @endif
@@ -78,13 +78,15 @@
                                 </td>
                                 <td>{{ $product->tags }}</td>
                                 <td class="text-end">
-                                    <a href="{{ route('admin.product.edit', $product->id) }}"
-                                        class="btn btn-sm btn-warning">
+                                    <a href="{{ route('admin.product.edit', $product->id) }}" class="btn btn-sm btn-warning">
                                         <i class="material-icons md-edit"></i>
                                     </a>
-                                    <a href="{{ route('virtual.try.on', $product->id) }}" class="btn btn-sm btn-primary">
-                                        <i class="material-icons md-camera_front"></i>
-                                    </a>
+
+                                    @if ($product->virtual_try_on_image)
+                                        <a href="{{ route('virtual.try.on', $product->slug) }}" class="btn btn-sm btn-primary">
+                                            <i class="material-icons md-camera_front"></i>
+                                        </a>
+                                    @endif
                                     <form action="{{ route('admin.product.delete', $product->id) }}" method="POST"
                                         class="d-inline"
                                         onsubmit="return confirm('Are you sure you want to delete this product?')">

@@ -125,12 +125,14 @@
                                                     @csrf
                                                 </form>
                                             </div>
-                                            <div class="product-badges product-badges-position product-badges-mrg">
-                                                <span class="hot">
-                                                    <a aria-label="" class=""
-                                                        href="{{ route('virtual.try.on', $product->id) }}">Try
-                                                        On</a></span>
-                                            </div>
+                                           @if ($product->virtual_try_on_image)
+                                                <div class="product-badges product-badges-position product-badges-mrg">
+                                                    <span class="hot">
+                                                        <a aria-label="" class=""
+                                                            href="{{ route('virtual.try.on', $product->slug) }}">Try
+                                                            On</a></span>
+                                                </div>
+                                            @endif
                                         </div>
                                         <div class="product-content-wrap">
                                             <div class="product-category">

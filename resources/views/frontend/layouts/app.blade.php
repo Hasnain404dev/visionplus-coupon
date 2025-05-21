@@ -639,27 +639,27 @@
                     <div class="col-lg-7 mb-md-3 mb-lg-0">
                         <div class="row align-items-center">
                             <div class="col flex-horizontal-center">
-                                <img class="icon-email"
+                                {{-- <img class="icon-email"
                                     src="{{ asset('frontend/assets/imgs/theme/icons/icon-email.svg') }}"
                                     alt="" />
-                                <h4 class="font-size-20 mb-0 ml-3">Update me Shayan</h4>
+                                <h4 class="font-size-20 mb-0 ml-3">Update me Shayan</h4> --}}
                             </div>
                             <div class="col my-4 my-md-0 des">
-                                <h5 class="font-size-15 ml-4 mb-0">
+                                {{-- <h5 class="font-size-15 ml-4 mb-0">
                                     shyan please make this functional<strong>
                                         but please dont remove this section</strong>
-                                </h5>
+                                </h5> --}}
                             </div>
                         </div>
                     </div>
                     <div class="col-lg-5">
                         <!-- Subscribe Form -->
                         <form class="form-subcriber d-flex wow fadeIn animated">
-                            <input type="email" class="form-control bg-white font-small"
+                            {{-- <input type="email" class="form-control bg-white font-small"
                                 placeholder="Enter your email" />
                             <button class="btn bg-dark text-white" type="submit">
                                 Subscribe
-                            </button>
+                            </button> --}}
                         </form>
                         <!-- End Subscribe Form -->
                     </div>
@@ -742,8 +742,8 @@
                                         target="_blank" class="hover-up"><img src="frontend/assets/imgs/theme/WP.jpg" alt=""></a>
                                 </div> -->
                                 <div class="selec-btns" style="display: flex; gap: 10px; flex-wrap: wrap">
-                                    <a class="select-lens" href="page-purchase-guide.html">How to Order</a>
-                                    <a class="select-lens" href="blog-category-fullwidth.html">Blog</a>
+                                    <a class="select-lens" href="{{ route('frontend.perchaseGuide') }}">How to Order</a>
+                                    <a class="select-lens" href="{{ route('frontend.blog') }}">Blog</a>
                                 </div>
                             </div>
                             <div class="col-md-4 col-lg-12 mt-md-3 mt-lg-0">
