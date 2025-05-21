@@ -133,6 +133,11 @@
                                                             On</a></span>
                                                 </div>
                                             @endif
+                                            @if ($product->discount)
+                                                <div class="product-badges product-badges-positionTwo product-badges-mrg">
+                                                    <span class="hot">{{ $product->discount }}% Off</span>
+                                                </div>
+                                            @endif
                                         </div>
                                         <div class="product-content-wrap">
                                             <div class="product-category">
@@ -143,11 +148,8 @@
                                             <h2><a
                                                     href="{{ route('frontend.productDetail', $product) }}">{{ $product->name }}</a>
                                             </h2>
-                                            {{-- <div class="rating-result" title="90%">
-                                                <span>
-                                                    <span>90%</span>
-                                                </span>
-                                            </div> --}}
+                                            {{-- <span>{{ $product->discount }}% off</span> --}}
+
                                             <div class="product-price">
                                                 <span>{{ $product->discountprice ?? $product->price }}</span>
                                                 @if ($product->discountprice)

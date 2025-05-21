@@ -204,6 +204,11 @@
                                                             On</a></span>
                                                 </div>
                                             @endif
+                                            @if ($product->discount)
+                                                <div class="product-badges product-badges-positionTwo product-badges-mrg">
+                                                    <span class="hot">{{ $product->discount }}% Off</span>
+                                                </div>
+                                            @endif
                                         </div>
                                         <div class="product-content-wrap">
                                             <div class="product-category">
@@ -215,6 +220,8 @@
                                                 <a
                                                     href="{{ route('frontend.productDetail', $product) }}">{{ $product->name }}</a>
                                             </h2>
+                                            {{-- <span>{{ $product->discount }}% off</span> --}}
+                                            
                                             <div class="product-price">
                                                 <span>{{ $product->discountprice ?? $product->price }}</span>
                                                 @if ($product->discountprice)
@@ -274,6 +281,13 @@
                                                             On</a></span>
                                                 </div>
                                             @endif
+
+                                            @if ($product->discount)
+                                                <div class="product-badges product-badges-positionTwo product-badges-mrg">
+                                                    <span class="hot">{{ $product->discount }}% Off</span>
+                                                </div>
+                                            @endif
+
                                         </div>
                                         <div class="product-content-wrap">
                                             <div class="product-category">
@@ -282,13 +296,15 @@
                                                 </a>
                                             </div>
                                             <h2>
-                                                <a
-                                                    href="{{ route('frontend.productDetail', $product) }}">{{ $product->name }}</a>
+                                                <a href="{{ route('frontend.productDetail', $product) }}">{{ $product->name }}
+                                                </a>
                                             </h2>
+                                            {{-- <span>{{ $product->discount }}% off</span> --}}
+
                                             <div class="product-price">
                                                 <span>{{ $product->discountprice ?? $product->price }}</span>
                                                 @if ($product->discountprice)
-                                                    <span class="old-price">{{ $product->price }}</span>
+                                                    <span class="old-price">{{ $product->price }} </span>
                                                 @endif
                                             </div>
                                             <div class="product-action-1 show">
@@ -343,6 +359,11 @@
                                                             On</a></span>
                                                 </div>
                                             @endif
+                                            @if ($product->discount)
+                                                <div class="product-badges product-badges-positionTwo product-badges-mrg">
+                                                    <span class="hot">{{ $product->discount }}% Off</span>
+                                                </div>
+                                            @endif
                                         </div>
                                         <div class="product-content-wrap">
                                             <div class="product-category">
@@ -354,11 +375,8 @@
                                                 <a
                                                     href="{{ route('frontend.productDetail', $product) }}">{{ $product->name }}</a>
                                             </h2>
-                                            {{-- <div class="rating-result" title="90%">
-                                                <span>
-                                                    <span>90%</span>
-                                                </span>
-                                            </div> --}}
+                                            {{-- <span>{{ $product->discount }}% off</span> --}}
+
                                             <div class="product-price">
                                                 <span>{{ $product->discountprice ?? $product->price }}</span>
                                                 @if ($product->discountprice)
@@ -524,33 +542,33 @@
                 <div class="row">
                     <div class="col-lg-6 deal-co">
                         <div class="deal wow fadeIn animated mb-md-4 mb-sm-4 mb-lg-0" style="
-                  background-image: url('frontend/assets/imgs/banner/menu-banner-7.jpg');
-                ">
+                                  background-image: url('frontend/assets/imgs/banner/menu-banner-7.jpg');
+                                ">
                             <div class="deal-bottom">
-                               
+
                                 <a href="shop-grid-right.html" class=""></a>
                             </div>
                         </div>
                     </div>
                     <div class="col-lg-6 deal-co">
                         <div class="deal wow fadeIn animated" style="
-                  background-image: url('frontend/assets/imgs/banner/menu-banner-8.jpg');
-                ">
+                                  background-image: url('frontend/assets/imgs/banner/menu-banner-8.jpg');
+                                ">
                             <!-- <div class="deal-top">
-                                                                                                        <h2 class="text-brand">Men Clothing</h2>
-                                                                                                        <h5>Shirt & Bag</h5>
-                                                                                                    </div> -->
+                                                                                                                        <h2 class="text-brand">Men Clothing</h2>
+                                                                                                                        <h5>Shirt & Bag</h5>
+                                                                                                                    </div> -->
                             <!-- <div class="deal-content">
-                                                                                                        <h6 class="product-title"><a href="shop-product-full.html">Try something new on
-                                                                                                                vacation</a></h6>
-                                                                                                        <div class="product-price"><span class="new-price">$178.00</span><span
-                                                                                                                class="old-price">$256.99</span></div>
-                                                                                                    </div> -->
+                                                                                                                        <h6 class="product-title"><a href="shop-product-full.html">Try something new on
+                                                                                                                                vacation</a></h6>
+                                                                                                                        <div class="product-price"><span class="new-price">$178.00</span><span
+                                                                                                                                class="old-price">$256.99</span></div>
+                                                                                                                    </div> -->
                             <div class="deal-bottom">
                                 <!-- <p>Hurry Up! Offer End In:</p>
-                                                                                                        <div class="deals-countdown" data-countdown="2026/03/25 00:00:00"></div> -->
+                                                                                                                        <div class="deals-countdown" data-countdown="2026/03/25 00:00:00"></div> -->
                                 <!-- <a href="shop-grid-right.html" class="btn hover-up">Shop Now <i
-                                                                                                                class="fi-rs-arrow-right"></i></a> -->
+                                                                                                                                class="fi-rs-arrow-right"></i></a> -->
                             </div>
                         </div>
                     </div>
@@ -652,7 +670,7 @@
                                                     @csrf
                                                 </form>
                                             </div>
-                                           @if ($product->virtual_try_on_image)
+                                            @if ($product->virtual_try_on_image)
                                                 <div class="product-badges product-badges-position product-badges-mrg">
                                                     <span class="hot">
                                                         <a aria-label="" class=""
@@ -660,6 +678,11 @@
                                                             On</a></span>
                                                 </div>
                                             @endif
+                                            {{-- @if ($product->discount)
+                                                <div class="product-badges product-badges-positionTwo product-badges-mrg">
+                                                    <span class="hot">{{ $product->discount }}% Off</span>
+                                                </div>
+                                            @endif --}}
                                         </div>
                                         <div class="product-content-wrap">
                                             <div class="product-category">
@@ -671,6 +694,8 @@
                                                 <a
                                                     href="{{ route('frontend.productDetail', $product) }}">{{ $product->name }}</a>
                                             </h2>
+
+                                                    <span>{{ $product->discount }} % off</span>
 
                                             <div class="product-price">
                                                 <div class="product-price">

@@ -10170,3 +10170,12 @@ span.fi-rs-apps {
 .select-lens:nth-child(2):hover::before{
   height: 100%;
 }
+
+
+
+.product-cart-wrap .product-badges.product-badges-positionTwo {
+    position: absolute;
+    right: 20px;
+    top: 19px;
+    z-index: 9;
+}

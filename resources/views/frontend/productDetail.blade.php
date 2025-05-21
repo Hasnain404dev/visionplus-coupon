@@ -168,6 +168,11 @@
                                             <a class="select-lens"
                                                 href="https://wa.me/923391339339?text=Hi%20Vision%20Plus%20Optical,%20I%20want%20to%20place%20an%20order%20for%20{{ urlencode($product->name) }}.%20Please%20assist%20me.">Order
                                                 On WhatsApp</a>
+
+                                            @if ($product->virtual_try_on_image)
+                                                <a class="select-lens" href="{{ route('virtual.try.on', $product->slug) }}">Try
+                                                    On</a>
+                                            @endif
                                         </div>
                                         <ul class="product-meta font-xs color-grey mt-50">
                                             <li class="mb-5">SKU: <a href="#">{{ $product->id }}</a></li>
