@@ -56,7 +56,7 @@ class ProductController extends Controller
             'stock' => 'nullable|string',
             'main_image' => 'nullable|image',
             'color_name' => 'array',
-            'color_name.*' => 'required|string',
+            'color_name.*' => 'nullable|string', // Changed from 'string' to 'nullable|string'
             'color_image' => 'array',
             'color_image.*' => 'required|image',
             'virtual_try_on_image' => 'nullable|image', // Added validation
@@ -115,19 +115,16 @@ class ProductController extends Controller
         ]);
 
         // Save colors if they exist
-        if ($request->has('color_name') && $request->has('color_image')) {
-            foreach ($request->color_name as $key => $colorName) {
-                if (isset($request->color_image[$key])) {
-                    $colorImage = $request->file('color_image')[$key];
-                    $colorImageName = time() . '_' . $colorImage->getClientOriginalName();
-                    $colorImage->move(public_path('uploads/products/colors'), $colorImageName);
+        if ($request->has('color_image')) {
+            foreach ($request->color_image as $key => $colorImage) {
+                $colorImageName = time() . '_' . $colorImage->getClientOriginalName();
+                $colorImage->move(public_path('uploads/products/colors'), $colorImageName);
 
-                    Color::create([
-                        'color_name' => $colorName,
-                        'image' => $colorImageName,
-                        'product_id' => $product->id,
-                    ]);
-                }
+                Color::create([
+                    'color_name' => $request->color_name[$key] ?? null, // Use null if color name not provided
+                    'image' => $colorImageName,
+                    'product_id' => $product->id,
+                ]);
             }
         }
 
@@ -148,55 +145,38 @@ class ProductController extends Controller
             'discountprice' => 'nullable|numeric|lte:price',
             'main_image' => 'nullable|image',
             'existing_color_name' => 'array',
-            'existing_color_name.*' => 'required|string',
+            'existing_color_name.*' => 'nullable|string',
             'existing_color_image' => 'array',
             'existing_color_image.*' => 'nullable|image',
             'new_color_name' => 'array',
-            'new_color_name.*' => 'required_with:new_color_image.*|string',
+            'new_color_name.*' => 'nullable|string',
             'new_color_image' => 'array',
             'new_color_image.*' => 'required_with:new_color_name.*|image',
-            'virtual_try_on_image' => 'nullable|image', // Added validation
+            'virtual_try_on_image' => 'nullable|image',
         ]);
 
         // Find the product
         $product = Product::findOrFail($id);
 
-        // Upload main image if provided
-        $mainImageName = $product->main_image;
-        if ($request->hasFile('main_image')) {
-            // Delete old image if exists
-            if ($mainImageName && file_exists(public_path('uploads/products/' . $mainImageName))) {
-                unlink(public_path('uploads/products/' . $mainImageName));
-            }
+        // Handle image uploads (main and virtual try-on)
+        $mainImageName = $this->handleImageUpload(
+            $request->file('main_image'),
+            $product->main_image,
+            'uploads/products/',
+            $request->main_image_old
+        );
 
-            $mainImage = $request->file('main_image');
-            $mainImageName = time() . '_' . $mainImage->getClientOriginalName();
-            $mainImage->move(public_path('uploads/products'), $mainImageName);
-        } elseif ($request->has('main_image_old')) {
-            $mainImageName = $request->main_image_old;
-        }
+        $virtualTryOnImageName = $this->handleImageUpload(
+            $request->file('virtual_try_on_image'),
+            $product->virtual_try_on_image,
+            'uploads/products/virtual_try_on/',
+            $request->virtual_try_on_image_old
+        );
 
-        // Handle virtual try on image
-        $virtualTryOnImageName = $product->virtual_try_on_image;
-        if ($request->hasFile('virtual_try_on_image')) {
-            // Delete old image if exists
-            if ($virtualTryOnImageName && file_exists(public_path('uploads/products/virtual_try_on/' . $virtualTryOnImageName))) {
-                unlink(public_path('uploads/products/virtual_try_on/' . $virtualTryOnImageName));
-            }
-
-            $virtualTryOnImage = $request->file('virtual_try_on_image');
-            $virtualTryOnImageName = time() . '_' . $virtualTryOnImage->getClientOriginalName();
-            $virtualTryOnImage->move(public_path('uploads/products/virtual_try_on'), $virtualTryOnImageName);
-        } elseif ($request->has('virtual_try_on_image_old')) {
-            $virtualTryOnImageName = $request->virtual_try_on_image_old;
-        }
         // Calculate discount
-        $price = $request->price;
-        $discountPrice = $request->discountprice;
         $discount = null;
-
-        if ($price && $discountPrice && $price > 0 && $discountPrice <= $price) {
-            $discount = (($price - $discountPrice) / $price) * 100;
+        if ($request->price && $request->discountprice && $request->price > 0 && $request->discountprice <= $request->price) {
+            $discount = (($request->price - $request->discountprice) / $request->price) * 100;
         }
 
         // Update slug if name changed
@@ -208,14 +188,15 @@ class ProductController extends Controller
                 $slug = $slug . '-' . ($count + 1);
             }
         }
+
         // Update product
         $product->update([
             'name' => $request->name,
             'slug' => $slug,
             'description' => $request->description,
             'longDescription' => $request->longDescription,
-            'price' => $price,
-            'discountprice' => $discountPrice,
+            'price' => $request->price,
+            'discountprice' => $request->discountprice,
             'discount' => $discount,
             'size' => $request->size,
             'color' => $request->color,
@@ -229,15 +210,41 @@ class ProductController extends Controller
             'virtual_try_on_image' => $virtualTryOnImageName,
         ]);
 
-        // Handle existing colors
+        // Handle color variations
+        $this->handleColorVariations($request, $product);
+
+        // Sync categories
+        $product->categories()->sync($request->categories ?? []);
+
+        return redirect()->route('admin.products')->with('success', 'Product updated successfully!');
+    }
+
+    protected function handleImageUpload($newImage, $currentImage, $path, $oldImage = null)
+    {
+        if ($newImage) {
+            // Delete old image if exists
+            if ($currentImage && file_exists(public_path($path . $currentImage))) {
+                unlink(public_path($path . $currentImage));
+            }
+
+            $imageName = time() . '_' . $newImage->getClientOriginalName();
+            $newImage->move(public_path($path), $imageName);
+            return $imageName;
+        }
+        return $oldImage ?? $currentImage;
+    }
+
+    protected function handleColorVariations($request, $product)
+    {
+        // Update existing colors (name and/or image)
         if ($request->has('existing_color_name')) {
             foreach ($request->existing_color_name as $colorId => $colorName) {
                 $color = Color::find($colorId);
                 if ($color) {
-                    $colorData = ['color_name' => $colorName];
+                    $updateData = ['color_name' => $colorName];
 
-                    // Update color image if provided
-                    if (isset($request->existing_color_image[$colorId]) && $request->file('existing_color_image')[$colorId]) {
+                    // Handle image update if provided
+                    if (isset($request->existing_color_image[$colorId])) {
                         // Delete old image if exists
                         if ($color->image && file_exists(public_path('uploads/products/colors/' . $color->image))) {
                             unlink(public_path('uploads/products/colors/' . $color->image));
@@ -246,12 +253,10 @@ class ProductController extends Controller
                         $colorImage = $request->file('existing_color_image')[$colorId];
                         $colorImageName = time() . '_' . $colorImage->getClientOriginalName();
                         $colorImage->move(public_path('uploads/products/colors'), $colorImageName);
-                        $colorData['image'] = $colorImageName;
-                    } elseif (isset($request->existing_color_image_old[$colorId])) {
-                        $colorData['image'] = $request->existing_color_image_old[$colorId];
+                        $updateData['image'] = $colorImageName;
                     }
 
-                    $color->update($colorData);
+                    $color->update($updateData);
                 }
             }
         }
@@ -286,15 +291,6 @@ class ProductController extends Controller
                 }
             }
         }
-
-        // Sync categories
-        if ($request->has('categories')) {
-            $product->categories()->sync($request->categories);
-        } else {
-            $product->categories()->detach();
-        }
-
-        return redirect()->route('admin.products')->with('success', 'Product updated successfully!');
     }
 
     public function deleteProduct($id)
@@ -321,5 +317,31 @@ class ProductController extends Controller
         $product->delete();
 
         return redirect()->route('admin.products')->with('success', 'Product deleted successfully!');
+    }
+
+    protected function getColorValue($colorName)
+    {
+        $colorMap = [
+            'red' => '#ff0000',
+            'black' => '#000000',
+            'white' => '#ffffff',
+            'matte black' => '#28282B',
+            'gold' => '#FFD700',
+            'silver' => '#C0C0C0',
+            'transparent' => 'rgba(255,255,255,0.5)',
+            'mahroon' => '#800000',
+            'brown' => '#964B00',
+            'tortoise' => '#997950',
+            'blue' => '#0000ff',
+            'purple' => '#800080',
+            'gray' => '#808080',
+            'green' => '#008000',
+            'pink' => '#FFC0CB',
+            'skin' => '#E8BEAC',
+            'orange' => '#FFA500',
+            'yellow' => '#FFFF00',
+        ];
+
+        return $colorMap[strtolower($colorName)] ?? '#cccccc'; // default to gray if not found
     }
 }

@@ -7,6 +7,7 @@ use App\Models\Slider;
 use App\Models\Product;
 use App\Models\Category;
 use App\Models\Blog;
+use App\Models\Color;
 
 use App\Models\ContactUs;
 use App\Mail\ContactUsMessage;
@@ -148,6 +149,7 @@ class FrontendController extends BaseFrontendController
         // Load the product with its relationships
         $product->load(['categories', 'colors']);
 
+
         // Get related products from the same categories
         $relatedProducts = Product::whereHas('categories', function ($query) use ($product) {
             $query->whereIn('categories.id', $product->categories->pluck('id'));
@@ -179,26 +181,31 @@ class FrontendController extends BaseFrontendController
 
     public function search(Request $request)
     {
-        $query = $request->input('query');
-        $categoryId = $request->input('category');
+        $query = Product::query()->with('categories');
 
-        $products = Product::query()
-            ->with('categories') // eager load categories
-            ->where('name', 'LIKE', "%{$query}%")
-            ->where('status', 1);
+        // Search by product name
+        if ($request->filled('query')) {
+            $query->where('name', 'like', '%' . $request->input('query') . '%');
+        }
 
-        if ($categoryId) {
-            $products->whereHas('categories', function ($q) use ($categoryId) {
-                $q->where('categories.id', $categoryId);
+        // Filter by category - FIXED: Specify categories.id
+        if ($request->filled('category')) {
+            $query->whereHas('categories', function ($q) use ($request) {
+                $q->where('categories.id', $request->input('category'));
             });
         }
 
-        // For AJAX requests (dropdown results)
+        $products = $query->paginate(12);
 
-        $results = $products->limit(10)->get();
-        return view('frontend.partials.search_results', compact('results'))->render();
+        return view('frontend.index', [
+            'products' => $products,
+            // Include other data needed for the index page
+            'sliders' => Slider::active()->ordered()->get(),
+            'featuredProducts' => Product::with('categories')->featured()->get(),
+            'popularProducts' => Product::with('categories')->popular()->get(),
+            'newProducts' => Product::with('categories')->new()->get(),
+        ]);
     }
-
     public function orderComplete()
     {
         return view('frontend.orderComplete');

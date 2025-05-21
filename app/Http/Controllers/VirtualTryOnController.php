@@ -4,8 +4,19 @@ namespace App\Http\Controllers;
 
 use App\Models\Product;
 use Illuminate\Http\Request;
+use App\Models\Category;
+use Illuminate\Support\Facades\View;
 
-class VirtualTryOnController extends Controller
+class BaseFrontendController extends Controller
+{
+    public function __construct()
+    {
+        $categories = Category::with('children')->whereNull('parent_id')->get();
+        View::share('categories', $categories);
+    }
+}
+
+class VirtualTryOnController extends BaseFrontendController
 {
     public function index(Product $product)
     {

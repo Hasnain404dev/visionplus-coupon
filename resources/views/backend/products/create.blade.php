@@ -23,14 +23,16 @@
                         <div class="card-body">
                             <div class="mb-4">
                                 <label for="name" class="form-label">Product Name</label>
-                                <input type="text" name="name" id="productName" class="form-control" placeholder="Type here" required>
+                                <input type="text" name="name" id="productName" class="form-control" placeholder="Type here"
+                                    required>
                                 @error('name')
                                     <div class="text-danger">{{ $message }}</div>
                                 @enderror
                             </div>
                             <div class="mb-4">
                                 <label for="slug" class="form-label">Product Slug</label>
-                                <input type="text" name="slug" id="productSlug" class="form-control" placeholder="Will be auto-generated" required>
+                                <input type="text" name="slug" id="productSlug" class="form-control"
+                                    placeholder="Will be auto-generated" required>
                                 <small class="text-muted">Leave blank to auto-generate from product name</small>
                                 @error('slug')
                                     <div class="text-danger">{{ $message }}</div>
@@ -38,17 +40,19 @@
                             </div>
                             <div class="mb-4">
                                 <label class="form-label">Product Description</label>
-                                <textarea name="description" class="form-control" rows="4" placeholder="Short description for product listing"></textarea>
+                                <textarea name="description" class="form-control" rows="4"
+                                    placeholder="Short description for product listing"></textarea>
                             </div>
                             <div class="mb-4">
                                 <label class="form-label">Product Long Description</label>
-                                <textarea name="longDescription" class="form-control" rows="4" placeholder="Detailed description for product page"></textarea>
+                                <textarea name="longDescription" class="form-control" rows="4"
+                                    placeholder="Detailed description for product page"></textarea>
                             </div>
                             <div class="row">
                                 <div class="col-lg-6 mb-4">
                                     <label class="form-label">Product Price</label>
-                                    <input type="number" name="price" class="form-control" id="productPrice"
-                                        step="0.01" min="0" required>
+                                    <input type="number" name="price" class="form-control" id="productPrice" step="0.01"
+                                        min="0" required>
                                 </div>
 
                                 <div class="col-lg-6 mb-4">
@@ -68,7 +72,8 @@
                                 </div>
                                 <div class="col-lg-6 mb-4">
                                     <label class="form-label">Product Material</label>
-                                    <input type="text" name="material" class="form-control" placeholder="e.g., Acetate, Metal">
+                                    <input type="text" name="material" class="form-control"
+                                        placeholder="e.g., Acetate, Metal">
                                 </div>
                                 <div class="col-lg-6 mb-4">
                                     <label class="form-label">Product Shape</label>
@@ -76,7 +81,8 @@
                                 </div>
                                 <div class="col-lg-6 mb-4">
                                     <label class="form-label">Product Rim</label>
-                                    <input type="text" name="rim" class="form-control" placeholder="e.g., Full Rim, Half Rim">
+                                    <input type="text" name="rim" class="form-control"
+                                        placeholder="e.g., Full Rim, Half Rim">
                                 </div>
                                 <div class="col-lg-6 mb-4">
                                     <label class="form-label">Product Color</label>
@@ -130,7 +136,8 @@
                             </div>
                             <div class="mb-4">
                                 <label class="form-label">Tags</label>
-                                <input type="text" name="tags" class="form-control" placeholder="Comma separated (eyeglasses, sunglasses)">
+                                <input type="text" name="tags" class="form-control"
+                                    placeholder="Comma separated (eyeglasses, sunglasses)">
                             </div>
                         </div>
                     </div>
@@ -162,7 +169,8 @@
                         <div class="card-body">
                             <div class="mb-3">
                                 <label class="form-label">3D/AR Image</label>
-                                <input type="file" name="virtual_try_on_image" id="virtualTryOnImage" class="form-control" accept="image/*">
+                                <input type="file" name="virtual_try_on_image" id="virtualTryOnImage" class="form-control"
+                                    accept="image/*">
                                 <small class="text-muted">Image optimized for virtual try-on feature</small>
                                 <div class="mt-2">
                                     <img id="virtualTryOnPreview" src="#" alt="Virtual Try-On Preview"
@@ -182,8 +190,8 @@
                         <div class="card-body">
                             <div class="mb-3">
                                 <label class="form-label">Stock Quantity</label>
-                                <input type="number" name="stock" class="form-control"
-                                       placeholder="Available quantity" min="0">
+                                <input type="number" name="stock" class="form-control" placeholder="Available quantity"
+                                    min="0">
                             </div>
                         </div>
                     </div>
@@ -194,7 +202,7 @@
 
     <script>
         // Auto-generate slug from product name
-        document.getElementById('productName').addEventListener('input', function() {
+        document.getElementById('productName').addEventListener('input', function () {
             const nameInput = this;
             const slugInput = document.getElementById('productSlug');
 
@@ -215,13 +223,13 @@
         }
 
         // Preview Main Image
-        document.getElementById("mainImage").addEventListener("change", function(event) {
+        document.getElementById("mainImage").addEventListener("change", function (event) {
             const input = event.target;
             const preview = document.getElementById("mainImagePreview");
 
             if (input.files && input.files[0]) {
                 const reader = new FileReader();
-                reader.onload = function(e) {
+                reader.onload = function (e) {
                     preview.src = e.target.result;
                     preview.style.display = "block";
                 };
@@ -230,13 +238,13 @@
         });
 
         // Preview Virtual Try-On Image
-        document.getElementById("virtualTryOnImage").addEventListener("change", function(event) {
+        document.getElementById("virtualTryOnImage").addEventListener("change", function (event) {
             const input = event.target;
             const preview = document.getElementById("virtualTryOnPreview");
 
             if (input.files && input.files[0]) {
                 const reader = new FileReader();
-                reader.onload = function(e) {
+                reader.onload = function (e) {
                     preview.src = e.target.result;
                     preview.style.display = "block";
                 };
@@ -262,49 +270,79 @@
         document.getElementById('discountPrice').addEventListener('input', calculateDiscount);
     </script>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const colorInputsContainer = document.getElementById('colorInputs');
-            const addColorButton = document.getElementById('addColor');
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const colorInputsContainer = document.getElementById('colorInputs');
+        const addColorButton = document.getElementById('addColor');
+        
+        // Predefined color options
+        const colorOptions = [
+            'Black', 'WHITE', 'MATTE BLACK', 'GOLD', 'SILVER', 
+            'Transparent', 'Mahroon', 'Brown', 'Tortoise', 'Blue', 
+            'PURPLE', 'gray', 'GREEN', 'PINK', 'SKIN', 
+            'RED', 'ORANGE', 'YELLOW'
+        ];
 
-            // Add first color field by default
-            addColorField();
+        // Add first color field by default
+        addColorField();
 
-            addColorButton.addEventListener('click', addColorField);
+        addColorButton.addEventListener('click', addColorField);
 
-            function addColorField() {
-                const colorFieldId = Date.now(); // Unique ID for each field set
+        function addColorField() {
+            const colorFieldId = Date.now(); // Unique ID for each field set
 
-                const colorField = document.createElement('div');
-                colorField.className = 'color-field-group mb-3 p-3 border rounded';
-                colorField.innerHTML = `
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label class="form-label">Color Name</label>
-                                <input type="text" name="color_name[]" class="form-control"
-                                       placeholder="Color name (e.g., Black, Tortoise)" required>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label class="form-label">Color Image</label>
-                                <input type="file" name="color_image[]" class="form-control" required>
-                            </div>
+            const colorField = document.createElement('div');
+            colorField.className = 'color-field-group mb-3 p-3 border rounded';
+            colorField.innerHTML = `
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">Color Name</label>
+                            <select name="color_name[]" class="form-select color-select" data-id="${colorFieldId}">
+                                <option value="">Select a color or type custom</option>
+                                ${colorOptions.map(color => `<option value="${color}">${color}</option>`).join('')}
+                                <option value="custom">Custom Color...</option>
+                            </select>
+                            <input type="text" name="custom_color_name[]" 
+                                   class="form-control mt-2 custom-color-input" 
+                                   placeholder="Enter custom color" 
+                                   id="custom-color-${colorFieldId}"
+                                   style="display: none;">
                         </div>
                     </div>
-                    <button type="button" class="btn btn-danger btn-sm remove-color mt-2">
-                        <i class="fas fa-trash me-1"></i> Remove
-                    </button>
-                `;
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">Color Image</label>
+                            <input type="file" name="color_image[]" class="form-control" required>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-danger btn-sm remove-color mt-2">
+                    <i class="fas fa-trash me-1"></i> Remove
+                </button>
+            `;
 
-                colorInputsContainer.appendChild(colorField);
+            colorInputsContainer.appendChild(colorField);
 
-                // Add event listener for remove button
-                colorField.querySelector('.remove-color').addEventListener('click', function() {
-                    colorInputsContainer.removeChild(colorField);
-                });
-            }
-        });
-    </script>
+            // Add event listener for remove button
+            colorField.querySelector('.remove-color').addEventListener('click', function() {
+                colorInputsContainer.removeChild(colorField);
+            });
+
+            // Add event listener for color select change
+            const selectElement = colorField.querySelector('.color-select');
+            selectElement.addEventListener('change', function() {
+                const customInput = colorField.querySelector('.custom-color-input');
+                if (this.value === 'custom') {
+                    customInput.style.display = 'block';
+                    customInput.required = true;
+                } else {
+                    customInput.style.display = 'none';
+                    customInput.required = false;
+                    customInput.value = '';
+                }
+            });
+        }
+    });
+</script>
 @endsection

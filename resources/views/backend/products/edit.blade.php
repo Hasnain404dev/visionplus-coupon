@@ -97,7 +97,7 @@
                     </div> <!-- card end// -->
 
                     <!-- Color Variations Section -->
-                    <div class="card mb-4">
+                   <div class="card mb-4">
                         <div class="card-header">
                             <h4>Color Variations</h4>
                         </div>
@@ -109,8 +109,41 @@
                                         <div class="col-md-6">
                                             <div class="form-group">
                                                 <label class="form-label">Color Name</label>
-                                                <input type="text" name="existing_color_name[{{ $color->id }}]" class="form-control"
-                                                    value="{{ old("existing_color_name.$color->id", $color->color_name) }}" required>
+                                                <select name="existing_color_name[{{ $color->id }}]" class="form-select color-select" data-id="{{ $color->id }}">
+                                                    <option value="">Select a color or type custom</option>
+                                                    @foreach([
+                                                        'Black', 'WHITE', 'MATTE BLACK', 'GOLD', 'SILVER', 
+                                                        'Transparent', 'Mahroon', 'Brown', 'Tortoise', 'Blue', 
+                                                        'PURPLE', 'gray', 'GREEN', 'PINK', 'SKIN', 
+                                                        'RED', 'ORANGE', 'YELLOW'
+                                                    ] as $colorOption)
+                                                        <option value="{{ $colorOption }}" {{ old("existing_color_name.$color->id", $color->color_name) == $colorOption ? 'selected' : '' }}>
+                                                            {{ $colorOption }}
+                                                        </option>
+                                                    @endforeach
+                                                    <option value="custom" {{ !in_array($color->color_name, [
+                                                        'Black', 'WHITE', 'MATTE BLACK', 'GOLD', 'SILVER', 
+                                                        'Transparent', 'Mahroon', 'Brown', 'Tortoise', 'Blue', 
+                                                        'PURPLE', 'gray', 'GREEN', 'PINK', 'SKIN', 
+                                                        'RED', 'ORANGE', 'YELLOW'
+                                                    ]) ? 'selected' : '' }}>Custom Color...</option>
+                                                </select>
+                                                <input type="text" name="existing_custom_color_name[{{ $color->id }}]" 
+                                                    class="form-control mt-2 custom-color-input" 
+                                                    placeholder="Enter custom color" 
+                                                    id="custom-color-{{ $color->id }}"
+                                                    value="{{ !in_array($color->color_name, [
+                                                        'Black', 'WHITE', 'MATTE BLACK', 'GOLD', 'SILVER', 
+                                                        'Transparent', 'Mahroon', 'Brown', 'Tortoise', 'Blue', 
+                                                        'PURPLE', 'gray', 'GREEN', 'PINK', 'SKIN', 
+                                                        'RED', 'ORANGE', 'YELLOW'
+                                                    ]) ? old("existing_color_name.$color->id", $color->color_name) : '' }}"
+                                                    style="{{ in_array($color->color_name, [
+                                                        'Black', 'WHITE', 'MATTE BLACK', 'GOLD', 'SILVER', 
+                                                        'Transparent', 'Mahroon', 'Brown', 'Tortoise', 'Blue', 
+                                                        'PURPLE', 'gray', 'GREEN', 'PINK', 'SKIN', 
+                                                        'RED', 'ORANGE', 'YELLOW'
+                                                    ]) ? 'display: none;' : '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
@@ -122,7 +155,7 @@
                                                         <img src="{{ asset('uploads/products/colors/' . $color->image) }}"
                                                             alt="{{ $color->color_name }}" style="max-width: 100px;">
                                                         <input type="hidden" name="existing_color_image_old[{{ $color->id }}]"
-                                                               value="{{ $color->image }}">
+                                                            value="{{ $color->image }}">
                                                     </div>
                                                 @endif
                                             </div>
@@ -320,63 +353,108 @@
         document.getElementById('productPrice').addEventListener('input', calculateDiscount);
         document.getElementById('discountPrice').addEventListener('input', calculateDiscount);
 
-        // Dynamic color fields
-        document.addEventListener('DOMContentLoaded', function() {
-            const colorInputsContainer = document.getElementById('colorInputs');
-            const addColorButton = document.getElementById('addColor');
+       document.addEventListener('DOMContentLoaded', function() {
+        const colorInputsContainer = document.getElementById('colorInputs');
+        const addColorButton = document.getElementById('addColor');
+        
+        // Predefined color options
+        const colorOptions = [
+            'Black', 'WHITE', 'MATTE BLACK', 'GOLD', 'SILVER', 
+            'Transparent', 'Mahroon', 'Brown', 'Tortoise', 'Blue', 
+            'PURPLE', 'gray', 'GREEN', 'PINK', 'SKIN', 
+            'RED', 'ORANGE', 'YELLOW'
+        ];
 
-            // Add new color field
-            addColorButton.addEventListener('click', function() {
-                const colorFieldId = Date.now();
-
-                const colorField = document.createElement('div');
-                colorField.className = 'color-field-group mb-3 p-3 border rounded';
-                colorField.innerHTML = `
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label class="form-label">Color Name</label>
-                                <input type="text" name="new_color_name[]" class="form-control"
-                                    placeholder="Enter color name (Red, Green)" required>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label class="form-label">Color Image</label>
-                                <input type="file" name="new_color_image[]" class="form-control" required>
-                            </div>
-                        </div>
-                    </div>
-                    <button type="button" class="btn btn-danger btn-sm remove-color mt-2">
-                        <i class="fas fa-trash me-1"></i> Remove
-                    </button>
-                `;
-
-                colorInputsContainer.appendChild(colorField);
-
-                // Add event listener for remove button
-                colorField.querySelector('.remove-color').addEventListener('click', function() {
-                    colorInputsContainer.removeChild(colorField);
-                });
-            });
-
-            // Remove existing color fields
-            document.querySelectorAll('.remove-color[data-color-id]').forEach(button => {
-                button.addEventListener('click', function() {
-                    const colorId = this.getAttribute('data-color-id');
-                    const colorField = this.closest('.color-field-group');
-
-                    // Add a hidden input to mark this color for deletion
-                    const deleteInput = document.createElement('input');
-                    deleteInput.type = 'hidden';
-                    deleteInput.name = 'deleted_color_ids[]';
-                    deleteInput.value = colorId;
-                    colorInputsContainer.appendChild(deleteInput);
-
-                    // Remove the color field
-                    colorInputsContainer.removeChild(colorField);
-                });
+        // Handle existing color select changes
+        document.querySelectorAll('.color-select').forEach(select => {
+            select.addEventListener('change', function() {
+                const colorId = this.getAttribute('data-id');
+                const customInput = document.getElementById(`custom-color-${colorId}`);
+                if (this.value === 'custom') {
+                    customInput.style.display = 'block';
+                    customInput.required = true;
+                } else {
+                    customInput.style.display = 'none';
+                    customInput.required = false;
+                    customInput.value = '';
+                }
             });
         });
+
+        // Add new color field
+        addColorButton.addEventListener('click', function() {
+            const colorFieldId = Date.now();
+
+            const colorField = document.createElement('div');
+            colorField.className = 'color-field-group mb-3 p-3 border rounded';
+            colorField.innerHTML = `
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">Color Name</label>
+                            <select name="new_color_name[]" class="form-select new-color-select" data-id="${colorFieldId}">
+                                <option value="">Select a color or type custom</option>
+                                ${colorOptions.map(color => `<option value="${color}">${color}</option>`).join('')}
+                                <option value="custom">Custom Color...</option>
+                            </select>
+                            <input type="text" name="new_custom_color_name[]" 
+                                   class="form-control mt-2 new-custom-color-input" 
+                                   placeholder="Enter custom color" 
+                                   id="new-custom-color-${colorFieldId}"
+                                   style="display: none;">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">Color Image</label>
+                            <input type="file" name="new_color_image[]" class="form-control" required>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-danger btn-sm remove-color mt-2">
+                    <i class="fas fa-trash me-1"></i> Remove
+                </button>
+            `;
+
+            colorInputsContainer.appendChild(colorField);
+
+            // Add event listener for remove button
+            colorField.querySelector('.remove-color').addEventListener('click', function() {
+                colorInputsContainer.removeChild(colorField);
+            });
+
+            // Add event listener for color select change
+            const selectElement = colorField.querySelector('.new-color-select');
+            selectElement.addEventListener('change', function() {
+                const customInput = colorField.querySelector('.new-custom-color-input');
+                if (this.value === 'custom') {
+                    customInput.style.display = 'block';
+                    customInput.required = true;
+                } else {
+                    customInput.style.display = 'none';
+                    customInput.required = false;
+                    customInput.value = '';
+                }
+            });
+        });
+
+        // Remove existing color fields
+        document.querySelectorAll('.remove-color[data-color-id]').forEach(button => {
+            button.addEventListener('click', function() {
+                const colorId = this.getAttribute('data-color-id');
+                const colorField = this.closest('.color-field-group');
+
+                // Add a hidden input to mark this color for deletion
+                const deleteInput = document.createElement('input');
+                deleteInput.type = 'hidden';
+                deleteInput.name = 'deleted_color_ids[]';
+                deleteInput.value = colorId;
+                colorInputsContainer.appendChild(deleteInput);
+
+                // Remove the color field
+                colorInputsContainer.removeChild(colorField);
+            });
+        });
+    });
     </script>
 @endsection
