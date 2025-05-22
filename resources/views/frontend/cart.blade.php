@@ -15,7 +15,7 @@
             <div class="row">
                 <div class="col-12">
                     <div class="table-responsive">
-                        <table class="table shopping-summery text-center clean">
+                        <table class="table shopping-summery text-center">
                             <thead>
                                 <tr class="main-heading">
                                     <th scope="col">Image</th>

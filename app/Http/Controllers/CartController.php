@@ -10,8 +10,18 @@ use App\Models\Wishlist;
 use App\Models\Prescription;
 use App\Models\Cart;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\View;
 
-class CartController extends Controller
+
+class BaseFrontendController extends Controller
+{
+    public function __construct()
+    {
+        $categories = Category::with('children')->whereNull('parent_id')->get();
+        View::share('categories', $categories);
+    }
+}
+class CartController extends BaseFrontendController
 {
     /**
      * Get the current cart identifier (user_id or session_id)
