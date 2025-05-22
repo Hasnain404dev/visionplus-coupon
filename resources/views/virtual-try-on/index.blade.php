@@ -5,16 +5,17 @@
         <div class="row justify-content-center">
             <div class="col-md-10">
                 <div class="card">
-                    <div class="card-header">
-                        <h3>Virtual Try-On: {{ $product->name }}</h3>
-                        <div class="product-meta">
-                            <a href="{{ route('frontend.productDetail', $product->slug) }}" class="btn btn-sm btn-outline-secondary">
-                                ← Back to Product Details
-                            </a>
-                        </div>
+                    <div class="d-flex justify-content-between mt-4">
+                    <h3>{{ $product->name }}</h3>
+                    <div class="product-meta">
+                        <a href="{{ route('frontend.productDetail', $product->slug) }}"
+                            class="btn btn-sm btn-outline-secondary">
+                            ← Back to Product Details
+                        </a>
+                    </div>
                     </div>
                     <div class="card-body">
-                        <div class="try-on-container position-relative mx-auto" style="width: 640px; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.1);">
+                        <div class="try-on-container position-relative mx-auto  virtualTryOnSection">
                             <video id="video" width="640" height="480" autoplay playsinline
                                 style="transform: scaleX(-1); display: block;"></video>
                             <canvas id="canvas" width="640" height="480"
@@ -26,20 +27,20 @@
                             <div class="row">
                                 <div class="col-md-4">
                                     <label class="form-label">Frame Width</label>
-                                    <input type="range" class="form-range" id="widthControl" min="0.5" max="1.5"
-                                        step="0.01" value="1.0">
-                                    <span id="widthValue">100%</span> of face width
+                                    <input type="range" class="form-range" id="widthControl" min="0.5" max="1.5" step="0.01"
+                                        value="1.10">
+                                    <span id="widthValue">110%</span> of face width
                                 </div>
                                 <div class="col-md-4">
                                     <label class="form-label">Frame Height</label>
-                                    <input type="range" class="form-range" id="heightControl" min="0.5"
-                                        max="1.2" step="0.01" value="0.82">
-                                    <span id="heightValue">82%</span> of face height
+                                    <input type="range" class="form-range" id="heightControl" min="0.5" max="1.2"
+                                        step="0.01" value="0.60">
+                                    <span id="heightValue">60%</span> of face height
                                 </div>
                                 <div class="col-md-4">
                                     <label class="form-label">Vertical Position</label>
-                                    <input type="range" class="form-range" id="positionControl" min="0.05"
-                                        max="0.3" step="0.01" value="0.10">
+                                    <input type="range" class="form-range" id="positionControl" min="0.05" max="0.3"
+                                        step="0.01" value="0.10">
                                     <span id="positionValue">10%</span> adjustment
                                 </div>
                             </div>
@@ -64,10 +65,10 @@
     <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.11.0/dist/tf.min.js"></script>
     <script
         src="https://cdn.jsdelivr.net/npm/@tensorflow-models/face-landmarks-detection@0.0.1/dist/face-landmarks-detection.js">
-    </script>
+        </script>
 
     <script>
-        document.addEventListener('DOMContentLoaded', async function() {
+        document.addEventListener('DOMContentLoaded', async function () {
             const video = document.getElementById('video');
             const canvas = document.getElementById('canvas');
             const ctx = canvas.getContext('2d');
@@ -83,16 +84,16 @@
             const glasses = new Image();
 
             // Configuration with your requested defaults
-            let widthPercent = 1.0;
-            let heightPercent = 0.82;
+            let widthPercent = 1.10;
+            let heightPercent = 0.60;
             let verticalOffset = 0.10;
 
             // Load glasses image first
-            glasses.onload = function() {
+            glasses.onload = function () {
                 console.log('Glasses image loaded successfully');
             };
 
-            glasses.onerror = function() {
+            glasses.onerror = function () {
                 showError('Failed to load glasses image. Please check the image exists at: ' + glassesSrc);
                 console.error('Error loading glasses image');
                 loadingMessage.style.display = 'none';
@@ -101,17 +102,17 @@
             glasses.crossOrigin = "Anonymous";
 
             // Setup control event listeners
-            document.getElementById('widthControl').addEventListener('input', function(e) {
+            document.getElementById('widthControl').addEventListener('input', function (e) {
                 widthPercent = parseFloat(e.target.value);
                 document.getElementById('widthValue').textContent = Math.round(widthPercent * 100) + '%';
             });
 
-            document.getElementById('heightControl').addEventListener('input', function(e) {
+            document.getElementById('heightControl').addEventListener('input', function (e) {
                 heightPercent = parseFloat(e.target.value);
                 document.getElementById('heightValue').textContent = Math.round(heightPercent * 100) + '%';
             });
 
-            document.getElementById('positionControl').addEventListener('input', function(e) {
+            document.getElementById('positionControl').addEventListener('input', function (e) {
                 verticalOffset = parseFloat(e.target.value);
                 document.getElementById('positionValue').textContent = Math.round(verticalOffset * 100) + '%';
             });
@@ -152,8 +153,8 @@
                     await tf.ready();
                     model = await faceLandmarksDetection.load(
                         faceLandmarksDetection.SupportedPackages.mediapipeFacemesh, {
-                            maxFaces: 1
-                        }
+                        maxFaces: 1
+                    }
                     );
                     console.log('Face detection model loaded');
                     return model;
