@@ -25,186 +25,7 @@
         integrity="sha256-2Pmvv0kuTBOenSvLm6bvfBSSHrUJ+3A7x6P5Ebd07/g=" crossorigin="anonymous"></script>
 
 
-    <style>
-        /* Search Dropdown Container */
-        .search-results-dropdown {
-            position: absolute;
-            width: 43%;
-            overflow-y: auto;
-            background: #fff;
-            border: 1px solid #e0e0e0;
-            border-radius: 0 0 8px 8px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            z-index: 1000;
-            display: none;
-        }
 
-        /* Search Result Item */
-        .search-result-item {
-            display: flex;
-            padding: 12px;
-            border-bottom: 1px solid #f5f5f5;
-            text-decoration: none;
-            color: #333;
-            transition: background-color 0.2s;
-        }
-
-        .search-result-item:hover {
-            background-color: #f9f9f9;
-        }
-
-        /* Product Image */
-        .product-image-wrapper {
-            width: 60px;
-            height: 60px;
-            margin-right: 12px;
-            flex-shrink: 0;
-        }
-
-        .product-thumbnail {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 4px;
-            border: 1px solid #eee;
-        }
-
-        .no-image-placeholder {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #f7f7f7;
-            color: #ccc;
-            border-radius: 4px;
-            font-size: 20px;
-        }
-
-        /* Product Info */
-        .product-info-wrapper {
-            flex-grow: 1;
-            overflow: hidden;
-        }
-
-        .product-title {
-            margin: 0 0 4px 0;
-            font-size: 14px;
-            font-weight: 600;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        /* Categories */
-        .product-categories {
-            margin-bottom: 6px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 4px;
-        }
-
-        .category-badge {
-            display: inline-block;
-            padding: 2px 6px;
-            background: #f0f0f0;
-            color: #666;
-            font-size: 11px;
-            border-radius: 3px;
-            line-height: 1.3;
-        }
-
-        .category-more {
-            font-size: 11px;
-            color: #999;
-            line-height: 1.3;
-            align-self: center;
-        }
-
-        /* Price */
-        .product-price {
-            font-size: 14px;
-        }
-
-        .current-price {
-            font-weight: 600;
-            color: #e53935;
-        }
-
-        .original-price {
-            text-decoration: line-through;
-            color: #999;
-            font-size: 12px;
-            margin-left: 5px;
-        }
-
-        /* View All Link */
-        .view-all-results {
-            padding: 10px;
-            text-align: center;
-            background: #f9f9f9;
-        }
-
-        .view-all-results a {
-            color: #1976d2;
-            font-size: 13px;
-            font-weight: 500;
-            text-decoration: none;
-        }
-
-        .view-all-results a:hover {
-            text-decoration: underline;
-        }
-
-        /* No Results */
-        .no-results-found {
-            padding: 20px;
-            text-align: center;
-            color: #666;
-        }
-
-        .no-results-found i {
-            font-size: 24px;
-            color: #bbb;
-            margin-bottom: 8px;
-        }
-
-        .no-results-found p {
-            margin: 0 0 4px 0;
-            font-size: 14px;
-        }
-
-        .no-results-found small {
-            color: #999;
-            font-size: 12px;
-        }
-
-        /* Loading State */
-        .search-loading {
-            padding: 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #666;
-        }
-
-        .search-loading .spinner-border {
-            margin-right: 8px;
-        }
-
-        /* Error State */
-        .search-error {
-            padding: 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #d32f2f;
-        }
-
-        .search-error i {
-            margin-right: 8px;
-        }
-    </style>
 </head>
 
 <body>
@@ -1263,9 +1084,89 @@
         });
     </script>
 
-
-
     @stack('scripts')
+
+    <!-- Search Functionality -->
+    <script>
+        $(document).ready(function() {
+            let searchTimeout;
+            const searchInput = $('#search-input');
+            const searchDropdown = $('#search-results-dropdown');
+            const searchForm = searchInput.closest('form');
+
+            // Handle search input
+            searchInput.on('input', function() {
+                const query = $(this).val().trim();
+                const category = $('select[name="category"]').val();
+                
+                // Clear previous timeout
+                clearTimeout(searchTimeout);
+                
+                // Hide dropdown if query is empty
+                if (!query) {
+                    searchDropdown.hide();
+                    return;
+                }
+
+                // Set new timeout to prevent too many requests
+                searchTimeout = setTimeout(() => {
+                    // Show loading state
+                    searchDropdown.html('<div class="search-loading"><div class="spinner-border spinner-border-sm" role="status"></div> Searching...</div>').show();
+
+                    // Make AJAX request
+                    $.ajax({
+                        url: searchForm.attr('action'),
+                        method: 'GET',
+                        data: {
+                            query: query,
+                            category: category,
+                            _token: '{{ csrf_token() }}'
+                        },
+                        success: function(response) {
+                            if (response.html) {
+                                searchDropdown.html(response.html);
+                                searchDropdown.show();
+                            } else {
+                                searchDropdown.html('<div class="search-error">No results found</div>').show();
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            console.error('Search error:', {xhr, status, error}); // Debug log
+                            let errorMessage = 'Error performing search';
+                            
+                            // Try to get more specific error message
+                            if (xhr.responseJSON && xhr.responseJSON.message) {
+                                errorMessage = xhr.responseJSON.message;
+                            } else if (xhr.status === 404) {
+                                errorMessage = 'Search endpoint not found';
+                            } else if (xhr.status === 500) {
+                                errorMessage = 'Server error occurred';
+                            }
+                            
+                            searchDropdown.html(`<div class="search-error"><i class="fi-rs-cross-circle"></i> ${errorMessage}</div>`).show();
+                        }
+                    });
+                }, 300); // 300ms delay
+            });
+
+            // Close dropdown when clicking outside
+            $(document).on('click', function(e) {
+                if (!$(e.target).closest('.search-style-2').length) {
+                    searchDropdown.hide();
+                }
+            });
+
+            // Handle category change
+            $('select[name="category"]').on('change', function() {
+                if (searchInput.val().trim()) {
+                    searchInput.trigger('input');
+                }
+            });
+
+            // Debug: Log the search form action URL
+            console.log('Search form action:', searchForm.attr('action'));
+        });
+    </script>
 </body>
 
 </html>

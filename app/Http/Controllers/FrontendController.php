@@ -182,21 +182,65 @@ class FrontendController extends BaseFrontendController
 
     public function search(Request $request)
     {
-        $query = $request->query('query');
-        $category = $request->query('category');
+        try {
+            $query = $request->query('query');
+            $categoryId = $request->query('category');
 
-        $products = Product::query()
-            ->when($query, fn($q) => $q->where('name', 'like', "%{$query}%"))
-            ->when($category, fn($q) => $q->where('category_id', $category))
-            ->take(5)
-            ->get();
+            // Log the search parameters
+            \Log::info('Search request:', [
+                'query' => $query,
+                'category' => $categoryId,
+                'is_ajax' => $request->ajax()
+            ]);
 
-        // ✅ Debug this
-        dd($products);
+            $products = Product::query()
+                ->when($query, function($q) use ($query) {
+                    $q->where('name', 'like', "%{$query}%");
+                })
+                ->when($categoryId, function($q) use ($categoryId) {
+                    $q->whereHas('categories', function($q) use ($categoryId) {
+                        $q->where('categories.id', $categoryId);
+                    });
+                })
+                ->take(5)
+                ->get();
 
-        $html = view('frontend.partials.search-results', compact('products'))->render();
+            // Log the search results
+            \Log::info('Search results:', [
+                'count' => $products->count(),
+                'products' => $products->pluck('name')->toArray()
+            ]);
 
-        return response()->json(['html' => $html]);
+            if ($request->ajax()) {
+                $html = view('frontend.partials.search-results', compact('products'))->render();
+                return response()->json([
+                    'html' => $html,
+                    'success' => true,
+                    'count' => $products->count()
+                ]);
+            }
+
+            // For non-AJAX requests, redirect to shop page with search parameters
+            return redirect()->route('frontend.shop', [
+                'query' => $query,
+                'category' => $categoryId
+            ]);
+
+        } catch (\Exception $e) {
+            \Log::error('Search error: ' . $e->getMessage(), [
+                'exception' => $e,
+                'request' => $request->all()
+            ]);
+
+            if ($request->ajax()) {
+                return response()->json([
+                    'message' => 'An error occurred while searching',
+                    'error' => $e->getMessage()
+                ], 500);
+            }
+
+            return redirect()->back()->with('error', 'An error occurred while searching');
+        }
     }
 
 
