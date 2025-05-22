@@ -24,9 +24,191 @@
     <script src="https://code.jquery.com/jquery-3.7.0.min.js"
         integrity="sha256-2Pmvv0kuTBOenSvLm6bvfBSSHrUJ+3A7x6P5Ebd07/g=" crossorigin="anonymous"></script>
 
+
+    <style>
+        /* Search Dropdown Container */
+        .search-results-dropdown {
+            position: absolute;
+            width: 43%;
+            overflow-y: auto;
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            display: none;
+        }
+
+        /* Search Result Item */
+        .search-result-item {
+            display: flex;
+            padding: 12px;
+            border-bottom: 1px solid #f5f5f5;
+            text-decoration: none;
+            color: #333;
+            transition: background-color 0.2s;
+        }
+
+        .search-result-item:hover {
+            background-color: #f9f9f9;
+        }
+
+        /* Product Image */
+        .product-image-wrapper {
+            width: 60px;
+            height: 60px;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .product-thumbnail {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 4px;
+            border: 1px solid #eee;
+        }
+
+        .no-image-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f7f7f7;
+            color: #ccc;
+            border-radius: 4px;
+            font-size: 20px;
+        }
+
+        /* Product Info */
+        .product-info-wrapper {
+            flex-grow: 1;
+            overflow: hidden;
+        }
+
+        .product-title {
+            margin: 0 0 4px 0;
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Categories */
+        .product-categories {
+            margin-bottom: 6px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .category-badge {
+            display: inline-block;
+            padding: 2px 6px;
+            background: #f0f0f0;
+            color: #666;
+            font-size: 11px;
+            border-radius: 3px;
+            line-height: 1.3;
+        }
+
+        .category-more {
+            font-size: 11px;
+            color: #999;
+            line-height: 1.3;
+            align-self: center;
+        }
+
+        /* Price */
+        .product-price {
+            font-size: 14px;
+        }
+
+        .current-price {
+            font-weight: 600;
+            color: #e53935;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 12px;
+            margin-left: 5px;
+        }
+
+        /* View All Link */
+        .view-all-results {
+            padding: 10px;
+            text-align: center;
+            background: #f9f9f9;
+        }
+
+        .view-all-results a {
+            color: #1976d2;
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .view-all-results a:hover {
+            text-decoration: underline;
+        }
+
+        /* No Results */
+        .no-results-found {
+            padding: 20px;
+            text-align: center;
+            color: #666;
+        }
+
+        .no-results-found i {
+            font-size: 24px;
+            color: #bbb;
+            margin-bottom: 8px;
+        }
+
+        .no-results-found p {
+            margin: 0 0 4px 0;
+            font-size: 14px;
+        }
+
+        .no-results-found small {
+            color: #999;
+            font-size: 12px;
+        }
+
+        /* Loading State */
+        .search-loading {
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+        }
+
+        .search-loading .spinner-border {
+            margin-right: 8px;
+        }
+
+        /* Error State */
+        .search-error {
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #d32f2f;
+        }
+
+        .search-error i {
+            margin-right: 8px;
+        }
+    </style>
 </head>
 
 <body>
+
 
     <!-- Quick view -->
     <div class="modal fade custom-modal" id="quickViewModal" tabindex="-1" aria-labelledby="quickViewModalLabel"
@@ -118,26 +300,26 @@
                                             </a>
                                         @endif
                                     @else
-                                    <li class="dropdown">
-                                        <i class="fi-rs-user"></i><a id="navbarDropdown" href="#" role="button"
-                                            data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
-                                            <span>{{ Auth::user()->name }}</span>
-                                        </a>
-
-                                        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-                                            <a class="dropdown-item" href="{{ route('logout') }}"
-                                                onclick="event.preventDefault();
-                                                                                         document.getElementById('logout-form').submit();">
-                                                <span data-lang-en="Logout" data-lang-ur="لاگ آؤٹ">Logout</span>
+                                        <li class="dropdown">
+                                            <i class="fi-rs-user"></i><a id="navbarDropdown" href="#" role="button"
+                                                data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
+                                                <span>{{ Auth::user()->name }}</span>
                                             </a>
 
-                                            <form id="logout-form" action="{{ route('logout') }}" method="POST"
-                                                class="d-none">
-                                                @csrf
-                                            </form>
-                                        </div>
-                                    </li>
-                                @endguest
+                                            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                                <a class="dropdown-item" href="{{ route('logout') }}"
+                                                    onclick="event.preventDefault();
+                                                                                                                                                                 document.getElementById('logout-form').submit();">
+                                                    <span data-lang-en="Logout" data-lang-ur="لاگ آؤٹ">Logout</span>
+                                                </a>
+
+                                                <form id="logout-form" action="{{ route('logout') }}" method="POST"
+                                                    class="d-none">
+                                                    @csrf
+                                                </form>
+                                            </div>
+                                        </li>
+                                    @endguest
                                 </li>
                             </ul>
                         </div>
@@ -165,103 +347,268 @@
                                         <option value="{{ $category->id }}">{{ $category->name }}</option>
                                     @endforeach
                                 </select>
-                                <input type="text" name="query" id="search-input"
-                                    placeholder="Search for products..." autocomplete="off" />
+                                <input type="text" name="query" id="search-input" placeholder="Search for products..."
+                                    autocomplete="off" value="{{ request('query') }}" />
                                 <button type="submit" class="d-none">Search</button>
                             </form>
                             <div class="search-results-dropdown" id="search-results-dropdown" style="display: none;">
+                                
+                            </div>
+                            <div class="header-action-right">
+                                <div class="header-action-2">
+                                    <div class="header-action-icon-2">
+                                        <a href="{{ route('frontend.wishList') }}">
+                                            <img class="svgInject" alt="Wishlist"
+                                                src="{{ asset('frontend/assets/imgs/theme/icons/icon-heart.svg') }}" />
+                                            <span class="pro-count blue wishlist-count">
+                                                @if (auth()->check())
+                                                    {{ \App\Models\Wishlist::where('user_id', auth()->id())->count() }}
+                                                @else
+                                                    {{ \App\Models\Wishlist::where('session_id', session()->getId())->count() }}
+                                                @endif
+                                            </span>
+                                        </a>
+                                    </div>
+                                    <div class="header-action-icon-2">
+                                        <a class="mini-cart-icon" href="{{ route('frontend.cart') }}">
+                                            <img alt="Evara"
+                                                src="{{ asset('frontend/assets/imgs/theme/icons/icon-cart.svg') }}" />
+                                            <span class="pro-count blue cart-count">
+                                                @if (auth()->check())
+                                                    {{ \App\Models\Cart::where('user_id', auth()->id())->sum('quantity') }}
+                                                @else
+                                                    {{ \App\Models\Cart::where('session_id', session()->getId())->sum('quantity') }}
+                                                @endif
+                                            </span>
+                                        </a>
+                                        <div class="cart-dropdown-wrap cart-dropdown-hm2">
+                                            <ul>
+                                                @php
+                                                    if (auth()->check()) {
+                                                        $cartItems = \App\Models\Cart::where('user_id', auth()->id())
+                                                            ->with('product')
+                                                            ->take(2)
+                                                            ->get();
+                                                    } else {
+                                                        $cartItems = \App\Models\Cart::where(
+                                                            'session_id',
+                                                            session()->getId(),
+                                                        )
+                                                            ->with('product')
+                                                            ->take(2)
+                                                            ->get();
+                                                    }
+
+                                                    $cartTotal = 0;
+                                                @endphp
+
+                                                @forelse($cartItems as $item)
+                                                    @php $cartTotal += $item->total_price; @endphp
+                                                    <li>
+                                                        <div class="shopping-cart-img">
+                                                            <a href="{{ route('frontend.productDetail', $item->product) }}">
+                                                                <img alt="{{ $item->product->name }}"
+                                                                    src="{{ asset('uploads/products/' . $item->product->main_image) }}" />
+                                                            </a>
+                                                        </div>
+                                                        <div class="shopping-cart-title">
+                                                            <h4>
+                                                                <a
+                                                                    href="{{ route('frontend.productDetail', $item->product) }}">{{ Str::limit($item->product->name, 20) }}</a>
+                                                            </h4>
+                                                            <h4><span>{{ $item->quantity }} × </span>Rs.
+                                                                {{ number_format($item->product->price, 2) }}
+                                                            </h4>
+                                                        </div>
+                                                        <div class="shopping-cart-delete">
+                                                            <a href="#" class="remove-from-cart-header"
+                                                                data-id="{{ $item->id }}"><i
+                                                                    class="fi-rs-cross-small"></i></a>
+                                                        </div>
+                                                    </li>
+                                                @empty
+                                                    <li>
+                                                        <div class="text-center p-2">
+                                                            Your cart is empty
+                                                        </div>
+                                                    </li>
+                                                @endforelse
+                                            </ul>
+                                            <div class="shopping-cart-footer">
+                                                <div class="shopping-cart-total">
+                                                    <h4>Total <span>Rs. {{ number_format($cartTotal, 2) }}</span></h4>
+                                                </div>
+                                                <div class="shopping-cart-button">
+                                                    <a href="{{ route('frontend.cart') }}" class="outline">View cart</a>
+                                                    <a href="{{ route('frontend.checkout') }}">Checkout</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        <div class="header-action-right">
+                    </div>
+                </div>
+            </div>
+
+            <div class="header-bottom header-bottom-bg-color sticky-bar">
+                <div class="container">
+                    <div class="header-wrap header-space-between position-relative">
+                        <div class="logo logo-width-1 d-block d-lg-none">
+                            <a href="index.html"><img src="{{ asset('frontend/assets/imgs/theme/logo.svg') }}"
+                                    alt="logo" /></a>
+                        </div>
+                        <div class="header-nav d-none d-lg-flex">
+                            <div class="main-categori-wrap d-none d-lg-block">
+                                <a class="active" href="{{ route('frontend.perchaseGuide') }}">
+                                    <span class="fi-rs-apps"></span>
+                                    <span data-lang-en="Purchase Guide" data-lang-ur="خریداری کی رہنمائی">Purchase
+                                        Guide</span>
+                                </a>
+                            </div>
+                            <div class="main-menu main-menu-padding-1 main-menu-lh-2 d-none d-lg-block">
+                                <nav>
+                                    <ul>
+                                        <li>
+                                            <a class="active" href="{{ route('frontend.home') }}">
+                                                <span data-lang-en="Home" data-lang-ur="ہوم">Home</span>
+                                            </a>
+                                        </li>
+
+                                        @foreach ($categories as $category)
+                                            <li class="position-static">
+                                                <a href="{{ route('frontend.shop', ['category' => $category->slug]) }}">
+                                                    <span data-lang-en="{{ $category->name }}"
+                                                        data-lang-ur="{{ $category->name_ur ?? $category->name }}">
+                                                        {{ $category->name }}
+                                                    </span>
+                                                    @if ($category->children->count())
+                                                        <i class="fi-rs-angle-down"></i>
+                                                    @endif
+                                                </a>
+
+                                                @if ($category->children->count())
+                                                    <ul class="mega-menu">
+                                                        @foreach ($category->children->chunk(ceil($category->children->count() / 3)) as $chunk)
+                                                            <li class="sub-mega-menu sub-mega-menu-width-22">
+                                                                @foreach ($chunk as $subcategory)
+                                                                    <a class="menu-title"
+                                                                        href="{{ route('frontend.shop', ['category' => $category->slug, 'type' => $subcategory->slug]) }}">
+                                                                        {{ $subcategory->name }}
+                                                                    </a>
+                                                                    <ul>
+                                                                        @foreach ($subcategory->children as $child)
+                                                                            <li>
+                                                                                <a
+                                                                                    href="{{ route('frontend.shop', ['category' => $category->slug, 'type' => $child->slug]) }}">
+                                                                                    {{ $child->name }}
+                                                                                </a>
+                                                                            </li>
+                                                                        @endforeach
+                                                                    </ul>
+                                                                @endforeach
+                                                            </li>
+                                                        @endforeach
+
+                                                        <!-- Banner areas -->
+                                                        <li class="sub-mega-menu sub-mega-menu-width-34">
+                                                            <div class="menu-banner-wrap">
+                                                                <!-- Your banner content -->
+                                                            </div>
+                                                        </li>
+                                                    </ul>
+                                                @endif
+                                            </li>
+                                        @endforeach
+
+                                        <li>
+                                            <a href="{{ route('frontend.aboutUs') }}">
+                                                <span data-lang-en="About" data-lang-ur="ہمارے بارے میں">About</span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="{{ route('frontend.blog') }}">
+                                                <span data-lang-en="Blog" data-lang-ur="بلاگ">Blog</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </nav>
+                            </div>
+                        </div>
+                        <div class="hotline d-none d-lg-block">
+                            <p>
+                                <i class="fi-rs-headset"></i><span>Hotline</span>042 35197464
+                            </p>
+                        </div>
+                        <p class="mobile-promotion">
+                            Happy <span class="text-brand">Mother's Day</span>. Big Sale Up to
+                            40%
+                        </p>
+                        <div class="header-action-right d-block d-lg-none">
                             <div class="header-action-2">
                                 <div class="header-action-icon-2">
-                                    <a href="{{ route('frontend.wishList') }}">
-                                        <img class="svgInject" alt="Wishlist"
+                                    <a href="shop-wishlist.html">
+                                        <img alt="Evara"
                                             src="{{ asset('frontend/assets/imgs/theme/icons/icon-heart.svg') }}" />
-                                        <span class="pro-count blue wishlist-count">
-                                            @if (auth()->check())
-                                                {{ \App\Models\Wishlist::where('user_id', auth()->id())->count() }}
-                                            @else
-                                                {{ \App\Models\Wishlist::where('session_id', session()->getId())->count() }}
-                                            @endif
-                                        </span>
+                                        <span class="pro-count white">4</span>
                                     </a>
                                 </div>
                                 <div class="header-action-icon-2">
-                                    <a class="mini-cart-icon" href="{{ route('frontend.cart') }}">
+                                    <a class="mini-cart-icon" href="shop-cart.html">
                                         <img alt="Evara"
                                             src="{{ asset('frontend/assets/imgs/theme/icons/icon-cart.svg') }}" />
-                                        <span class="pro-count blue cart-count">
-                                            @if (auth()->check())
-                                                {{ \App\Models\Cart::where('user_id', auth()->id())->sum('quantity') }}
-                                            @else
-                                                {{ \App\Models\Cart::where('session_id', session()->getId())->sum('quantity') }}
-                                            @endif
-                                        </span>
+                                        <span class="pro-count white">2</span>
                                     </a>
                                     <div class="cart-dropdown-wrap cart-dropdown-hm2">
                                         <ul>
-                                            @php
-                                                if (auth()->check()) {
-                                                    $cartItems = \App\Models\Cart::where('user_id', auth()->id())
-                                                        ->with('product')
-                                                        ->take(2)
-                                                        ->get();
-                                                } else {
-                                                    $cartItems = \App\Models\Cart::where(
-                                                        'session_id',
-                                                        session()->getId(),
-                                                    )
-                                                        ->with('product')
-                                                        ->take(2)
-                                                        ->get();
-                                                }
-
-                                                $cartTotal = 0;
-                                            @endphp
-
-                                            @forelse($cartItems as $item)
-                                                @php $cartTotal += $item->total_price; @endphp
-                                                <li>
-                                                    <div class="shopping-cart-img">
-                                                        <a
-                                                            href="{{ route('frontend.productDetail', $item->product) }}">
-                                                            <img alt="{{ $item->product->name }}"
-                                                                src="{{ asset('uploads/products/' . $item->product->main_image) }}" />
-                                                        </a>
-                                                    </div>
-                                                    <div class="shopping-cart-title">
-                                                        <h4>
-                                                            <a
-                                                                href="{{ route('frontend.productDetail', $item->product) }}">{{ Str::limit($item->product->name, 20) }}</a>
-                                                        </h4>
-                                                        <h4><span>{{ $item->quantity }} × </span>Rs.
-                                                            {{ number_format($item->product->price, 2) }}
-                                                        </h4>
-                                                    </div>
-                                                    <div class="shopping-cart-delete">
-                                                        <a href="#" class="remove-from-cart-header"
-                                                            data-id="{{ $item->id }}"><i
-                                                                class="fi-rs-cross-small"></i></a>
-                                                    </div>
-                                                </li>
-                                            @empty
-                                                <li>
-                                                    <div class="text-center p-2">
-                                                        Your cart is empty
-                                                    </div>
-                                                </li>
-                                            @endforelse
+                                            <li>
+                                                <div class="shopping-cart-img">
+                                                    <a href="{{ route('frontend.shop') }}"><img alt="Evara"
+                                                            src="{{ asset('frontend/assets/imgs/shop/thumbnail-3.jpg') }}" /></a>
+                                                </div>
+                                                <div class="shopping-cart-title">
+                                                    <h4>
+                                                        <a href="{{ route('frontend.shop') }}">Plain Striola Shirts</a>
+                                                    </h4>
+                                                    <h3><span>1 × </span>$800.00</h3>
+                                                </div>
+                                                <div class="shopping-cart-delete">
+                                                    <a href="#"><i class="fi-rs-cross-small"></i></a>
+                                                </div>
+                                            </li>
+                                            <li>
+                                                <div class="shopping-cart-img">
+                                                    <a href="{{ route('frontend.shop') }}"><img alt="Evara"
+                                                            src="{{ asset('frontend/assets/imgs/shop/thumbnail-4.jpg') }}" /></a>
+                                                </div>
+                                                <div class="shopping-cart-title">
+                                                    <h4>
+                                                        <a href="{{ route('frontend.shop') }}">Macbook Pro 2022</a>
+                                                    </h4>
+                                                    <h3><span>1 × </span>$3500.00</h3>
+                                                </div>
+                                                <div class="shopping-cart-delete">
+                                                    <a href="#"><i class="fi-rs-cross-small"></i></a>
+                                                </div>
+                                            </li>
                                         </ul>
                                         <div class="shopping-cart-footer">
                                             <div class="shopping-cart-total">
-                                                <h4>Total <span>Rs. {{ number_format($cartTotal, 2) }}</span></h4>
+                                                <h4>Total <span>$383.00</span></h4>
                                             </div>
                                             <div class="shopping-cart-button">
-                                                <a href="{{ route('frontend.cart') }}" class="outline">View cart</a>
-                                                <a href="{{ route('frontend.checkout') }}">Checkout</a>
+                                                <a href="shop-cart.html">View cart</a>
+                                                <a href="shop-checkout.html">Checkout</a>
                                             </div>
                                         </div>
+                                    </div>
+                                </div>
+                                <div class="header-action-icon-2 d-block d-lg-none">
+                                    <div class="burger-icon burger-icon-white">
+                                        <span class="burger-icon-top"></span>
+                                        <span class="burger-icon-mid"></span>
+                                        <span class="burger-icon-bottom"></span>
                                     </div>
                                 </div>
                             </div>
@@ -269,180 +616,13 @@
                     </div>
                 </div>
             </div>
-        </div>
-
-        <div class="header-bottom header-bottom-bg-color sticky-bar">
-            <div class="container">
-                <div class="header-wrap header-space-between position-relative">
-                    <div class="logo logo-width-1 d-block d-lg-none">
-                        <a href="index.html"><img src="{{ asset('frontend/assets/imgs/theme/logo.svg') }}"
-                                alt="logo" /></a>
-                    </div>
-                    <div class="header-nav d-none d-lg-flex">
-                        <div class="main-categori-wrap d-none d-lg-block">
-                            <a class="active" href="{{ route('frontend.perchaseGuide') }}">
-                                <span class="fi-rs-apps"></span>
-                                <span data-lang-en="Purchase Guide" data-lang-ur="خریداری کی رہنمائی">Purchase
-                                    Guide</span>
-                            </a>
-                        </div>
-                        <div class="main-menu main-menu-padding-1 main-menu-lh-2 d-none d-lg-block">
-                            <nav>
-                                <ul>
-                                    <li>
-                                        <a class="active" href="{{ route('frontend.home') }}">
-                                            <span data-lang-en="Home" data-lang-ur="ہوم">Home</span>
-                                        </a>
-                                    </li>
-
-                                    @foreach ($categories as $category)
-                                        <li class="position-static">
-                                            <a href="{{ route('frontend.shop', ['category' => $category->slug]) }}">
-                                                <span data-lang-en="{{ $category->name }}"
-                                                    data-lang-ur="{{ $category->name_ur ?? $category->name }}">
-                                                    {{ $category->name }}
-                                                </span>
-                                                @if ($category->children->count())
-                                                    <i class="fi-rs-angle-down"></i>
-                                                @endif
-                                            </a>
-
-                                            @if ($category->children->count())
-                                                <ul class="mega-menu">
-                                                    @foreach ($category->children->chunk(ceil($category->children->count() / 3)) as $chunk)
-                                                        <li class="sub-mega-menu sub-mega-menu-width-22">
-                                                            @foreach ($chunk as $subcategory)
-                                                                <a class="menu-title"
-                                                                    href="{{ route('frontend.shop', ['category' => $category->slug, 'type' => $subcategory->slug]) }}">
-                                                                    {{ $subcategory->name }}
-                                                                </a>
-                                                                <ul>
-                                                                    @foreach ($subcategory->children as $child)
-                                                                        <li>
-                                                                            <a
-                                                                                href="{{ route('frontend.shop', ['category' => $category->slug, 'type' => $child->slug]) }}">
-                                                                                {{ $child->name }}
-                                                                            </a>
-                                                                        </li>
-                                                                    @endforeach
-                                                                </ul>
-                                                            @endforeach
-                                                        </li>
-                                                    @endforeach
-
-                                                    <!-- Banner areas -->
-                                                    <li class="sub-mega-menu sub-mega-menu-width-34">
-                                                        <div class="menu-banner-wrap">
-                                                            <!-- Your banner content -->
-                                                        </div>
-                                                    </li>
-                                                </ul>
-                                            @endif
-                                        </li>
-                                    @endforeach
-
-                                    <li>
-                                        <a href="{{ route('frontend.aboutUs') }}">
-                                            <span data-lang-en="About" data-lang-ur="ہمارے بارے میں">About</span>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a href="{{ route('frontend.blog') }}">
-                                            <span data-lang-en="Blog" data-lang-ur="بلاگ">Blog</span>
-                                        </a>
-                                    </li>
-                                </ul>
-                            </nav>
-                        </div>
-                    </div>
-                    <div class="hotline d-none d-lg-block">
-                        <p>
-                            <i class="fi-rs-headset"></i><span>Hotline</span>042 35197464
-                        </p>
-                    </div>
-                    <p class="mobile-promotion">
-                        Happy <span class="text-brand">Mother's Day</span>. Big Sale Up to
-                        40%
-                    </p>
-                    <div class="header-action-right d-block d-lg-none">
-                        <div class="header-action-2">
-                            <div class="header-action-icon-2">
-                                <a href="shop-wishlist.html">
-                                    <img alt="Evara"
-                                        src="{{ asset('frontend/assets/imgs/theme/icons/icon-heart.svg') }}" />
-                                    <span class="pro-count white">4</span>
-                                </a>
-                            </div>
-                            <div class="header-action-icon-2">
-                                <a class="mini-cart-icon" href="shop-cart.html">
-                                    <img alt="Evara"
-                                        src="{{ asset('frontend/assets/imgs/theme/icons/icon-cart.svg') }}" />
-                                    <span class="pro-count white">2</span>
-                                </a>
-                                <div class="cart-dropdown-wrap cart-dropdown-hm2">
-                                    <ul>
-                                        <li>
-                                            <div class="shopping-cart-img">
-                                                <a href="{{ route('frontend.shop') }}"><img alt="Evara"
-                                                        src="{{ asset('frontend/assets/imgs/shop/thumbnail-3.jpg') }}" /></a>
-                                            </div>
-                                            <div class="shopping-cart-title">
-                                                <h4>
-                                                    <a href="{{ route('frontend.shop') }}">Plain Striola Shirts</a>
-                                                </h4>
-                                                <h3><span>1 × </span>$800.00</h3>
-                                            </div>
-                                            <div class="shopping-cart-delete">
-                                                <a href="#"><i class="fi-rs-cross-small"></i></a>
-                                            </div>
-                                        </li>
-                                        <li>
-                                            <div class="shopping-cart-img">
-                                                <a href="{{ route('frontend.shop') }}"><img alt="Evara"
-                                                        src="{{ asset('frontend/assets/imgs/shop/thumbnail-4.jpg') }}" /></a>
-                                            </div>
-                                            <div class="shopping-cart-title">
-                                                <h4>
-                                                    <a href="{{ route('frontend.shop') }}">Macbook Pro 2022</a>
-                                                </h4>
-                                                <h3><span>1 × </span>$3500.00</h3>
-                                            </div>
-                                            <div class="shopping-cart-delete">
-                                                <a href="#"><i class="fi-rs-cross-small"></i></a>
-                                            </div>
-                                        </li>
-                                    </ul>
-                                    <div class="shopping-cart-footer">
-                                        <div class="shopping-cart-total">
-                                            <h4>Total <span>$383.00</span></h4>
-                                        </div>
-                                        <div class="shopping-cart-button">
-                                            <a href="shop-cart.html">View cart</a>
-                                            <a href="shop-checkout.html">Checkout</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="header-action-icon-2 d-block d-lg-none">
-                                <div class="burger-icon burger-icon-white">
-                                    <span class="burger-icon-top"></span>
-                                    <span class="burger-icon-mid"></span>
-                                    <span class="burger-icon-bottom"></span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
     </header>
 
     <div class="mobile-header-active mobile-header-wrapper-style">
         <div class="mobile-header-wrapper-inner">
             <div class="mobile-header-top">
                 <div class="mobile-header-logo">
-                    <a href="index.html"><img src="{{ asset('frontend/assets/imgs/theme/logo.svg') }}"
-                            alt="logo" /></a>
+                    <a href="index.html"><img src="{{ asset('frontend/assets/imgs/theme/logo.svg') }}" alt="logo" /></a>
                 </div>
                 <div class="mobile-menu-close close-style-wrap close-style-position-inherit">
                     <button class="close-style search-close">
@@ -490,8 +670,7 @@
                                         </ul>
                                     </li>
                                     <li class="menu-item-has-children">
-                                        <span class="menu-expand"></span><a
-                                            href="{{ route('frontend.shop') }}">Men</a>
+                                        <span class="menu-expand"></span><a href="{{ route('frontend.shop') }}">Men</a>
                                         <ul class="dropdown">
                                             <li><a href="{{ route('frontend.shop') }}">Jackets</a></li>
                                             <li>
@@ -640,8 +819,7 @@
                         <div class="row align-items-center">
                             <div class="col flex-horizontal-center">
                                 {{-- <img class="icon-email"
-                                    src="{{ asset('frontend/assets/imgs/theme/icons/icon-email.svg') }}"
-                                    alt="" />
+                                    src="{{ asset('frontend/assets/imgs/theme/icons/icon-email.svg') }}" alt="" />
                                 <h4 class="font-size-20 mb-0 ml-3">Update me Shayan</h4> --}}
                             </div>
                             <div class="col my-4 my-md-0 des">
@@ -751,8 +929,7 @@
                                     Secured Payment Gateways
                                 </p>
                                 <img class="wow fadeIn animated"
-                                    src="{{ asset('frontend/assets/imgs/theme/payment-method.png') }}"
-                                    alt="" />
+                                    src="{{ asset('frontend/assets/imgs/theme/payment-method.png') }}" alt="" />
                             </div>
                         </div>
                     </div>
@@ -908,7 +1085,7 @@
     <script type="text/javascript">
         var Tawk_API = Tawk_API || {},
             Tawk_LoadStart = new Date();
-        (function() {
+        (function () {
             var s1 = document.createElement("script"),
                 s0 = document.getElementsByTagName("script")[0];
             s1.async = true;
@@ -952,9 +1129,9 @@
     <!--Live sales notification  End-->
 
     <script>
-        $(document).ready(function() {
+        $(document).ready(function () {
             // Remove item from cart in header
-            $('.remove-from-cart-header').on('click', function(e) {
+            $('.remove-from-cart-header').on('click', function (e) {
                 e.preventDefault();
                 const itemId = $(this).data('id');
 
@@ -965,7 +1142,7 @@
                         id: itemId,
                         _token: '{{ csrf_token() }}'
                     },
-                    success: function(response) {
+                    success: function (response) {
                         if (response.success) {
                             // Reload the page to update cart
                             location.reload();
@@ -973,7 +1150,7 @@
                             toastr.error(response.message);
                         }
                     },
-                    error: function() {
+                    error: function () {
                         toastr.error('Error removing item from cart');
                     }
                 });
@@ -984,8 +1161,8 @@
 
     <!-- Quick view functionality -->
     <script>
-        $(document).ready(function() {
-            $(document).on('click', '.quick-view-btn', function(e) {
+        $(document).ready(function () {
+            $(document).on('click', '.quick-view-btn', function (e) {
                 e.preventDefault();
 
                 var productId = $(this).data('product-id');
@@ -1001,7 +1178,7 @@
                     url: url,
                     type: 'GET',
                     dataType: 'json',
-                    success: function(response) {
+                    success: function (response) {
                         if (response.success) {
                             // Update modal content
                             $('#quickViewModal .modal-body').html(response.html);
@@ -1010,7 +1187,7 @@
                             initQuickViewSlider();
                         }
                     },
-                    error: function(xhr) {
+                    error: function (xhr) {
                         $('#quickViewModal .modal-body').html(
                             '<div class="alert alert-danger">Error loading product details</div>'
                         );
@@ -1038,7 +1215,7 @@
                 });
 
                 // Color selection functionality
-                $('.color-button').on('click', function() {
+                $('.color-button').on('click', function () {
                     var index = $(this).data('index');
                     $('.product-image-slider').slick('slickGoTo', index);
                     $('.color-button').removeClass('active');
@@ -1050,10 +1227,10 @@
 
     <!-- Add this script to handle the preloader -->
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             // Handle menu expand/collapse
             document.querySelectorAll('.menu-expand').forEach(expand => {
-                expand.addEventListener('click', function(e) {
+                expand.addEventListener('click', function (e) {
                     e.preventDefault();
                     const parent = this.parentElement;
                     parent.classList.toggle('active');

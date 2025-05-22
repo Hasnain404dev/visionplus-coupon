@@ -179,33 +179,28 @@ class FrontendController extends BaseFrontendController
         return redirect()->route('frontend.home');
     }
 
+
     public function search(Request $request)
     {
-        $query = Product::query()->with('categories');
+        $query = $request->query('query');
+        $category = $request->query('category');
 
-        // Search by product name
-        if ($request->filled('query')) {
-            $query->where('name', 'like', '%' . $request->input('query') . '%');
-        }
+        $products = Product::query()
+            ->when($query, fn($q) => $q->where('name', 'like', "%{$query}%"))
+            ->when($category, fn($q) => $q->where('category_id', $category))
+            ->take(5)
+            ->get();
 
-        // Filter by category - FIXED: Specify categories.id
-        if ($request->filled('category')) {
-            $query->whereHas('categories', function ($q) use ($request) {
-                $q->where('categories.id', $request->input('category'));
-            });
-        }
+        // ✅ Debug this
+        dd($products);
 
-        $products = $query->paginate(12);
+        $html = view('frontend.partials.search-results', compact('products'))->render();
 
-        return view('frontend.index', [
-            'products' => $products,
-            // Include other data needed for the index page
-            'sliders' => Slider::active()->ordered()->get(),
-            'featuredProducts' => Product::with('categories')->featured()->get(),
-            'popularProducts' => Product::with('categories')->popular()->get(),
-            'newProducts' => Product::with('categories')->new()->get(),
-        ]);
+        return response()->json(['html' => $html]);
     }
+
+
+
     public function orderComplete()
     {
         return view('frontend.orderComplete');

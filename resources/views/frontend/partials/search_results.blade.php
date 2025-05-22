@@ -1,31 +1,19 @@
-{{-- resources/views/frontend/partials/search_results.blade.php --}}
-@if($results->count() > 0)
-    <div class="mega-search-results">
-        <div class="row">
-            @foreach($results->take(8) as $product)
-                <div class="col-md-3">
-                    <div class="search-product-card">
-                        <a href="{{ route('frontend.productDetail', $product->slug) }}">
-                            <img src="{{ asset($product->thumbnail) }}" alt="{{ $product->name }}" class="img-fluid">
-                            <h5>{{ $product->name }}</h5>
-                            <div class="price">${{ number_format($product->price, 2) }}</div>
-                            @if($product->category)
-                                <div class="category-badge">{{ $product->category->name }}</div>
-                            @endif
-                        </a>
-                    </div>
+@if($products->count())
+    <div class="search-results-container">
+        @foreach($products as $product)
+            <a href="{{ route('frontend.productDetail', $product->slug) }}" class="search-result-item d-flex p-2 border-bottom">
+                <div class="product-image-wrapper me-2" style="width: 50px;">
+                    @if($product->main_image)
+                        <img src="{{ asset('uploads/products/' . $product->main_image) }}" alt="{{ $product->name }}" style="width: 100%; height: auto;">
+                    @endif
                 </div>
-            @endforeach
-        </div>
-        @if($results->count() > 8)
-            <div class="text-center mt-3">
-                <a href="#" class="view-all-results">View all {{ $results->count() }} results</a>
-            </div>
-        @endif
+                <div class="product-info-wrapper">
+                    <h6 class="product-title mb-1">{{ $product->name }}</h6>
+                    <div class="product-price text-muted">Rs {{ number_format($product->price, 2) }}</div>
+                </div>
+            </a>
+        @endforeach
     </div>
 @else
-    <div class="no-results-found">
-        <i class="fas fa-search"></i>
-        <p>No products found for your search</p>
-    </div>
+    <div class="no-results-found p-2 text-center text-muted">No products found</div>
 @endif

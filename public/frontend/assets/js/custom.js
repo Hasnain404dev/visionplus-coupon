@@ -26,58 +26,27 @@ $(document).on("click", ".add-to-wishlist", function (e) {
     });
 });
 
-// Search functionality
-document.addEventListener("DOMContentLoaded", function () {
-    const searchInput = document.getElementById("search-input");
-    const searchDropdown = document.getElementById("search-results-dropdown");
-    const searchForm = document.querySelector(".search-style-2 form");
-    let searchTimeout;
 
-    // Live search on input
-    searchInput.addEventListener("input", function () {
-        clearTimeout(searchTimeout);
 
-        const query = this.value.trim();
 
-        if (query.length < 2) {
-            searchDropdown.style.display = "none";
-            return;
-        }
+$('#search-input').on('input', function () {
+    let query = $(this).val();
+    let category = $('select[name="category"]').val();
 
-        searchTimeout = setTimeout(() => {
-            const category = document.querySelector(".select-active").value;
-
-            fetch(
-                `${window.location.origin}/search?query=${query}&category=${category}`,
-                {
-                    headers: {
-                        "X-Requested-With": "XMLHttpRequest",
-                    },
-                }
-            )
-                .then((response) => response.text())
-                .then((html) => {
-                    searchDropdown.innerHTML = html;
-                    searchDropdown.style.display = "block";
-                })
-                .catch((error) => {
-                    console.error("Search error:", error);
-                });
-        }, 300);
-    });
-
-    // Hide dropdown when clicking outside
-    document.addEventListener("click", function (e) {
-        if (!searchForm.contains(e.target)) {
-            searchDropdown.style.display = "none";
-        }
-    });
-
-    // Prevent form submission if we're showing dropdown results
-    searchForm.addEventListener("submit", function (e) {
-        if (searchDropdown.style.display === "block") {
-            e.preventDefault();
-            // You could redirect to the first result here if needed
-        }
-    });
+    if (query.length > 1) {
+        $.ajax({
+            url: "{{ route('frontend.search') }}",
+            method: 'GET',
+            data: { query: query, category: category },
+            success: function (response) {
+                $('#search-results-dropdown').html(response.html).show();
+            },
+            error: function () {
+                $('#search-results-dropdown').html('<div class="p-2 text-muted">Error loading results</div>').show();
+            }
+        });
+    } else {
+        $('#search-results-dropdown').hide();
+    }
 });
+
