@@ -21,14 +21,26 @@
                                 style="position: absolute; top: 0; left: 0; transform: scaleX(-1); pointer-events: none;"></canvas>
                         </div>
 
-                        <!-- Vertical Position Control -->
+                        <!-- Size Controls -->
                         <div class="controls mt-3 p-3 bg-light rounded">
-                            <div class="row justify-content-center">
-                                <div class="col-md-6">
-                                    <label class="form-label">Adjust Frame Position</label>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <label class="form-label">Frame Width</label>
+                                    <input type="range" class="form-range" id="widthControl" min="0.5" max="1.5"
+                                        step="0.01" value="1.0">
+                                    <span id="widthValue">100%</span> of face width
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Frame Height</label>
+                                    <input type="range" class="form-range" id="heightControl" min="0.5"
+                                        max="1.2" step="0.01" value="0.82">
+                                    <span id="heightValue">82%</span> of face height
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Vertical Position</label>
                                     <input type="range" class="form-range" id="positionControl" min="0.05"
                                         max="0.3" step="0.01" value="0.10">
-                                    <span id="positionValue">10%</span> vertical adjustment
+                                    <span id="positionValue">10%</span> adjustment
                                 </div>
                             </div>
                         </div>
@@ -50,7 +62,9 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.11.0/dist/tf.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/face-landmarks-detection@0.0.1/dist/face-landmarks-detection.js"></script>
+    <script
+        src="https://cdn.jsdelivr.net/npm/@tensorflow-models/face-landmarks-detection@0.0.1/dist/face-landmarks-detection.js">
+    </script>
 
     <script>
         document.addEventListener('DOMContentLoaded', async function() {
@@ -63,20 +77,19 @@
             const glassesSrc = "{{ asset('uploads/products/virtual_try_on/' . $product->virtual_try_on_image) }}";
             console.log('Glasses image path:', glassesSrc);
 
-            let isRunning = true;
+            let isRunning = true; // Set to true by default
             let model = null;
             let stream = null;
             const glasses = new Image();
-            let glassesAspectRatio = 1; // Will be set when image loads
 
-            // Only vertical position control remains
+            // Configuration with your requested defaults
+            let widthPercent = 1.0;
+            let heightPercent = 0.82;
             let verticalOffset = 0.10;
 
             // Load glasses image first
             glasses.onload = function() {
                 console.log('Glasses image loaded successfully');
-                // Calculate and store the aspect ratio of the glasses image
-                glassesAspectRatio = glasses.width / glasses.height;
             };
 
             glasses.onerror = function() {
@@ -87,7 +100,17 @@
             glasses.src = glassesSrc;
             glasses.crossOrigin = "Anonymous";
 
-            // Setup vertical position control
+            // Setup control event listeners
+            document.getElementById('widthControl').addEventListener('input', function(e) {
+                widthPercent = parseFloat(e.target.value);
+                document.getElementById('widthValue').textContent = Math.round(widthPercent * 100) + '%';
+            });
+
+            document.getElementById('heightControl').addEventListener('input', function(e) {
+                heightPercent = parseFloat(e.target.value);
+                document.getElementById('heightValue').textContent = Math.round(heightPercent * 100) + '%';
+            });
+
             document.getElementById('positionControl').addEventListener('input', function(e) {
                 verticalOffset = parseFloat(e.target.value);
                 document.getElementById('positionValue').textContent = Math.round(verticalOffset * 100) + '%';
@@ -169,21 +192,16 @@
                         const leftEye = keypoints[33];
                         const rightEye = keypoints[263];
 
-                        // Calculate face measurements
-                        const faceWidth = Math.abs(keypoints[234][0] - keypoints[454][0]); // Distance between temples
+                        const faceWidth = Math.abs(keypoints[234][0] - keypoints[454][0]);
+                        const faceHeight = Math.abs(keypoints[10][1] - keypoints[152][1]);
                         const eyeDistance = Math.abs(rightEye[0] - leftEye[0]);
 
-                        // Calculate glasses size based on face measurements
-                        // Use eye distance as the base for width (approximately 1.2x eye distance)
-                        const glassesWidth = eyeDistance * 1.2;
-                        // Calculate height maintaining the original aspect ratio
-                        const glassesHeight = glassesWidth / glassesAspectRatio;
+                        const glassesWidth = faceWidth * widthPercent;
+                        const glassesHeight = faceHeight * heightPercent;
 
-                        // Calculate position
                         const centerX = (leftEye[0] + rightEye[0]) / 2;
                         const centerY = ((leftEye[1] + rightEye[1]) / 2) + (eyeDistance * verticalOffset);
 
-                        // Draw glasses with rotation
                         ctx.save();
                         ctx.globalAlpha = 0.9;
                         const angle = Math.atan2(rightEye[1] - leftEye[1], rightEye[0] - leftEye[0]);
