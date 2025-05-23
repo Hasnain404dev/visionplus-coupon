@@ -121,26 +121,25 @@
                                             </a>
                                         @endif
                                     @else
-                                        <li class="dropdown">
-                                            <i class="fi-rs-user"></i><a id="navbarDropdown" href="#" role="button"
-                                                data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
-                                                <span>{{ Auth::user()->name }}</span>
+                                    <li class="dropdown">
+                                        <i class="fi-rs-user"></i><a id="navbarDropdown" href="#" role="button"
+                                            data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
+                                            <span>{{ Auth::user()->name }}</span>
+                                        </a>
+
+                                        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                            <a class="dropdown-item" href="{{ route('logout') }}"
+                                                onclick="event.preventDefault();  document.getElementById('logout-form').submit();">
+                                                <span data-lang-en="Logout" data-lang-ur="لاگ آؤٹ">Logout</span>
                                             </a>
 
-                                            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-                                                <a class="dropdown-item" href="{{ route('logout') }}"
-                                                    onclick="event.preventDefault();
-                                                                                                                                                                 document.getElementById('logout-form').submit();">
-                                                    <span data-lang-en="Logout" data-lang-ur="لاگ آؤٹ">Logout</span>
-                                                </a>
-
-                                                <form id="logout-form" action="{{ route('logout') }}" method="POST"
-                                                    class="d-none">
-                                                    @csrf
-                                                </form>
-                                            </div>
-                                        </li>
-                                    @endguest
+                                            <form id="logout-form" action="{{ route('logout') }}" method="POST"
+                                                class="d-none">
+                                                @csrf
+                                            </form>
+                                        </div>
+                                    </li>
+                                @endguest
                                 </li>
                             </ul>
                         </div>
@@ -168,12 +167,13 @@
                                         <option value="{{ $category->id }}">{{ $category->name }}</option>
                                     @endforeach
                                 </select>
-                                <input type="text" name="query" id="search-input" placeholder="Search for products..."
-                                    autocomplete="off" value="{{ request('query') }}" />
+                                <input type="text" name="query" id="search-input"
+                                    placeholder="Search for products..." autocomplete="off"
+                                    value="{{ request('query') }}" />
                                 <button type="submit" class="d-none">Search</button>
                             </form>
                             <div class="search-results-dropdown" id="search-results-dropdown" style="display: none;">
-                                
+
                             </div>
                             <div class="header-action-right">
                                 <div class="header-action-2">
@@ -227,7 +227,8 @@
                                                     @php $cartTotal += $item->total_price; @endphp
                                                     <li>
                                                         <div class="shopping-cart-img">
-                                                            <a href="{{ route('frontend.productDetail', $item->product) }}">
+                                                            <a
+                                                                href="{{ route('frontend.productDetail', $item->product) }}">
                                                                 <img alt="{{ $item->product->name }}"
                                                                     src="{{ asset('uploads/products/' . $item->product->main_image) }}" />
                                                             </a>
@@ -260,7 +261,8 @@
                                                     <h4>Total <span>Rs. {{ number_format($cartTotal, 2) }}</span></h4>
                                                 </div>
                                                 <div class="shopping-cart-button">
-                                                    <a href="{{ route('frontend.cart') }}" class="outline">View cart</a>
+                                                    <a href="{{ route('frontend.cart') }}" class="outline">View
+                                                        cart</a>
                                                     <a href="{{ route('frontend.checkout') }}">Checkout</a>
                                                 </div>
                                             </div>
@@ -299,7 +301,8 @@
 
                                         @foreach ($categories as $category)
                                             <li class="position-static">
-                                                <a href="{{ route('frontend.shop', ['category' => $category->slug]) }}">
+                                                <a
+                                                    href="{{ route('frontend.shop', ['category' => $category->slug]) }}">
                                                     <span data-lang-en="{{ $category->name }}"
                                                         data-lang-ur="{{ $category->name_ur ?? $category->name }}">
                                                         {{ $category->name }}
@@ -390,7 +393,8 @@
                                                 </div>
                                                 <div class="shopping-cart-title">
                                                     <h4>
-                                                        <a href="{{ route('frontend.shop') }}">Plain Striola Shirts</a>
+                                                        <a href="{{ route('frontend.shop') }}">Plain Striola
+                                                            Shirts</a>
                                                     </h4>
                                                     <h3><span>1 × </span>$800.00</h3>
                                                 </div>
@@ -443,7 +447,8 @@
         <div class="mobile-header-wrapper-inner">
             <div class="mobile-header-top">
                 <div class="mobile-header-logo">
-                    <a href="index.html"><img src="{{ asset('frontend/assets/imgs/theme/logo.svg') }}" alt="logo" /></a>
+                    <a href="index.html"><img src="{{ asset('frontend/assets/imgs/theme/logo.svg') }}"
+                            alt="logo" /></a>
                 </div>
                 <div class="mobile-menu-close close-style-wrap close-style-position-inherit">
                     <button class="close-style search-close">
@@ -491,7 +496,8 @@
                                         </ul>
                                     </li>
                                     <li class="menu-item-has-children">
-                                        <span class="menu-expand"></span><a href="{{ route('frontend.shop') }}">Men</a>
+                                        <span class="menu-expand"></span><a
+                                            href="{{ route('frontend.shop') }}">Men</a>
                                         <ul class="dropdown">
                                             <li><a href="{{ route('frontend.shop') }}">Jackets</a></li>
                                             <li>
@@ -741,7 +747,8 @@
                                         target="_blank" class="hover-up"><img src="frontend/assets/imgs/theme/WP.jpg" alt=""></a>
                                 </div> -->
                                 <div class="selec-btns" style="display: flex; gap: 10px; flex-wrap: wrap">
-                                    <a class="select-lens" href="{{ route('frontend.perchaseGuide') }}">How to Order</a>
+                                    <a class="select-lens" href="{{ route('frontend.perchaseGuide') }}">How to
+                                        Order</a>
                                     <a class="select-lens" href="{{ route('frontend.blog') }}">Blog</a>
                                 </div>
                             </div>
@@ -750,7 +757,8 @@
                                     Secured Payment Gateways
                                 </p>
                                 <img class="wow fadeIn animated"
-                                    src="{{ asset('frontend/assets/imgs/theme/payment-method.png') }}" alt="" />
+                                    src="{{ asset('frontend/assets/imgs/theme/payment-method.png') }}"
+                                    alt="" />
                             </div>
                         </div>
                     </div>
@@ -906,7 +914,7 @@
     <script type="text/javascript">
         var Tawk_API = Tawk_API || {},
             Tawk_LoadStart = new Date();
-        (function () {
+        (function() {
             var s1 = document.createElement("script"),
                 s0 = document.getElementsByTagName("script")[0];
             s1.async = true;
@@ -950,9 +958,9 @@
     <!--Live sales notification  End-->
 
     <script>
-        $(document).ready(function () {
+        $(document).ready(function() {
             // Remove item from cart in header
-            $('.remove-from-cart-header').on('click', function (e) {
+            $('.remove-from-cart-header').on('click', function(e) {
                 e.preventDefault();
                 const itemId = $(this).data('id');
 
@@ -963,7 +971,7 @@
                         id: itemId,
                         _token: '{{ csrf_token() }}'
                     },
-                    success: function (response) {
+                    success: function(response) {
                         if (response.success) {
                             // Reload the page to update cart
                             location.reload();
@@ -971,7 +979,7 @@
                             toastr.error(response.message);
                         }
                     },
-                    error: function () {
+                    error: function() {
                         toastr.error('Error removing item from cart');
                     }
                 });
@@ -982,8 +990,8 @@
 
     <!-- Quick view functionality -->
     <script>
-        $(document).ready(function () {
-            $(document).on('click', '.quick-view-btn', function (e) {
+        $(document).ready(function() {
+            $(document).on('click', '.quick-view-btn', function(e) {
                 e.preventDefault();
 
                 var productId = $(this).data('product-id');
@@ -999,7 +1007,7 @@
                     url: url,
                     type: 'GET',
                     dataType: 'json',
-                    success: function (response) {
+                    success: function(response) {
                         if (response.success) {
                             // Update modal content
                             $('#quickViewModal .modal-body').html(response.html);
@@ -1008,7 +1016,7 @@
                             initQuickViewSlider();
                         }
                     },
-                    error: function (xhr) {
+                    error: function(xhr) {
                         $('#quickViewModal .modal-body').html(
                             '<div class="alert alert-danger">Error loading product details</div>'
                         );
@@ -1036,7 +1044,7 @@
                 });
 
                 // Color selection functionality
-                $('.color-button').on('click', function () {
+                $('.color-button').on('click', function() {
                     var index = $(this).data('index');
                     $('.product-image-slider').slick('slickGoTo', index);
                     $('.color-button').removeClass('active');
@@ -1048,10 +1056,10 @@
 
     <!-- Add this script to handle the preloader -->
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', function() {
             // Handle menu expand/collapse
             document.querySelectorAll('.menu-expand').forEach(expand => {
-                expand.addEventListener('click', function (e) {
+                expand.addEventListener('click', function(e) {
                     e.preventDefault();
                     const parent = this.parentElement;
                     parent.classList.toggle('active');
@@ -1098,10 +1106,10 @@
             searchInput.on('input', function() {
                 const query = $(this).val().trim();
                 const category = $('select[name="category"]').val();
-                
+
                 // Clear previous timeout
                 clearTimeout(searchTimeout);
-                
+
                 // Hide dropdown if query is empty
                 if (!query) {
                     searchDropdown.hide();
@@ -1111,7 +1119,9 @@
                 // Set new timeout to prevent too many requests
                 searchTimeout = setTimeout(() => {
                     // Show loading state
-                    searchDropdown.html('<div class="search-loading"><div class="spinner-border spinner-border-sm" role="status"></div> Searching...</div>').show();
+                    searchDropdown.html(
+                        '<div class="search-loading"><div class="spinner-border spinner-border-sm" role="status"></div> Searching...</div>'
+                        ).show();
 
                     // Make AJAX request
                     $.ajax({
@@ -1127,13 +1137,19 @@
                                 searchDropdown.html(response.html);
                                 searchDropdown.show();
                             } else {
-                                searchDropdown.html('<div class="search-error">No results found</div>').show();
+                                searchDropdown.html(
+                                    '<div class="search-error">No results found</div>'
+                                    ).show();
                             }
                         },
                         error: function(xhr, status, error) {
-                            console.error('Search error:', {xhr, status, error}); // Debug log
+                            console.error('Search error:', {
+                                xhr,
+                                status,
+                                error
+                            }); // Debug log
                             let errorMessage = 'Error performing search';
-                            
+
                             // Try to get more specific error message
                             if (xhr.responseJSON && xhr.responseJSON.message) {
                                 errorMessage = xhr.responseJSON.message;
@@ -1142,8 +1158,10 @@
                             } else if (xhr.status === 500) {
                                 errorMessage = 'Server error occurred';
                             }
-                            
-                            searchDropdown.html(`<div class="search-error"><i class="fi-rs-cross-circle"></i> ${errorMessage}</div>`).show();
+
+                            searchDropdown.html(
+                                `<div class="search-error"><i class="fi-rs-cross-circle"></i> ${errorMessage}</div>`
+                                ).show();
                         }
                     });
                 }, 300); // 300ms delay

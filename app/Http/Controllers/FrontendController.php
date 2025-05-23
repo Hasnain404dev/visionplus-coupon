@@ -7,7 +7,10 @@ use App\Models\Slider;
 use App\Models\Product;
 use App\Models\Category;
 use App\Models\Blog;
+use App\Models\User;
 use App\Models\Color;
+use App\Models\Order;
+
 
 use App\Models\ContactUs;
 use App\Mail\ContactUsMessage;
@@ -25,6 +28,23 @@ class BaseFrontendController extends Controller
 }
 class FrontendController extends BaseFrontendController
 {
+
+    public function account()
+    {
+        $user = auth()->user();
+        $orders = $user->orders()->with('items')->latest()->get();
+        $customer = $user->customer; // Assuming you have a customer relationship
+
+        return view('frontend.account', compact('orders', 'customer'));
+    }
+
+
+    public function loginForm()
+    {
+        return view('frontend.loginPage');
+    }
+
+
     public function index()
     {
         $sliders = Slider::where('is_active', true)->orderBy('order', 'asc')->get();
@@ -194,11 +214,11 @@ class FrontendController extends BaseFrontendController
             ]);
 
             $products = Product::query()
-                ->when($query, function($q) use ($query) {
+                ->when($query, function ($q) use ($query) {
                     $q->where('name', 'like', "%{$query}%");
                 })
-                ->when($categoryId, function($q) use ($categoryId) {
-                    $q->whereHas('categories', function($q) use ($categoryId) {
+                ->when($categoryId, function ($q) use ($categoryId) {
+                    $q->whereHas('categories', function ($q) use ($categoryId) {
                         $q->where('categories.id', $categoryId);
                     });
                 })
@@ -225,7 +245,6 @@ class FrontendController extends BaseFrontendController
                 'query' => $query,
                 'category' => $categoryId
             ]);
-
         } catch (\Exception $e) {
             \Log::error('Search error: ' . $e->getMessage(), [
                 'exception' => $e,

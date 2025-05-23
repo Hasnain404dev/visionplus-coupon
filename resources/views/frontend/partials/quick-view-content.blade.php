@@ -105,13 +105,15 @@
                     <div class="attr-detail attr-color mb-15">
                         <strong class="mr-10">Color</strong>
                         <div class="color-buttons mt-2">
-                            @foreach ($product->colors as $index => $color)
-                                @if ($color->image)
-                                    <button type="button" class="btn btn-sm color-button mb-2 mr-2"
-                                        data-index="{{ $index + 1 }}" data-color="{{ $color->color_name }}"
-                                        style="background-color: {{ strtolower($color->color_name) }}; color: #fff; border: 1px solid #ddd;">
-                                        {{ $color->color_name }}
-                                    </button>
+                            @foreach ($product->colors as $color)
+                                @if ($color->image && !empty($color->color_name) && strtolower($color->color_name) !== 'custom')
+                                    <li>
+                                        <button type="button" class="color-button"
+                                            data-image="{{ asset('uploads/products/colors/' . $color->image) }}"
+                                            style="background-color: {{ strtolower($color->color_name) }};">
+                                            {{ ucfirst($color->color_name) }}
+                                        </button>
+                                    </li>
                                 @endif
                             @endforeach
                         </div>
@@ -120,14 +122,10 @@
 
                 <div class="bt-1 border-color-1 mt-30 mb-30"></div>
                 <div class="detail-extralink">
-                    {{-- <div class="detail-qty border radius">
-                        <a href="#" class="qty-down"><i class="fi-rs-angle-small-down"></i></a>
-                        <span class="qty-val">1</span>
-                        <a href="#" class="qty-up"><i class="fi-rs-angle-small-up"></i></a>
-                    </div> --}}
+
                     <div class="product-extra-link2">
-                         <button type="button" class="button button-add-to-cart add-to-cart-btn"
-                                                    data-product-id="{{ $product->id }}">Add to cart</button>
+                        <button type="button" class="button button-add-to-cart add-to-cart-btn"
+                            data-product-id="{{ $product->id }}">Add to cart</button>
                         <a aria-label="Add To Wishlist" class="action-btn hover-up" href="javascript:void(0);"
                             onclick="event.preventDefault(); document.getElementById('add-to-wishlist-{{ $product->id }}').submit();">
                             <i class="fi-rs-heart"></i>
@@ -139,9 +137,16 @@
                         </form>
                     </div>
                     <div class="selec-btns mt-2" style="display: flex; gap: 10px; flex-wrap: wrap">
-                       <a class="select-lens"
-                                                href="{{ route('prescription.show', $product->id) }}">Select
-                                                Lens</a>
+                        {{-- @if ($product->categories->contains('name', 'Eye Glasses')) --}}
+                        @if ($product->categories->where('parent.name', 'Eye Glasses')->isNotEmpty())
+                            <a class="select-lens" href="{{ route('prescription.show', $product->id) }}">Select
+                                Lens</a>
+                        @endif
+                        {{-- @if ($product->categories->contains('name', 'Lenses')) --}}
+                        @if ($product->categories->where('parent.name', 'Lenses')->isNotEmpty())
+                            <a class="select-lens" href="{{ route('prescription.show', $product->id) }}">Add
+                                Prescription</a>
+                        @endif
                         <a class="select-lens"
                             href="https://wa.me/923391339339?text=Hi%20Vision%20Plus%20Optical,%20I%20want%20to%20place%20an%20order.%20Please%20assist%20me.">
                             Order On WhatsApp

@@ -165,9 +165,17 @@
                                             </div>
                                         </div>
                                         <div class="selec-btns" style="display: flex; gap: 10px; flex-wrap: wrap;">
-                                            <a class="select-lens"
-                                                href="{{ route('prescription.show', $product->id) }}">Select
-                                                Lens</a>
+                                            {{-- @if ($product->categories->contains('name', 'Eye Glasses')) --}}
+                                            @if ($product->categories->where('parent.name', 'Eye Glasses')->isNotEmpty())
+                                                <a class="select-lens"
+                                                    href="{{ route('prescription.show', $product->id) }}">Select Lens</a>
+                                            @endif
+                                            {{-- @if ($product->categories->contains('name', 'Lenses')) --}}
+                                            @if ($product->categories->where('parent.name', 'Lenses')->isNotEmpty())
+                                                <a class="select-lens"
+                                                    href="{{ route('prescription.show', $product->id) }}">Add
+                                                    Prescription</a>
+                                            @endif
                                             <a class="select-lens"
                                                 href="https://wa.me/923391339339?text=Hi%20Vision%20Plus%20Optical,%20I%20want%20to%20place%20an%20order%20for%20{{ urlencode($product->name) }}.%20Please%20assist%20me.">Order
                                                 On WhatsApp</a>

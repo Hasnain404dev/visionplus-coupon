@@ -32,7 +32,8 @@
                         <div class="card-body">
                             <div class="mb-4">
                                 <label for="name" class="form-label required">Product Name</label>
-                                <input type="text" name="name" id="productName" class="form-control @error('name') is-invalid @enderror" placeholder="Type here"
+                                <input type="text" name="name" id="productName"
+                                    class="form-control @error('name') is-invalid @enderror" placeholder="Type here"
                                     required>
                                 @error('name')
                                     <div class="text-danger">{{ $message }}</div>
@@ -49,8 +50,7 @@
                             </div>
                             <div class="mb-4">
                                 <label class="form-label">Product Description</label>
-                                <textarea name="description" class="form-control" rows="4"
-                                    placeholder="Short description for product listing"></textarea>
+                                <textarea name="description" class="form-control" rows="4" placeholder="Short description for product listing"></textarea>
                             </div>
                             <div class="mb-4">
                                 <label class="form-label">Product Long Description</label>
@@ -60,8 +60,8 @@
                             <div class="row">
                                 <div class="col-lg-6 mb-4">
                                     <label class="form-label">Product Price</label>
-                                    <input type="number" name="price" class="form-control" id="productPrice" step="0.01"
-                                        min="0" required>
+                                    <input type="number" name="price" class="form-control" id="productPrice"
+                                        step="0.01" min="0" required>
                                 </div>
 
                                 <div class="col-lg-6 mb-4">
@@ -86,7 +86,8 @@
                                 </div>
                                 <div class="col-lg-6 mb-4">
                                     <label class="form-label">Product Shape</label>
-                                    <input type="text" name="shape" class="form-control" placeholder="e.g., Round, Square">
+                                    <input type="text" name="shape" class="form-control"
+                                        placeholder="e.g., Round, Square">
                                 </div>
                                 <div class="col-lg-6 mb-4">
                                     <label class="form-label">Product Rim</label>
@@ -95,7 +96,8 @@
                                 </div>
                                 <div class="col-lg-6 mb-4">
                                     <label class="form-label">Product Color</label>
-                                    <input type="text" name="color" class="form-control" placeholder="Primary color">
+                                    <input type="text" name="color" class="form-control"
+                                        placeholder="Primary color">
                                 </div>
 
                                 <!-- Color variations -->
@@ -133,14 +135,23 @@
                                     <div class="card-body" style="max-height: 150px; overflow-y: auto;">
                                         @foreach ($categories as $category)
                                             <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" name="categories[]"
-                                                    value="{{ $category->id }}" id="category{{ $category->id }}">
+                                                <input class="form-check-input category-checkbox" type="checkbox"
+                                                    name="categories[]" value="{{ $category->id }}"
+                                                    id="category{{ $category->id }}"
+                                                    data-category-name="{{ strtolower($category->name) }}">
                                                 <label class="form-check-label" for="category{{ $category->id }}">
                                                     {{ $category->name }}
                                                 </label>
                                             </div>
                                         @endforeach
                                     </div>
+                                </div>
+
+                                <div class="mb-4 prescription-field" style="display: none;">
+                                    <label class="form-label">Lense Prescription Id</label>
+                                    <input type="number" name="lenses_prescription_id" class="form-control"
+                                        placeholder="Enter prescription ID (1-19)" min="1" max="19"
+                                        oninput="this.value = this.value.replace(/[^0-9]/g, ''); if(this.value > 19) this.value = 19; if(this.value < 1 && this.value != '') this.value = 1;">
                                 </div>
                             </div>
                             <div class="mb-4">
@@ -158,7 +169,8 @@
                         <div class="card-body">
                             <div class="mb-3">
                                 <label class="form-label">Main Image</label>
-                                <input type="file" name="main_image" id="mainImage" class="form-control @error('main_image') is-invalid @enderror" accept="image/*">
+                                <input type="file" name="main_image" id="mainImage"
+                                    class="form-control @error('main_image') is-invalid @enderror" accept="image/*">
                                 <small class="text-muted">Primary product image (required, max 2MB)</small>
                                 <div class="mt-2">
                                     <img id="mainImagePreview" src="#" alt="Preview"
@@ -178,9 +190,10 @@
                         <div class="card-body">
                             <div class="mb-3">
                                 <label class="form-label">3D/AR Image</label>
-                                <input type="file" name="virtual_try_on_image" id="virtualTryOnImage" class="form-control  @error('virtual_try_on_image') is-invalid @enderror"
+                                <input type="file" name="virtual_try_on_image" id="virtualTryOnImage"
+                                    class="form-control  @error('virtual_try_on_image') is-invalid @enderror"
                                     accept="image/*">
-                                        <small class="text-muted">Image optimized for virtual try-on feature (max 2MB)</small>
+                                <small class="text-muted">Image optimized for virtual try-on feature (max 2MB)</small>
                                 <div class="mt-2">
                                     <img id="virtualTryOnPreview" src="#" alt="Virtual Try-On Preview"
                                         style="max-width: 100%; max-height: 200px; display: none;" />
@@ -199,8 +212,8 @@
                         <div class="card-body">
                             <div class="mb-3">
                                 <label class="form-label">Stock Quantity</label>
-                                <input type="number" name="stock" class="form-control" placeholder="Available quantity"
-                                    min="0">
+                                <input type="number" name="stock" class="form-control"
+                                    placeholder="Available quantity" min="0">
                             </div>
                         </div>
                     </div>
@@ -211,7 +224,7 @@
 
     <script>
         // Auto-generate slug from product name
-        document.getElementById('productName').addEventListener('input', function () {
+        document.getElementById('productName').addEventListener('input', function() {
             const nameInput = this;
             const slugInput = document.getElementById('productSlug');
 
@@ -224,21 +237,21 @@
 
         function slugify(text) {
             return text.toString().toLowerCase()
-                .replace(/\s+/g, '-')           // Replace spaces with -
-                .replace(/[^\w\-]+/g, '')       // Remove all non-word chars
-                .replace(/\-\-+/g, '-')         // Replace multiple - with single -
-                .replace(/^-+/, '')             // Trim - from start of text
-                .replace(/-+$/, '');            // Trim - from end of text
+                .replace(/\s+/g, '-') // Replace spaces with -
+                .replace(/[^\w\-]+/g, '') // Remove all non-word chars
+                .replace(/\-\-+/g, '-') // Replace multiple - with single -
+                .replace(/^-+/, '') // Trim - from start of text
+                .replace(/-+$/, ''); // Trim - from end of text
         }
 
         // Preview Main Image
-        document.getElementById("mainImage").addEventListener("change", function (event) {
+        document.getElementById("mainImage").addEventListener("change", function(event) {
             const input = event.target;
             const preview = document.getElementById("mainImagePreview");
 
             if (input.files && input.files[0]) {
                 const reader = new FileReader();
-                reader.onload = function (e) {
+                reader.onload = function(e) {
                     preview.src = e.target.result;
                     preview.style.display = "block";
                 };
@@ -247,13 +260,13 @@
         });
 
         // Preview Virtual Try-On Image
-        document.getElementById("virtualTryOnImage").addEventListener("change", function (event) {
+        document.getElementById("virtualTryOnImage").addEventListener("change", function(event) {
             const input = event.target;
             const preview = document.getElementById("virtualTryOnPreview");
 
             if (input.files && input.files[0]) {
                 const reader = new FileReader();
-                reader.onload = function (e) {
+                reader.onload = function(e) {
                     preview.src = e.target.result;
                     preview.style.display = "block";
                 };
@@ -280,7 +293,7 @@
     </script>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', function() {
             const colorInputsContainer = document.getElementById('colorInputs');
             const addColorButton = document.getElementById('addColor');
 
@@ -312,9 +325,9 @@
                                     ${colorOptions.map(color => `<option value="${color}">${color}</option>`).join('')}
                                     <option value="custom">Custom Color...</option>
                                 </select>
-                                <input type="text" name="custom_color_name[]" 
-                                       class="form-control mt-2 custom-color-input" 
-                                       placeholder="Enter custom color" 
+                                <input type="text" name="custom_color_name[]"
+                                       class="form-control mt-2 custom-color-input"
+                                       placeholder="Enter custom color"
                                        id="custom-color-${colorFieldId}"
                                        style="display: none;">
                             </div>
@@ -334,13 +347,13 @@
                 colorInputsContainer.appendChild(colorField);
 
                 // Add event listener for remove button
-                colorField.querySelector('.remove-color').addEventListener('click', function () {
+                colorField.querySelector('.remove-color').addEventListener('click', function() {
                     colorInputsContainer.removeChild(colorField);
                 });
 
                 // Add event listener for color select change
                 const selectElement = colorField.querySelector('.color-select');
-                selectElement.addEventListener('change', function () {
+                selectElement.addEventListener('change', function() {
                     const customInput = colorField.querySelector('.custom-color-input');
                     if (this.value === 'custom') {
                         customInput.style.display = 'block';
@@ -352,6 +365,58 @@
                     }
                 });
             }
+        });
+    </script>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cache DOM elements
+            const checkboxes = document.querySelectorAll('.category-checkbox');
+            const prescriptionField = document.querySelector('.prescription-field');
+
+            // Only proceed if elements exist
+            if (!prescriptionField || checkboxes.length === 0) return;
+
+            const prescriptionInput = prescriptionField.querySelector('input');
+
+            // Add validation to the input
+            if (prescriptionInput) {
+                prescriptionInput.addEventListener('input', function() {
+                    // Ensure value is between 1-19
+                    let value = parseInt(this.value);
+                    if (isNaN(value)) {
+                        this.value = '';
+                    } else {
+                        if (value < 1) this.value = 1;
+                        if (value > 19) this.value = 19;
+                    }
+                });
+            }
+
+            // Create a single event handler for better performance
+            function handleCategoryChange() {
+                const lensesChecked = Array.from(checkboxes).some(cb =>
+                    cb.checked && cb.dataset.categoryName.toLowerCase().includes('lens')
+                );
+
+                // Toggle visibility and requirement
+                prescriptionField.style.display = lensesChecked ? 'block' : 'none';
+
+                if (prescriptionInput) {
+                    prescriptionInput.required = lensesChecked;
+                    // Clear value when hidden
+                    if (!lensesChecked) prescriptionInput.value = '';
+                }
+            }
+
+            // Attach event listeners
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', handleCategoryChange);
+            });
+
+            // Initialize state on page load
+            handleCategoryChange();
         });
     </script>
 @endsection

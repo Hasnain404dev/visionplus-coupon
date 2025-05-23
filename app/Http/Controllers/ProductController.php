@@ -54,6 +54,7 @@ class ProductController extends Controller
             'discountprice' => 'nullable|numeric|lte:price',
             'longDescription' => 'nullable|string',
             'stock' => 'nullable|string',
+            'lenses_prescription_id' => 'nullable|string',
             'main_image' => 'nullable|image',
             'color_name' => 'array',
             'color_name.*' => 'nullable|string', // Changed from 'string' to 'nullable|string'
@@ -111,6 +112,7 @@ class ProductController extends Controller
             'tags' => $request->tags,
             'stock' => $request->stock,
             'main_image' => $mainImageName,
+            'lenses_prescription_id' => $request->lenses_prescription_id,
             'virtual_try_on_image' => $virtualTryOnImageName,
         ]);
 
@@ -144,6 +146,7 @@ class ProductController extends Controller
             'price' => 'required|numeric',
             'discountprice' => 'nullable|numeric|lte:price',
             'main_image' => 'nullable|image',
+
             'existing_color_name' => 'array',
             'existing_color_name.*' => 'nullable|string',
             'existing_color_image' => 'array',
@@ -205,6 +208,7 @@ class ProductController extends Controller
             'rim' => $request->rim,
             'status' => $request->status,
             'tags' => $request->tags,
+            'lenses_prescription_id' => $request->lenses_prescription_id,
             'stock' => $request->stock,
             'main_image' => $mainImageName,
             'virtual_try_on_image' => $virtualTryOnImageName,

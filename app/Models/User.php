@@ -59,4 +59,18 @@ class User extends Authenticatable
             get: fn ($value) =>  ["user", "admin"][$value],
         );
     }
+
+
+     public function orders()
+    {
+        return $this->hasMany(Order::class);
+    }
+
+    /**
+     * Get the customer record associated with the user
+     */
+    public function customer()
+    {
+        return $this->hasOne(Customer::class);
+    }
 }

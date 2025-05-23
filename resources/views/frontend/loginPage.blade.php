@@ -23,7 +23,7 @@
                                         <div class="heading_s1">
                                             <h3 class="mb-30">Login</h3>
                                         </div>
-                                        <form method="POST" action="{{ route('login.submit') }}">
+                                        <form method="POST" action="{{ route('login') }}">
                                             @csrf
 
                                             <div class="form-group">
@@ -80,25 +80,54 @@
                                         <div class="heading_s1">
                                             <h3 class="mb-30">Create an Account</h3>
                                         </div>
-                                        <p class="mb-50 font-sm">
-                                            Your personal data will be used to support your experience throughout this
-                                            website, to manage access to your account, and for other purposes described in
-                                            our privacy policy
-                                        </p>
-                                        <form method="post">
+                                        <form method="POST" action="{{ route('register') }}">
+                                            @csrf
                                             <div class="form-group">
-                                                <input type="text" required="" name="username" placeholder="Username">
+                                                <input id="name" type="text"
+                                                    class="form-control @error('name') is-invalid @enderror" name="name"
+                                                    value="{{ old('name') }}" required autocomplete="name" autofocus>
+
+                                                @error('name')
+                                                    <span class="invalid-feedback" role="alert">
+                                                        <strong>{{ $message }}</strong>
+                                                    </span>
+                                                @enderror
                                             </div>
                                             <div class="form-group">
-                                                <input type="text" required="" name="email" placeholder="Email">
+                                                {{-- <input type="text" required="" name="email" placeholder="Email"> --}}
+
+                                                <input id="email" type="email"
+                                                    class="form-control @error('email') is-invalid @enderror" name="email"
+                                                    value="{{ old('email') }}" required autocomplete="email">
+
+                                                @error('email')
+                                                    <span class="invalid-feedback" role="alert">
+                                                        <strong>{{ $message }}</strong>
+                                                    </span>
+                                                @enderror
                                             </div>
                                             <div class="form-group">
-                                                <input required="" type="password" name="password"
-                                                    placeholder="Password">
+                                                {{-- <input required="" type="password" name="password"
+                                                    placeholder="Password"> --}}
+
+
+                                                <input id="password" type="password"
+                                                    class="form-control @error('password') is-invalid @enderror"
+                                                    name="password" required autocomplete="new-password">
+
+                                                @error('password')
+                                                    <span class="invalid-feedback" role="alert">
+                                                        <strong>{{ $message }}</strong>
+                                                    </span>
+                                                @enderror
                                             </div>
                                             <div class="form-group">
-                                                <input required="" type="password" name="password"
-                                                    placeholder="Confirm password">
+                                                {{-- <input required="" type="password" name="password"
+                                                    placeholder="Confirm password"> --}}
+
+                                                <input id="password-confirm" type="password" class="form-control"
+                                                    name="password_confirmation" required autocomplete="new-password">
+
                                             </div>
                                             <div class="login_footer form-group">
                                                 <div class="chek-form">
@@ -117,18 +146,6 @@
                                                     name="login">Submit &amp; Register</button>
                                             </div>
                                         </form>
-                                        <div class="divider-text-center mt-15 mb-15">
-                                            <span> or</span>
-                                        </div>
-                                        <ul class="btn-login list_none text-center mb-15">
-                                            <li><a href="#" class="btn btn-facebook hover-up mb-lg-0 mb-sm-4">Login
-                                                    With Facebook</a></li>
-                                            <li><a href="#" class="btn btn-google hover-up">Login With Google</a>
-                                            </li>
-                                        </ul>
-                                        <div class="text-muted text-center">Already have an account? <a
-                                                href="#">Sign
-                                                in now</a></div>
                                     </div>
                                 </div>
                             </div>

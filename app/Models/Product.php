@@ -20,6 +20,7 @@ class Product extends Model
         'shape',
         'rim',
         'category',
+        'lenses_prescription_id',
         'tags',
         'stock',
         'main_image',
@@ -43,5 +44,5 @@ class Product extends Model
     {
         return $this->hasMany(Review::class)->where('status', 'approved');
     }
-    
+
 }

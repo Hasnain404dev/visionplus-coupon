@@ -101,10 +101,17 @@
                                                 <a href="{{ route('frontend.productDetail', $product) }}">
                                                     <img class="default-img"
                                                         src="{{ asset('uploads/products/' . $product->main_image) }}"
-                                                        alt="" />
-                                                    <img class="hover-img"
-                                                        src="{{ asset('uploads/products/' . $product->main_image) }}"
-                                                        alt="" />
+                                                        alt="{{ $product->name }}" />
+
+                                                    @if ($product->colors->isNotEmpty() && $product->colors[0]->image)
+                                                        <img class="hover-img"
+                                                            src="{{ asset('uploads/products/colors/' . $product->colors[0]->image) }}"
+                                                            alt="{{ $product->name }}" />
+                                                    @else
+                                                        <img class="hover-img"
+                                                            src="{{ asset('uploads/products/' . $product->main_image) }}"
+                                                            alt="{{ $product->name }}" />
+                                                    @endif
                                                 </a>
                                             </div>
                                             <div class="product-action-1">

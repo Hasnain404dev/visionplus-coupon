@@ -26,6 +26,7 @@ return new class extends Migration
             $table->string('shape')->nullable();
             $table->string('rim')->nullable();
             $table->string('category')->nullable();
+            $table->unsignedBigInteger('lenses_prescription_id')->nullable();
             $table->string('status')->nullable();
             $table->string('tags')->nullable();
             $table->string('stock')->nullable();
