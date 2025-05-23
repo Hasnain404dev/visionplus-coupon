@@ -76,7 +76,8 @@
                                                     <div>
                                                         <img id="main-product-image"
                                                             src="{{ asset('uploads/products/colors/' . $color->image) }}"
-                                                            alt="{{ $product->name }} - {{ $color->color_name }}" class="thumbnail"
+                                                            alt="{{ $product->name }} - {{ $color->color_name }}"
+                                                            class="thumbnail"
                                                             data-image="{{ asset('uploads/products/colors/' . $color->image) }}">
                                                     </div>
                                                 @endif
@@ -117,7 +118,7 @@
                                                 <strong class="mr-10">Color</strong>
                                                 <ul class="list-filter color-filter">
                                                     @foreach ($product->colors as $color)
-                                                        @if ($color->image && !empty($color->color_name))
+                                                        @if ($color->image && !empty($color->color_name) && strtolower($color->color_name) !== 'custom')
                                                             <li>
                                                                 <button type="button" class="color-button"
                                                                     data-image="{{ asset('uploads/products/colors/' . $color->image) }}"
@@ -135,7 +136,8 @@
                                         <div class="bt-1 border-color-1 mt-30 mb-30"></div>
                                         <div class="detail-extralink" style="display: flex;">
                                             <div class="detail-qty border radius">
-                                                <a href="#" class="qty-down"><i class="fi-rs-angle-small-down"></i></a>
+                                                <a href="#" class="qty-down"><i
+                                                        class="fi-rs-angle-small-down"></i></a>
                                                 <span class="qty-val">1</span>
                                                 <a href="#" class="qty-up"><i class="fi-rs-angle-small-up"></i></a>
                                             </div>
@@ -144,7 +146,8 @@
                                                     style="display: inline;">
                                                     @csrf
                                                     <input type="hidden" name="product_id" value="{{ $product->id }}">
-                                                    <input type="hidden" name="quantity" value="1" class="quantity-input">
+                                                    <input type="hidden" name="quantity" value="1"
+                                                        class="quantity-input">
                                                     <button type="submit" class="button button-add-to-cart">Add to
                                                         cart</button>
                                                 </form>
@@ -170,7 +173,8 @@
                                                 On WhatsApp</a>
 
                                             @if ($product->virtual_try_on_image)
-                                                <a class="select-lens" href="{{ route('virtual.try.on', $product->slug) }}">Try
+                                                <a class="select-lens"
+                                                    href="{{ route('virtual.try.on', $product->slug) }}">Try
                                                     On</a>
                                             @endif
                                         </div>
@@ -186,7 +190,8 @@
                                             </li>
                                             <li>Availability:
                                                 @if ($product->stock > 0)
-                                                    <span class="in-stock text-success ml-5">{{ $product->stock }} Items In
+                                                    <span class="in-stock text-success ml-5">{{ $product->stock }} Items
+                                                        In
                                                         Stock</span>
                                                 @else
                                                     <span class="out-of-stock text-danger ml-5">Out of Stock</span>
@@ -276,7 +281,8 @@
                                                                         <div class="review-images mt-2">
                                                                             <div class="row">
                                                                                 @foreach ($review->images as $image)
-                                                                                    <div class="col-md-3 col-sm-4 col-6 mb-2">
+                                                                                    <div
+                                                                                        class="col-md-3 col-sm-4 col-6 mb-2">
                                                                                         <a href="{{ asset('uploads/reviews/' . $image->image) }}"
                                                                                             target="_blank">
                                                                                             <img src="{{ asset('uploads/reviews/' . $image->image) }}"
@@ -315,14 +321,13 @@
                                         <div class="row">
                                             <div class="col-lg-8 col-md-12">
                                                 <form class="form-contact comment_form"
-                                                    action="{{ route('frontend.review.store', $product) }}" method="POST"
-                                                    enctype="multipart/form-data">
+                                                    action="{{ route('frontend.review.store', $product) }}"
+                                                    method="POST" enctype="multipart/form-data">
                                                     @csrf
                                                     <div class="row">
                                                         <div class="col-12">
                                                             <div class="form-group">
-                                                                <textarea class="form-control w-100" name="comment"
-                                                                    id="comment" cols="30" rows="9"
+                                                                <textarea class="form-control w-100" name="comment" id="comment" cols="30" rows="9"
                                                                     placeholder="Write Comment" required></textarea>
                                                             </div>
                                                         </div>
@@ -341,8 +346,8 @@
                                                         <div class="col-12">
                                                             <div class="form-group">
                                                                 <label for="rating">Rating</label>
-                                                                <select class="form-control" name="rating" id="rating"
-                                                                    required>
+                                                                <select class="form-control" name="rating"
+                                                                    id="rating" required>
                                                                     <option value="">Select Rating</option>
                                                                     <option value="5">5 Stars - Excellent</option>
                                                                     <option value="4">4 Stars - Very Good</option>
@@ -401,11 +406,13 @@
                                                                 href="{{ route('frontend.quick-view', $relatedProduct) }}"
                                                                 data-bs-toggle="modal" data-bs-target="#quickViewModal"><i
                                                                     class="fi-rs-search"></i></a>
-                                                            <a aria-label="Add To Wishlist" class="action-btn small hover-up"
+                                                            <a aria-label="Add To Wishlist"
+                                                                class="action-btn small hover-up"
                                                                 href="shop-wishlist.html" tabindex="0"><i
                                                                     class="fi-rs-heart"></i></a>
                                                         </div>
-                                                        <div class="product-badges product-badges-position product-badges-mrg">
+                                                        <div
+                                                            class="product-badges product-badges-position product-badges-mrg">
                                                             @if ($relatedProduct->status == 'featured')
                                                                 <span class="hot">Featured</span>
                                                             @elseif($relatedProduct->status == 'new')
@@ -441,7 +448,7 @@
     </main>
 
     <script>
-        $(document).ready(function () {
+        $(document).ready(function() {
             // Initialize product image slider
             $('.product-image-slider').slick({
                 slidesToShow: 1,
@@ -463,16 +470,16 @@
         });
     </script>
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', function() {
             // Quantity buttons
-            $('.qty-up').on('click', function (e) {
+            $('.qty-up').on('click', function(e) {
                 e.preventDefault();
                 let val = parseInt($('.qty-val').text());
                 $('.qty-val').text(val + 1);
                 $('.quantity-input').val(val + 1);
             });
 
-            $('.qty-down').on('click', function (e) {
+            $('.qty-down').on('click', function(e) {
                 e.preventDefault();
                 let val = parseInt($('.qty-val').text());
                 if (val > 1) {
@@ -484,12 +491,12 @@
     </script>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', function() {
             const mainImage = document.getElementById('main-product-image');
             const colorButtons = document.querySelectorAll('.color-button');
 
             colorButtons.forEach(button => {
-                button.addEventListener('click', function () {
+                button.addEventListener('click', function() {
                     const image = this.getAttribute('data-image');
 
                     if (mainImage && image) {

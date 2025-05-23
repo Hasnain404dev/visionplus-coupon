@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('colors', function (Blueprint $table) {
             $table->id();
-            $table->string('color_name'); // e.g., Red, Green, Blue
+            $table->string('color_name')->nullable(); // e.g., Red, Green, Blue
             $table->string('image'); // Image path for the color variation
             $table->foreignId('product_id')->constrained('products')->onDelete('cascade');
             $table->timestamps();

@@ -42,7 +42,7 @@
 
             <script>
                 // Show the modal when page loads if it exists
-                document.addEventListener('DOMContentLoaded', function () {
+                document.addEventListener('DOMContentLoaded', function() {
                     if (document.getElementById('onloadModal')) {
                         var modal = new bootstrap.Modal(document.getElementById('onloadModal'));
                         modal.show();
@@ -71,7 +71,8 @@
                                             {{ $slider->paragraph }}
                                         </p>
                                         @if ($slider->button_name && $slider->button_link)
-                                            <a class="animated btn btn-brush btn-brush-3" href="{{ $slider->button_link }}">
+                                            <a class="animated btn btn-brush btn-brush-3"
+                                                href="{{ $slider->button_link }}">
                                                 {{ $slider->button_name }}
                                             </a>
                                         @endif
@@ -175,14 +176,25 @@
                                             <div class="product-img product-img-zoom">
                                                 <a href="{{ route('frontend.productDetail', $product) }}">
                                                     <img class="default-img"
-                                                        src="{{ asset('uploads/products/' . $product->main_image) }}" alt="" />
-                                                    <img class="hover-img" src="{{ asset($product->main_image) }}" alt="" />
+                                                        src="{{ asset('uploads/products/' . $product->main_image) }}"
+                                                        alt="{{ $product->name }}" />
+
+                                                    @if ($product->colors->isNotEmpty() && $product->colors[0]->image)
+                                                        <img class="hover-img"
+                                                            src="{{ asset('uploads/products/colors/' . $product->colors[0]->image) }}"
+                                                            alt="{{ $product->name }}" />
+                                                    @else
+                                                        <img class="hover-img"
+                                                            src="{{ asset('uploads/products/' . $product->main_image) }}"
+                                                            alt="{{ $product->name }}" />
+                                                    @endif
                                                 </a>
                                             </div>
                                             <div class="product-action-1">
                                                 <a aria-label="Quick view" class="action-btn hover-up quick-view-btn"
-                                                    href="{{ route('frontend.quick-view', $product) }}" data-bs-toggle="modal"
-                                                    data-bs-target="#quickViewModal" data-product-id="{{ $product->id }}">
+                                                    href="{{ route('frontend.quick-view', $product) }}"
+                                                    data-bs-toggle="modal" data-bs-target="#quickViewModal"
+                                                    data-product-id="{{ $product->id }}">
                                                     <i class="fi-rs-eye"></i>
                                                 </a>
                                                 <a aria-label="Add To Wishlist" class="action-btn hover-up"
@@ -191,8 +203,8 @@
                                                     <i class="fi-rs-heart"></i>
                                                 </a>
                                                 <form id="add-to-wishlist-{{ $product->id }}"
-                                                    action="{{ route('frontend.addToWishList', $product) }}" method="POST"
-                                                    style="display: none;">
+                                                    action="{{ route('frontend.addToWishList', $product) }}"
+                                                    method="POST" style="display: none;">
                                                     @csrf
                                                 </form>
                                             </div>
@@ -221,7 +233,7 @@
                                                     href="{{ route('frontend.productDetail', $product) }}">{{ $product->name }}</a>
                                             </h2>
                                             {{-- <span>{{ $product->discount }}% off</span> --}}
-                                            
+
                                             <div class="product-price">
                                                 <span>{{ $product->discountprice ?? $product->price }}</span>
                                                 @if ($product->discountprice)
@@ -252,14 +264,17 @@
                                             <div class="product-img product-img-zoom">
                                                 <a href="{{ route('frontend.productDetail', $product) }}">
                                                     <img class="default-img"
-                                                        src="{{ asset('uploads/products/' . $product->main_image) }}" alt="" />
-                                                    <img class="hover-img" src="{{ asset($product->main_image) }}" alt="" />
+                                                        src="{{ asset('uploads/products/' . $product->main_image) }}"
+                                                        alt="" />
+                                                    <img class="hover-img" src="{{ asset($product->main_image) }}"
+                                                        alt="" />
                                                 </a>
                                             </div>
                                             <div class="product-action-1">
                                                 <a aria-label="Quick view" class="action-btn hover-up quick-view-btn"
-                                                    href="{{ route('frontend.quick-view', $product) }}" data-bs-toggle="modal"
-                                                    data-bs-target="#quickViewModal" data-product-id="{{ $product->id }}">
+                                                    href="{{ route('frontend.quick-view', $product) }}"
+                                                    data-bs-toggle="modal" data-bs-target="#quickViewModal"
+                                                    data-product-id="{{ $product->id }}">
                                                     <i class="fi-rs-eye"></i>
                                                 </a>
                                                 <a aria-label="Add To Wishlist" class="action-btn hover-up"
@@ -268,8 +283,8 @@
                                                     <i class="fi-rs-heart"></i>
                                                 </a>
                                                 <form id="add-to-wishlist-{{ $product->id }}"
-                                                    action="{{ route('frontend.addToWishList', $product) }}" method="POST"
-                                                    style="display: none;">
+                                                    action="{{ route('frontend.addToWishList', $product) }}"
+                                                    method="POST" style="display: none;">
                                                     @csrf
                                                 </form>
                                             </div>
@@ -330,14 +345,17 @@
                                             <div class="product-img product-img-zoom">
                                                 <a href="{{ route('frontend.productDetail', $product) }}">
                                                     <img class="default-img"
-                                                        src="{{ asset('uploads/products/' . $product->main_image) }}" alt="" />
-                                                    <img class="hover-img" src="{{ asset($product->main_image) }}" alt="" />
+                                                        src="{{ asset('uploads/products/' . $product->main_image) }}"
+                                                        alt="" />
+                                                    <img class="hover-img" src="{{ asset($product->main_image) }}"
+                                                        alt="" />
                                                 </a>
                                             </div>
                                             <div class="product-action-1">
                                                 <a aria-label="Quick view" class="action-btn hover-up quick-view-btn"
-                                                    href="{{ route('frontend.quick-view', $product) }}" data-bs-toggle="modal"
-                                                    data-bs-target="#quickViewModal" data-product-id="{{ $product->id }}">
+                                                    href="{{ route('frontend.quick-view', $product) }}"
+                                                    data-bs-toggle="modal" data-bs-target="#quickViewModal"
+                                                    data-product-id="{{ $product->id }}">
                                                     <i class="fi-rs-eye"></i>
                                                 </a>
                                                 <a aria-label="Add To Wishlist" class="action-btn hover-up"
@@ -346,8 +364,8 @@
                                                     <i class="fi-rs-heart"></i>
                                                 </a>
                                                 <form id="add-to-wishlist-{{ $product->id }}"
-                                                    action="{{ route('frontend.addToWishList', $product) }}" method="POST"
-                                                    style="display: none;">
+                                                    action="{{ route('frontend.addToWishList', $product) }}"
+                                                    method="POST" style="display: none;">
                                                     @csrf
                                                 </form>
                                             </div>
@@ -428,9 +446,11 @@
                             <div class="card-1">
                                 <figure class="img-hover-scale overflow-hidden">
                                     <a href="{{ route('frontend.productDetail', $product) }}"><img
-                                            src="{{ asset('uploads/products/' . $product->main_image) }}" alt="" /></a>
+                                            src="{{ asset('uploads/products/' . $product->main_image) }}"
+                                            alt="" /></a>
                                 </figure>
-                                <h5><a href="{{ route('frontend.productDetail', $product) }}">{{ $product->name }}</a></h5>
+                                <h5><a href="{{ route('frontend.productDetail', $product) }}">{{ $product->name }}</a>
+                                </h5>
                             </div>
                         @endforeach
 
@@ -489,8 +509,10 @@
                                     <div class="product-img product-img-zoom">
                                         <a href="{{ route('frontend.productDetail', $product) }}">
                                             <img class="default-img"
-                                                src="{{ asset('uploads/products/' . $product->main_image) }}" alt="" />
-                                            <img class="hover-img" src="{{ asset('uploads/products/' . $product->main_image) }}"
+                                                src="{{ asset('uploads/products/' . $product->main_image) }}"
+                                                alt="" />
+                                            <img class="hover-img"
+                                                src="{{ asset('uploads/products/' . $product->main_image) }}"
                                                 alt="" />
                                         </a>
                                     </div>
@@ -500,7 +522,8 @@
                                             data-bs-target="#quickViewModal" data-product-id="{{ $product->id }}">
                                             <i class="fi-rs-eye"></i>
                                         </a>
-                                        <a aria-label="Add To Wishlist" class="action-btn hover-up" href="javascript:void(0);"
+                                        <a aria-label="Add To Wishlist" class="action-btn hover-up"
+                                            href="javascript:void(0);"
                                             onclick="event.preventDefault(); document.getElementById('add-to-wishlist-{{ $product->id }}').submit();">
                                             <i class="fi-rs-heart"></i>
                                         </a>
@@ -516,7 +539,8 @@
                                 </div>
                                 <div class="product-content-wrap">
                                     <h2>
-                                        <a href="{{ route('frontend.productDetail', $product) }}">{{ $product->name }}</a>
+                                        <a
+                                            href="{{ route('frontend.productDetail', $product) }}">{{ $product->name }}</a>
                                     </h2>
                                     {{-- <div class="rating-result" title="90%">
                                         <span> </span>
@@ -541,7 +565,8 @@
             <div class="container">
                 <div class="row">
                     <div class="col-lg-6 deal-co">
-                        <div class="deal wow fadeIn animated mb-md-4 mb-sm-4 mb-lg-0" style="
+                        <div class="deal wow fadeIn animated mb-md-4 mb-sm-4 mb-lg-0"
+                            style="
                                   background-image: url('frontend/assets/imgs/banner/menu-banner-7.jpg');
                                 ">
                             <div class="deal-bottom">
@@ -551,24 +576,25 @@
                         </div>
                     </div>
                     <div class="col-lg-6 deal-co">
-                        <div class="deal wow fadeIn animated" style="
+                        <div class="deal wow fadeIn animated"
+                            style="
                                   background-image: url('frontend/assets/imgs/banner/menu-banner-8.jpg');
                                 ">
                             <!-- <div class="deal-top">
-                                                                                                                        <h2 class="text-brand">Men Clothing</h2>
-                                                                                                                        <h5>Shirt & Bag</h5>
-                                                                                                                    </div> -->
+                                                                                                                            <h2 class="text-brand">Men Clothing</h2>
+                                                                                                                            <h5>Shirt & Bag</h5>
+                                                                                                                        </div> -->
                             <!-- <div class="deal-content">
-                                                                                                                        <h6 class="product-title"><a href="shop-product-full.html">Try something new on
-                                                                                                                                vacation</a></h6>
-                                                                                                                        <div class="product-price"><span class="new-price">$178.00</span><span
-                                                                                                                                class="old-price">$256.99</span></div>
-                                                                                                                    </div> -->
+                                                                                                                            <h6 class="product-title"><a href="shop-product-full.html">Try something new on
+                                                                                                                                    vacation</a></h6>
+                                                                                                                            <div class="product-price"><span class="new-price">$178.00</span><span
+                                                                                                                                    class="old-price">$256.99</span></div>
+                                                                                                                        </div> -->
                             <div class="deal-bottom">
                                 <!-- <p>Hurry Up! Offer End In:</p>
-                                                                                                                        <div class="deals-countdown" data-countdown="2026/03/25 00:00:00"></div> -->
+                                                                                                                            <div class="deals-countdown" data-countdown="2026/03/25 00:00:00"></div> -->
                                 <!-- <a href="shop-grid-right.html" class="btn hover-up">Shop Now <i
-                                                                                                                                class="fi-rs-arrow-right"></i></a> -->
+                                                                                                                                    class="fi-rs-arrow-right"></i></a> -->
                             </div>
                         </div>
                     </div>
@@ -586,16 +612,16 @@
                     </div>
                     <div class="carausel-6-columns text-center" id="carausel-6-columns-3">
                         <div class="brand-logo">
-                            <img class="img-grey-hover-brand img-grey-hover" src="frontend/assets/imgs/banner/ziesslogo.jpg"
-                                alt="" />
+                            <img class="img-grey-hover-brand img-grey-hover"
+                                src="frontend/assets/imgs/banner/ziesslogo.jpg" alt="" />
                         </div>
                         <div class="brand-logo">
-                            <img class="img-grey-hover-brand img-grey-hover" src="frontend/assets/imgs/banner/privologo.png"
-                                alt="" />
+                            <img class="img-grey-hover-brand img-grey-hover"
+                                src="frontend/assets/imgs/banner/privologo.png" alt="" />
                         </div>
                         <div class="brand-logo">
-                            <img class="img-grey-hover-brand img-grey-hover" src="frontend/assets/imgs/banner/freshlook.png"
-                                alt="" />
+                            <img class="img-grey-hover-brand img-grey-hover"
+                                src="frontend/assets/imgs/banner/freshlook.png" alt="" />
                         </div>
                         <div class="brand-logo">
                             <img class="img-grey-hover-brand img-grey-hover"
@@ -610,8 +636,8 @@
                                 src="frontend/assets/imgs/banner/optianologo.jpg" alt="" />
                         </div>
                         <div class="brand-logo">
-                            <img class="img-grey-hover-brand img-grey-hover" src="frontend/assets/imgs/banner/hi-qlogo.png"
-                                alt="" />
+                            <img class="img-grey-hover-brand img-grey-hover"
+                                src="frontend/assets/imgs/banner/hi-qlogo.png" alt="" />
                         </div>
                     </div>
                 </div>
@@ -648,15 +674,18 @@
                                             <div class="product-img product-img-zoom">
                                                 <a href="{{ route('frontend.productDetail', $product) }}">
                                                     <img class="default-img"
-                                                        src="{{ asset('uploads/products/' . $product->main_image) }}" alt="" />
+                                                        src="{{ asset('uploads/products/' . $product->main_image) }}"
+                                                        alt="" />
                                                     <img class="hover-img"
-                                                        src="{{ asset('uploads/products/' . $product->main_image) }}" alt="" />
+                                                        src="{{ asset('uploads/products/' . $product->main_image) }}"
+                                                        alt="" />
                                                 </a>
                                             </div>
                                             <div class="product-action-1">
                                                 <a aria-label="Quick view" class="action-btn hover-up quick-view-btn"
-                                                    href="{{ route('frontend.quick-view', $product) }}" data-bs-toggle="modal"
-                                                    data-bs-target="#quickViewModal" data-product-id="{{ $product->id }}">
+                                                    href="{{ route('frontend.quick-view', $product) }}"
+                                                    data-bs-toggle="modal" data-bs-target="#quickViewModal"
+                                                    data-product-id="{{ $product->id }}">
                                                     <i class="fi-rs-eye"></i>
                                                 </a>
                                                 <a aria-label="Add To Wishlist" class="action-btn hover-up"
@@ -665,8 +694,8 @@
                                                     <i class="fi-rs-heart"></i>
                                                 </a>
                                                 <form id="add-to-wishlist-{{ $product->id }}"
-                                                    action="{{ route('frontend.addToWishList', $product) }}" method="POST"
-                                                    style="display: none;">
+                                                    action="{{ route('frontend.addToWishList', $product) }}"
+                                                    method="POST" style="display: none;">
                                                     @csrf
                                                 </form>
                                             </div>
@@ -695,7 +724,7 @@
                                                     href="{{ route('frontend.productDetail', $product) }}">{{ $product->name }}</a>
                                             </h2>
 
-                                                    <span>{{ $product->discount }} % off</span>
+                                            <span>{{ $product->discount }} % off</span>
 
                                             <div class="product-price">
                                                 <div class="product-price">
