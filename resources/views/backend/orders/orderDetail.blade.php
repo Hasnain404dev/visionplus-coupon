@@ -238,15 +238,18 @@
                                                                     @endif
                                                                 @endif
                                                             @endif
+
+                                                            @if($item->prescription->prescription_type == 'upload')
+                                                                <tr>
+                                                                    <th>Prescription Image:</th>
+                                                                    <td colspan="2">
+                                                                        <img  src="{{ asset($item->prescription->prescription_image) }}"
+                                                                                alt="Prescription Image" class="img-fluid" width="100%" height="auto" style="">
+                                                                    </td>
+                                                                </tr>
+                                                            @endif
                                                         </tbody>
                                                     </table>
-
-                                                    @if($item->prescription->image_uploaded && $item->prescription->prescription_image)
-                                                        <div class="mt-3">
-                                                            <a href="{{ asset('uploads/prescriptions/' . $item->prescription->prescription_image) }}"
-                                                               class="btn btn-primary" target="_blank">View Prescription Image</a>
-                                                        </div>
-                                                    @endif
                                                 </div>
                                             </div>
                                         @endif
