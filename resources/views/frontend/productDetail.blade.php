@@ -204,9 +204,11 @@
                                                     href="{{ route('virtual.try.on', $product->slug) }}">Try
                                                     On</a>
                                             @endif
-                                            <a class="select-lens"
-                                                href="{{ route('virtual.try.on.3d', $product->slug) }}">3D Try
-                                                On</a>
+                                            @if ($product->threeD_try_on_name)
+                                                <a class="select-lens"
+                                                    href="{{ route('virtual.try.on.3d', $product->slug) }}">3D Try
+                                                    On</a>
+                                            @endif
                                         </div>
                                         <ul class="product-meta font-xs color-grey mt-50">
                                             <li class="mb-5">SKU: <a href="#">{{ $product->id }}</a></li>

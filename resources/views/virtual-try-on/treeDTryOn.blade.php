@@ -119,7 +119,7 @@
 
       <div class='header'>
         <div class="headerTitle">
-          Glasses Virtual Try-On
+          {{ $product->name }} Virtual Try-On
         </div>
       </div>
 
