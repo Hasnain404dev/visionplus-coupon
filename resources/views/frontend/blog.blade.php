@@ -5,7 +5,7 @@
         <div class="page-header breadcrumb-wrap">
             <div class="container">
                 <div class="breadcrumb">
-                    <a href="index.html" rel="nofollow">Home</a>
+                    <a href="{{ route('frontend.home') }}" rel="nofollow">Home</a>
                     <span></span> Blog <span></span> Technology
                 </div>
             </div>
@@ -23,14 +23,14 @@
                                     <div class="col-lg-4">
                                         <article class="wow fadeIn animated hover-up mb-30">
                                             <div class="post-thumb img-hover-scale">
-                                                <a href="blog-post-fullwidth.html">
+                                                <a href="{{ route('frontend.blogDetail', $blog) }}">
                                                     <img src="{{ asset('uploads/blogs/' . $blog->image) }}"
                                                         alt="" />
                                                 </a>
                                             </div>
                                             <div class="entry-content-2">
                                                 <h3 class="post-title mb-15">
-                                                    <a href="blog-post-fullwidth.html">{{ $blog->title }}</a>
+                                                    <a href="{{ route('frontend.blogDetail', $blog) }}}}">{{ $blog->title }}</a>
                                                 </h3>
                                                 <p class="post-exerpt mb-30">
                                                     {{ $blog->description}}

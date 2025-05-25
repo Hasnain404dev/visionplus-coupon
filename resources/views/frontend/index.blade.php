@@ -224,7 +224,7 @@
                                         </div>
                                         <div class="product-content-wrap">
                                             <div class="product-category">
-                                                <a href="shop-grid-right.html">
+                                                <a href="#">
                                                     {{ $product->categories->pluck('name')->implode(', ') }}
                                                 </a>
                                             </div>
@@ -314,7 +314,7 @@
                                         </div>
                                         <div class="product-content-wrap">
                                             <div class="product-category">
-                                                <a href="shop-grid-right.html">
+                                                <a href="#">
                                                     {{ $product->categories->pluck('name')->implode(', ') }}
                                                 </a>
                                             </div>
@@ -401,7 +401,7 @@
                                         </div>
                                         <div class="product-content-wrap">
                                             <div class="product-category">
-                                                <a href="shop-grid-right.html">
+                                                <a href="#">
                                                     {{ $product->categories->pluck('name')->implode(', ') }}
                                                 </a>
                                             </div>
@@ -445,7 +445,7 @@
                             This is Demo Image <br />Demo poster laga h replace nhi krna
                             kuch b
                         </h1>
-                        <a href="shop-grid-right.html" class="btn">Learn More <i class="fi-rs-arrow-right"></i></a>
+                        <a href="#" class="btn">Learn More <i class="fi-rs-arrow-right"></i></a>
                     </div>
                 </div>
             </div>
@@ -484,7 +484,7 @@
                             <div class="banner-text">
                                 <span>Elevating Your Style</span>
                                 <h4>Strong Look<br />Eyeglasses for Men</h4>
-                                <a href="shop-fullwidth.html">Shop Now <i class="fi-rs-arrow-right"></i></a>
+                                <a href="{{ route('frontend.shop') }}">Shop Now <i class="fi-rs-arrow-right"></i></a>
                             </div>
                         </div>
                     </div>
@@ -494,7 +494,7 @@
                             <div class="banner-text">
                                 <span>Beauty Meets Clarity</span>
                                 <h4>Bright Style<br />Eyeglasses for Women</h4>
-                                <a href="shop-fullwidth.html">Shop Now <i class="fi-rs-arrow-right"></i></a>
+                                <a href="{{ route('frontend.shop') }}">Shop Now <i class="fi-rs-arrow-right"></i></a>
                             </div>
                         </div>
                     </div>
@@ -504,7 +504,7 @@
                             <div class="banner-text">
                                 <span>New Arrivals</span>
                                 <h4>Fun & Clear<br />Eyeglasses for Kids</h4>
-                                <a href="shop-fullwidth.html">Shop Now <i class="fi-rs-arrow-right"></i></a>
+                                <a href="{{ route('frontend.shop') }}">Shop Now <i class="fi-rs-arrow-right"></i></a>
                             </div>
                         </div>
                     </div>
@@ -594,7 +594,7 @@
                                 ">
                             <div class="deal-bottom">
 
-                                <a href="shop-grid-right.html" class=""></a>
+                                <a href="#" class=""></a>
                             </div>
                         </div>
                     </div>
@@ -603,21 +603,9 @@
                             style="
                                   background-image: url('frontend/assets/imgs/banner/menu-banner-8.jpg');
                                 ">
-                            <!-- <div class="deal-top">
-                                                                                                                                <h2 class="text-brand">Men Clothing</h2>
-                                                                                                                                <h5>Shirt & Bag</h5>
-                                                                                                                            </div> -->
-                            <!-- <div class="deal-content">
-                                                                                                                                <h6 class="product-title"><a href="shop-product-full.html">Try something new on
-                                                                                                                                        vacation</a></h6>
-                                                                                                                                <div class="product-price"><span class="new-price">$178.00</span><span
-                                                                                                                                        class="old-price">$256.99</span></div>
-                                                                                                                            </div> -->
+
                             <div class="deal-bottom">
-                                <!-- <p>Hurry Up! Offer End In:</p>
-                                                                                                                                <div class="deals-countdown" data-countdown="2026/03/25 00:00:00"></div> -->
-                                <!-- <a href="shop-grid-right.html" class="btn hover-up">Shop Now <i
-                                                                                                                                        class="fi-rs-arrow-right"></i></a> -->
+
                             </div>
                         </div>
                     </div>
@@ -681,8 +669,7 @@
                         <div class="banner-img style-2 wow fadeIn animated">
                             <img src="frontend/assets/imgs/banner/banner-9.jpg" alt="" />
                             <div class="banner-text">
-                                <a href="shop-grid-right.html" class="text-white">Shop Now <i
-                                        class="fi-rs-arrow-right"></i></a>
+                                <a href="#" class="text-white">Shop Now <i class="fi-rs-arrow-right"></i></a>
                             </div>
                         </div>
                     </div>
@@ -695,7 +682,7 @@
                                     <div class="product-cart-wrap">
                                         <div class="product-img-action-wrap">
                                             <div class="product-img product-img-zoom">
-                                               <a href="{{ route('frontend.productDetail', $product) }}">
+                                                <a href="{{ route('frontend.productDetail', $product) }}">
                                                     <img class="default-img"
                                                         src="{{ asset('uploads/products/' . $product->main_image) }}"
                                                         alt="{{ $product->name }}" />
@@ -745,7 +732,7 @@
                                         </div>
                                         <div class="product-content-wrap">
                                             <div class="product-category">
-                                                <a href="shop-grid-right.html">
+                                                <a href="#">
                                                     {{ $product->categories->pluck('name')->implode(', ') }}
                                                 </a>
                                             </div>

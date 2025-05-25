@@ -5,7 +5,7 @@
         <div class="page-header breadcrumb-wrap">
             <div class="container">
                 <div class="breadcrumb">
-                    <a href="index.html" rel="nofollow">Home</a>
+                    <a href="{{ route('frontend.home') }}" rel="nofollow">Home</a>
                     <span></span> Blog
                     <span></span> {{ $blog->title }}
                 </div>
@@ -22,23 +22,6 @@
                                     <div class="entry-meta meta-1 font-xs mt-15 mb-15">
                                         <span class="post-on has-dot">{{ $blog->created_at->format('d M Y') }}</span>
                                     </div>
-                                    {{-- <div class="social-icons single-share">
-                                        <ul class="text-grey-5 d-inline-block">
-                                            <li><strong class="mr-10">Share this:</strong></li>
-                                            <li class="social-facebook"><a href="#"><img
-                                                        src="frontend/assets/imgs/theme/icons/icon-facebook.svg" alt=""></a>
-                                            </li>
-                                            <li class="social-twitter"> <a href="#"><img
-                                                        src="frontend/assets/imgs/theme/icons/icon-twitter.svg" alt=""></a>
-                                            </li>
-                                            <li class="social-instagram"><a href="#"><img
-                                                        src="frontend/assets/imgs/theme/icons/icon-instagram.svg" alt=""></a>
-                                            </li>
-                                            <li class="social-linkedin"><a href="#"><img
-                                                        src="frontend/assets/imgs/theme/icons/icon-pinterest.svg" alt=""></a>
-                                            </li>
-                                        </ul>
-                                    </div> --}}
                                 </div>
                             </div>
                             <figure class="single-thumbnail">

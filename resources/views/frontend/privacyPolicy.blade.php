@@ -5,7 +5,7 @@
         <div class="page-header breadcrumb-wrap">
             <div class="container">
                 <div class="breadcrumb">
-                    <a href="index.html" rel="nofollow">Home</a>
+                    <a href="{{ route('frontend.home') }}" rel="nofollow">Home</a>
                     <span></span> Pages
                     <span></span> Privacy policy
                 </div>
@@ -14,7 +14,7 @@
         <section class="mt-50 mb-50">
             <div class="container">
                 <div class="row">
-                    <div class="col-lg-9">
+                    <div class="col-lg-12">
                         <div class="single-page pr-30">
                             <div class="single-header style-2">
                                 <h2>Privacy Policy</h2>
@@ -130,142 +130,6 @@
 
                             </div>
 
-                        </div>
-                    </div>
-                    <div class="col-lg-3 primary-sidebar sticky-sidebar">
-                        <div class="widget-area">
-                            <!-- <div class="sidebar-widget widget_search mb-50">
-                                    <div class="search-form">
-                                        <form action="#">
-                                            <input type="text" placeholder="Search…">
-                                            <button type="submit"> <i class="fi-rs-search"></i> </button>
-                                        </form>
-                                    </div>
-                                </div> -->
-                            <!--Widget categories-->
-                            <!-- <div class="sidebar-widget widget_categories mb-40">
-                                    <div class="widget-header position-relative mb-20 pb-10">
-                                        <h5 class="widget-title">Categories</h5>
-                                    </div>
-                                    <div class="post-block-list post-module-1 post-module-5">
-                                        <ul>
-                                            <li class="cat-item cat-item-2"><a href="blog-category-list.html">Beauty</a> (3)</li>
-                                            <li class="cat-item cat-item-3"><a href="blog-category-list.html">Book</a> (6)</li>
-                                            <li class="cat-item cat-item-4"><a href="blog-category-list.html">Design</a> (4)</li>
-                                            <li class="cat-item cat-item-5"><a href="blog-category-list.html">Fashion</a> (3)</li>
-                                            <li class="cat-item cat-item-6"><a href="blog-category-list.html">Lifestyle</a> (6)</li>
-                                            <li class="cat-item cat-item-7"><a href="blog-category-list.html">Travel</a> (2)</li>
-                                        </ul>
-                                    </div>
-                                </div> -->
-                            <!--Widget latest posts style 1-->
-                            <div class="sidebar-widget widget_alitheme_lastpost mb-20">
-                                <div class="widget-header position-relative mb-20 pb-10">
-                                    <h5 class="widget-title">Trending Now</h5>
-                                </div>
-                                <div class="row">
-                                    <div class="col-12 sm-grid-content mb-30">
-                                        <div class="post-thumb d-flex border-radius-5 img-hover-scale mb-15">
-                                            <a href="blog-post-fullwidth.html">
-                                                <img src="frontend/assets/imgs/blog/kidscreenglasses.jpg" alt="kidscreenglasses">
-                                            </a>
-                                        </div>
-                                        <div class="post-content media-body">
-                                            <h4 class="post-title mb-10 text-limit-2-row">Protect Your Child’s Eyes from
-                                                Screens Expert Tips
-                                                & Glasses</h4>
-                                            <div class="entry-meta meta-13 font-xxs color-grey">
-                                                <span class="post-on mr-10">05 April</span>
-                                                <!-- <span class="hit-count has-dot ">126k Views</span> -->
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6 col-sm-6 sm-grid-content mb-30">
-                                        <div class="post-thumb d-flex border-radius-5 img-hover-scale mb-15">
-                                            <a href="blog-post-fullwidth.html">
-                                                <img src="frontend/assets/imgs/blog/buyglassesonline.jpeg" alt="buyglassesonline">
-                                            </a>
-                                        </div>
-                                        <div class="post-content media-body">
-                                            <h6 class="post-title mb-10 text-limit-2-row">How To Buy Glasses Online</h6>
-                                            <div class="entry-meta meta-13 font-xxs color-grey">
-                                                <span class="post-on mr-10">05 April</span>
-                                                <!-- <span class="hit-count has-dot ">126k Views</span> -->
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6 col-sm-6 sm-grid-content mb-30">
-                                        <div class="post-thumb d-flex border-radius-5 img-hover-scale mb-15">
-                                            <a href="blog-post-fullwidth.html">
-                                                <img src="frontend/assets/imgs/blog/conatctlens.jpg" alt="">
-                                            </a>
-                                        </div>
-                                        <div class="post-content media-body">
-                                            <h6 class="post-title mb-10 text-limit-2-row">Buy Contact Lenses Online for
-                                                Clear &
-                                                Vision</h6>
-                                            <div class="entry-meta meta-13 font-xxs color-grey">
-                                                <span class="post-on mr-10">05 May</span>
-                                                <!-- <span class="hit-count has-dot ">126k Views</span> -->
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6 col-sm-6 sm-grid-content mb-30">
-                                        <div class="post-thumb d-flex border-radius-5 img-hover-scale mb-15">
-                                            <a href="blog-post-fullwidth.html">
-                                                <img src="frontend/assets/imgs/blog/mensunglasse.png" alt="">
-                                            </a>
-                                        </div>
-                                        <div class="post-content media-body">
-                                            <h6 class="post-title mb-10 text-limit-2-row">Find Perfect Sunglasses for Men
-                                            </h6>
-                                            <div class="entry-meta meta-13 font-xxs color-grey">
-                                                <span class="post-on mr-10">05 May</span>
-                                                <!-- <span class="hit-count has-dot ">126k Views</span> -->
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6 col-sm-6 sm-grid-content mb-30">
-                                        <div class="post-thumb d-flex border-radius-5 img-hover-scale mb-15">
-                                            <a href="blog-post-fullwidth.html">
-                                                <img src="frontend/assets/imgs/blog/reading.png" alt="">
-                                            </a>
-                                        </div>
-                                        <div class="post-content media-body">
-                                            <h6 class="post-title mb-10 text-limit-2-row">Choosing the Right Reading Glasses
-                                            </h6>
-                                            <div class="entry-meta meta-13 font-xxs color-grey">
-                                                <span class="post-on mr-10">05 May</span>
-                                                <!-- <span class="hit-count has-dot ">126k Views</span> -->
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <!--Widget ads-->
-                            <div class="banner-img wow fadeIn mb-45 animated d-lg-block d-none animated">
-                                <img src="frontend/assets/imgs/banner/menu-banner-7.png" alt="screenglasses">
-                                <div class="banner-text">
-                                    <span>Eyecare</span>
-                                    <h4>Buy Screen<br>Glasses</h4>
-                                    <a href="shop-fullwidth.html">Shop Now <i class="fi-rs-arrow-right"></i></a>
-                                </div>
-                            </div>
-                            <!--Widget Tags-->
-                            <div class="sidebar-widget widget_tags mb-50">
-                                <div class="widget-header position-relative mb-20 pb-10">
-                                    <h5 class="widget-title">Popular tags </h5>
-                                </div>
-                                <div class="tagcloud">
-                                    <a class="tag-cloud-link" href="blog-category-grid.html">eyeglasses</a>
-                                    <a class="tag-cloud-link" href="blog-category-grid.html">blue Light Filter</a>
-                                    <a class="tag-cloud-link" href="blog-category-grid.html">Lens</a>
-                                    <a class="tag-cloud-link" href="blog-category-grid.html">contact lens</a>
-                                    <a class="tag-cloud-link" href="blog-category-grid.html">transition</a>
-                                    <a class="tag-cloud-link" href="blog-category-grid.html">sunglasses</a>
-                                    <a class="tag-cloud-link" href="blog-category-grid.html">reading</a>
-                                </div>
-                            </div>
                         </div>
                     </div>
                 </div>
