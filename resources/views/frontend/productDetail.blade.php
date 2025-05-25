@@ -164,8 +164,10 @@
                                                     <input type="hidden" name="product_id" value="{{ $product->id }}">
                                                     <input type="hidden" name="quantity" value="1"
                                                         class="quantity-input">
-                                                    <button type="submit" class="button button-add-to-cart">Add to
-                                                        cart</button>
+                                                    @if ($product->categories->doesntContain('name', 'Lenses'))
+                                                        <button type="submit" class="button button-add-to-cart">Add to
+                                                            cart</button>
+                                                    @endif
                                                 </form>
 
                                                 <a aria-label="Add To Wishlist" class="action-btn hover-up"
@@ -190,6 +192,7 @@
                                                 {{-- @if ($product->categories->where('parent.name', 'Lenses')->isNotEmpty()) --}}
                                                 <a class="select-lens"
                                                     href="{{ route('prescription.lensesPrescription', $product->id) }}">Add
+                                                    Lenses
                                                     Prescription</a>
                                             @endif
                                             <a class="select-lens"
@@ -201,6 +204,9 @@
                                                     href="{{ route('virtual.try.on', $product->slug) }}">Try
                                                     On</a>
                                             @endif
+                                            <a class="select-lens"
+                                                href="{{ route('virtual.try.on.3d', $product->slug) }}">3D Try
+                                                On</a>
                                         </div>
                                         <ul class="product-meta font-xs color-grey mt-50">
                                             <li class="mb-5">SKU: <a href="#">{{ $product->id }}</a></li>

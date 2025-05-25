@@ -32,6 +32,7 @@ return new class extends Migration
             $table->string('stock')->nullable();
             $table->string('main_image')->nullable(); // single image
             $table->string('virtual_try_on_image')->nullable(); // Added virtual try on image field
+            $table->string('threeD_try_on_name')->nullable(); // Added 3D try on name field
 
             $table->timestamps();
         });

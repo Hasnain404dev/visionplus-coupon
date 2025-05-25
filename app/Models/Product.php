@@ -26,6 +26,7 @@ class Product extends Model
         'main_image',
         'virtual_try_on_image',
         'slug', // Added slug field
+        'threeD_try_on_name',
     ];
 
     public function categories()

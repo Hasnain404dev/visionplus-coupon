@@ -182,5 +182,7 @@ Route::middleware(['auth', 'user-access:admin'])->group(function () {
 
 Route::get('/virtual-try-on/{product:slug}', [VirtualTryOnController::class, 'index'])->name('virtual.try.on');
 
+Route::get('/3d-try-on/{product:slug}', [VirtualTryOnController::class, 'threeDTryOn'])->name('virtual.try.on.3d');
+
 // Popup route - make sure this is outside any middleware groups
 Route::get('/get-active-popup', [PopupProductController::class, 'getActivePopup'])->name('get-active-popup');

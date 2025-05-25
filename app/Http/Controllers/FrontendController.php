@@ -299,4 +299,7 @@ class FrontendController extends BaseFrontendController
 
         return back()->with('success', 'Thank you for contacting us!');
     }
+
+
+    
 }

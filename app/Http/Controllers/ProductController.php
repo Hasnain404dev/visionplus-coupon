@@ -61,6 +61,7 @@ class ProductController extends Controller
             'color_image' => 'array',
             'color_image.*' => 'required|image',
             'virtual_try_on_image' => 'nullable|image', // Added validation
+            'threeD_try_on_name' => 'nullable|string',
 
         ]);
 
@@ -114,6 +115,8 @@ class ProductController extends Controller
             'main_image' => $mainImageName,
             'lenses_prescription_id' => $request->lenses_prescription_id,
             'virtual_try_on_image' => $virtualTryOnImageName,
+            'threeD_try_on_name' => $request->threeD_try_on_name,
+
         ]);
 
         // Save colors if they exist
@@ -156,6 +159,8 @@ class ProductController extends Controller
             'new_color_image' => 'array',
             'new_color_image.*' => 'required_with:new_color_name.*|image',
             'virtual_try_on_image' => 'nullable|image',
+            'threeD_try_on_name' => 'nullable|string',
+
         ]);
 
         // Find the product
@@ -212,6 +217,8 @@ class ProductController extends Controller
             'stock' => $request->stock,
             'main_image' => $mainImageName,
             'virtual_try_on_image' => $virtualTryOnImageName,
+            'threeD_try_on_name' => $request->threeD_try_on_name,
+
         ]);
 
         // Handle color variations

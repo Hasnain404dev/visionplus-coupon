@@ -38,4 +38,14 @@ class VirtualTryOnController extends BaseFrontendController
 
         return view('virtual-try-on.index', compact('product'));
     }
+
+    public function threeDTryOn(Product $product)
+    {
+        // Verify that the product has a 3D try-on name
+        if (!$product->threeD_try_on_name) {
+            abort(404, 'This product does not support 3D virtual try-on');
+        }
+
+        return view('virtual-try-on.treeDTryOn', compact('product'));
+    }
 }

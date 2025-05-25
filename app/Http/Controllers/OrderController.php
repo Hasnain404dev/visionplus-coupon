@@ -9,6 +9,7 @@ use App\Models\Cart;
 use App\Models\Customer;
 use App\Models\Prescription;
 use App\Models\LensesPrescription;
+use App\Models\Product;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -73,18 +74,36 @@ class OrderController extends Controller
     {
         $order = Order::findOrFail($id);
 
+        // Store old status to detect change
+        $oldStatus = $order->status;
+
         // Validate the request
         $validatedData = $request->validate([
             'status' => 'sometimes|required|in:pending,processing,completed,cancelled',
             'admin_notes' => 'sometimes|nullable|string',
         ]);
 
-        // Update the order with validated data
+        // Update order
         $order->fill($validatedData);
         $order->save();
 
+        // Check if the status just changed to "completed"
+        if ($oldStatus !== 'completed' && $order->status === 'completed') {
+            foreach ($order->items as $item) {
+                $product = $item->product;
+                if ($product) {
+                    $product->stock -= $item->quantity;
+                    if ($product->stock < 0) {
+                        $product->stock = 0; // prevent negative stock
+                    }
+                    $product->save();
+                }
+            }
+        }
+
         return redirect()->back()->with('success', 'Order updated successfully');
     }
+
 
     public function delete($id)
     {

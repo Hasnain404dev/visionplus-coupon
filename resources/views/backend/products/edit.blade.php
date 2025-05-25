@@ -368,6 +368,19 @@
                             </div>
                         </div>
                     </div>
+
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h4>3D Virtual Try On Name</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label class="form-label">3D Virtual Try On Name</label>
+                                <input type="text" name="threeD_try_on_name" class="form-control"
+                                    value="{{ old('threeD_try_on_name', $product->threeD_try_on_name) }}">
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </form>
