@@ -283,49 +283,48 @@
                                                                         </td>
                                                                     </tr>
                                                                 @endif
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            @endif
 
-                                                                @if($item->lensesPrescription && $item->lensesPrescription->exists)
-
-                                                                    <div class="mt-3 prescription-details w-100">
-                                                                        <h6 class="mb-3">Lenses Prescription Details:</h6>
-                                                                        <div>
-                                                                            <table class="table table-bordered">
-                                                                                <tbody>
-                                                                                    <tr>
-                                                                                        <th width="30%">SPH Right:</th>
-                                                                                        <td>{{ $item->lensesPrescription->sph_right ?? 'N/A' }}
-                                                                                        </td>
-                                                                                    </tr>
-                                                                                    <tr>
-                                                                                        <th>SPH Left:</th>
-                                                                                        <td>{{ $item->lensesPrescription->sph_left ?? 'N/A' }}
-                                                                                        </td>
-                                                                                    </tr>
-                                                                                    <tr>
-                                                                                        <th>CYL:</th>
-                                                                                        <td>{{ $item->lensesPrescription->cyl ?? 'N/A' }}
-                                                                                        </td>
-                                                                                    </tr>
-                                                                                    <tr>
-                                                                                        <th>AXIS:</th>
-                                                                                        <td>{{ $item->lensesPrescription->axis ?? 'N/A' }}
-                                                                                        </td>
-                                                                                    </tr>
-                                                                                    <tr>
-                                                                                        <th>Quantity:</th>
-                                                                                        <td>{{ $item->lensesPrescription->quantity ?? 1 }}
-                                                                                        </td>
-                                                                                    </tr>
-                                                                                    <tr>
-                                                                                        <th>Total Price:</th>
-                                                                                        <td>{{ number_format($item->lensesPrescription->total_price, 2) }}
-                                                                                            PKR</td>
-                                                                                    </tr>
-                                                                                </tbody>
-                                                                            </table>
-                                                                        </div>
-                                                                    </div>
-                                                                @endif
+                                            @if($item->lensesPrescription)
+                                                <div class="mt-3 prescription-details w-100">
+                                                    <h6 class="mb-3">Lenses Prescription Details:</h6>
+                                                    <div>
+                                                        <table class="table table-bordered">
+                                                            <tbody>
+                                                                <tr>
+                                                                    <th width="30%">SPH Right:</th>
+                                                                    <td>{{ $item->lensesPrescription->sph_right ?? 'N/A' }}
+                                                                    </td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <th>SPH Left:</th>
+                                                                    <td>{{ $item->lensesPrescription->sph_left ?? 'N/A' }}
+                                                                    </td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <th>CYL:</th>
+                                                                    <td>{{ $item->lensesPrescription->cyl ?? 'N/A' }}
+                                                                    </td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <th>AXIS:</th>
+                                                                    <td>{{ $item->lensesPrescription->axis ?? 'N/A' }}
+                                                                    </td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <th>Quantity:</th>
+                                                                    <td>{{ $item->lensesPrescription->quantity ?? 1 }}
+                                                                    </td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <th>Total Price:</th>
+                                                                    <td>{{ number_format($item->lensesPrescription->total_price, 2) }}
+                                                                        PKR</td>
+                                                                </tr>
                                                             </tbody>
                                                         </table>
                                                     </div>

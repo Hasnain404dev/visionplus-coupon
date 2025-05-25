@@ -56,34 +56,9 @@ class OrderController extends Controller
     {
         $order = Order::with([
             'items.product',
-            'items.prescription', // Add this relationship
-            'items.lensesPrescription' // Add this relationship
+            'items.prescription',
+            'items.lensesPrescription'
         ])->findOrFail($id);
-
-        // Eager load prescriptions for all items at once
-        $productIds = $order->items->pluck('product_id');
-
-        $prescriptions = Prescription::whereIn('product_id', $productIds)
-            ->where(function ($query) use ($order) {
-                $query->where('user_id', $order->user_id)
-                    ->orWhere('session_id', $order->session_id);
-            })
-            ->get()
-            ->keyBy('product_id');
-
-        $lensesPrescriptions = LensesPrescription::whereIn('product_id', $productIds)
-            ->where(function ($query) use ($order) {
-                $query->where('user_id', $order->user_id)
-                    ->orWhere('session_id', $order->session_id);
-            })
-            ->get()
-            ->keyBy('product_id');
-
-        // Assign to items
-        foreach ($order->items as $item) {
-            $item->prescription = $prescriptions[$item->product_id] ?? null;
-            $item->lensesPrescription = $lensesPrescriptions[$item->product_id] ?? null;
-        }
 
         return view('backend.orders.orderDetail', compact('order'));
     }
