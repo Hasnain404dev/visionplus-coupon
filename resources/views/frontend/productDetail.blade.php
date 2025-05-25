@@ -170,10 +170,10 @@
                                                 <a class="select-lens"
                                                     href="{{ route('prescription.show', $product->id) }}">Select Lens</a>
                                             @endif
-                                            {{-- @if ($product->categories->contains('name', 'Lenses')) --}}
-                                            @if ($product->categories->where('parent.name', 'Lenses')->isNotEmpty())
+                                            @if ($product->categories->contains('name', 'Lenses'))
+                                            {{-- @if ($product->categories->where('parent.name', 'Lenses')->isNotEmpty()) --}}
                                                 <a class="select-lens"
-                                                    href="{{ route('prescription.show', $product->id) }}">Add
+                                                    href="{{ route('prescription.lensesPrescription', $product->id) }}">Add
                                                     Prescription</a>
                                             @endif
                                             <a class="select-lens"

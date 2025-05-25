@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="{{ asset('frontend/assets/css/main.css') }}" />
     <link rel="stylesheet" href="{{ asset('frontend/assets/css/custom.css') }}" />
     <link rel="stylesheet" href="{{ asset('frontend/assets/css/prescription.css') }}" />
+    <link rel="stylesheet" href="{{ asset('frontend/assets/css/lensesPrescription.css') }}" />
 </head>
 
 
@@ -214,7 +215,7 @@
         setInterval(showSalePopup, Math.floor(Math.random() * 10000) + 5000);
     </script>
     <!--Live sales notification  End-->
-
+    @stack('scripts')
 </body>
 
 </html>

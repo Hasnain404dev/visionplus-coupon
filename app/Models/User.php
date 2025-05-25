@@ -73,4 +73,9 @@ class User extends Authenticatable
     {
         return $this->hasOne(Customer::class);
     }
+
+     public function lensesPrescriptions()
+    {
+        return $this->hasMany(LensesPrescription::class);
+    }
 }

@@ -701,29 +701,30 @@
                                                     <td>Rs. {{ $item->total_price }}</td>
                                                 </tr>
                                             @empty
-                                                @if(!isset($prescription))
+                                                @if (!isset($prescription))
                                                     <tr>
                                                         <td colspan="3">Your cart is empty</td>
                                                     </tr>
                                                 @endif
                                             @endforelse
 
-                                            @if(isset($prescription) && $prescription)
+                                            @if (isset($prescription) && $prescription)
                                                 <tr>
                                                     <td class="image product-thumbnail">
                                                         <img src="{{ asset('uploads/products/' . $prescription->product->main_image) }}"
                                                             alt="{{ $prescription->product->name }}">
                                                     </td>
                                                     <td>
-                                                        <h5><a href="{{ route('frontend.productDetail', $prescription->product) }}">
-                                                            {{ $prescription->product->name }} (with Prescription)
-                                                        </a></h5>
+                                                        <h5><a
+                                                                href="{{ route('frontend.productDetail', $prescription->product) }}">
+                                                                {{ $prescription->product->name }} (with Prescription)
+                                                            </a></h5>
                                                         <div class="small text-muted">
                                                             <div>Lens Type: {{ $prescription->lens_type }}</div>
-                                                            @if($prescription->lens_feature)
+                                                            @if ($prescription->lens_feature)
                                                                 <div>Feature: {{ $prescription->lens_feature }}</div>
                                                             @endif
-                                                            @if($prescription->lens_option)
+                                                            @if ($prescription->lens_option)
                                                                 <div>Option: {{ $prescription->lens_option }}</div>
                                                             @endif
                                                         </div>
@@ -732,10 +733,41 @@
                                                 </tr>
                                             @endif
 
+                                            @if (isset($lensesPrescription) && $lensesPrescription)
+                                                <tr>
+                                                    <td class="image product-thumbnail">
+                                                        <img src="{{ asset('uploads/products/' . $lensesPrescription->product->main_image) }}"
+                                                            alt="{{ $lensesPrescription->product->name }}">
+                                                    </td>
+                                                    <td>
+                                                        <h5>
+                                                            <a
+                                                                href="{{ route('frontend.productDetail', $lensesPrescription->product) }}">
+                                                                {{ $lensesPrescription->product->name }} (Lenses
+                                                                Prescription)
+                                                            </a>
+                                                        </h5>
+                                                        <div class="small text-muted">
+                                                            <div>SPH Right: {{ $lensesPrescription->sph_right }}</div>
+                                                            <div>SPH Left: {{ $lensesPrescription->sph_left }}</div>
+                                                            <div>CYL: {{ $lensesPrescription->cyl }}</div>
+                                                            <div>AXIS: {{ $lensesPrescription->axis }}</div>
+                                                            <div>Quantity: {{ $lensesPrescription->quantity }}</div>
+                                                        </div>
+                                                    </td>
+                                                    <td>Rs. {{ $lensesPrescription->total_price }}</td>
+                                                </tr>
+                                            @endif
                                             @php
                                                 $cartTotal = $cartItems->sum('total_price');
-                                                $prescriptionTotal = isset($prescription) ? $prescription->total_price : 0;
-                                                $grandTotal = $cartTotal + $prescriptionTotal;
+                                                $prescriptionTotal = isset($prescription)
+                                                    ? $prescription->total_price
+                                                    : 0;
+                                                $lensesPrescriptionTotal = isset($lensesPrescription)
+                                                    ? $lensesPrescription->total_price
+                                                    : 0;
+                                                $grandTotal =
+                                                    $cartTotal + $prescriptionTotal + $lensesPrescriptionTotal;
                                             @endphp
 
                                             <tr>
@@ -743,11 +775,11 @@
                                                 <td class="product-subtotal" colspan="2">Rs. {{ $cartTotal }}</td>
                                             </tr>
 
-                                            @if(isset($prescription) && $prescription)
-                                            <tr>
-                                                <th>Prescription</th>
-                                                <td colspan="2">Rs. {{ $prescription->total_price }}</td>
-                                            </tr>
+                                            @if (isset($lensesPrescription) && $lensesPrescription)
+                                                <tr>
+                                                    <th>Lenses Prescription</th>
+                                                    <td colspan="2">Rs. {{ $lensesPrescription->total_price }}</td>
+                                                </tr>
                                             @endif
 
                                             <tr>
@@ -771,18 +803,25 @@
                                     <div class="payment_option">
                                         <div class="custome-radio">
                                             <input class="form-check-input" required="" type="radio"
-                                                name="payment_option" id="exampleRadios3" value="cash_on_delivery" checked="">
-                                            <label class="form-check-label" for="exampleRadios3" data-bs-toggle="collapse" data-target="#bankTranfer" aria-controls="bankTranfer">Cash On Delivery</label>
+                                                name="payment_option" id="exampleRadios3" value="cash_on_delivery"
+                                                checked="">
+                                            <label class="form-check-label" for="exampleRadios3"
+                                                data-bs-toggle="collapse" data-target="#bankTranfer"
+                                                aria-controls="bankTranfer">Cash On Delivery</label>
                                         </div>
                                         <div class="custome-radio">
                                             <input class="form-check-input" required="" type="radio"
                                                 name="payment_option" id="exampleRadios2" value="jazzchash">
-                                            <label class="form-check-label" for="exampleRadios2" data-bs-toggle="collapse" data-target="#jazzchash" aria-controls="jazzchash">JazzChash</label>
+                                            <label class="form-check-label" for="exampleRadios2"
+                                                data-bs-toggle="collapse" data-target="#jazzchash"
+                                                aria-controls="jazzchash">JazzChash</label>
                                         </div>
                                         <div class="custome-radio">
                                             <input class="form-check-input" required="" type="radio"
                                                 name="payment_option" id="exampleRadios4" value="paypal">
-                                            <label class="form-check-label" for="exampleRadios4" data-bs-toggle="collapse" data-target="#paypal" aria-controls="paypal">Paypal</label>
+                                            <label class="form-check-label" for="exampleRadios4"
+                                                data-bs-toggle="collapse" data-target="#paypal"
+                                                aria-controls="paypal">Paypal</label>
                                         </div>
                                     </div>
                                 </div>
@@ -798,30 +837,22 @@
 @endsection
 
 @section('scripts')
-<script>
-    $(document).ready(function() {
-        // Check if we came from prescription page
-        const urlParams = new URLSearchParams(window.location.search);
-        const prescriptionId = urlParams.get('prescription_id');
+    <script>
+        $(document).ready(function() {
+            // Check if we came from prescription page
+            const urlParams = new URLSearchParams(window.location.search);
+            const prescriptionId = urlParams.get('prescription_id');
 
-        if (prescriptionId) {
-            // Highlight that prescription has been added
-            toastr.success('Prescription added successfully');
-        }
+            if (prescriptionId) {
+                // Highlight that prescription has been added
+                toastr.success('Prescription added successfully');
+            }
 
-        // Make sure there's no preventDefault() on form submission
-        $('form').on('submit', function() {
-            // You can add validation here if needed
-            return true; // Allow form submission
+            // Make sure there's no preventDefault() on form submission
+            $('form').on('submit', function() {
+                // You can add validation here if needed
+                return true; // Allow form submission
+            });
         });
-    });
-</script>
+    </script>
 @endsection
-
-
-
-
-
-
-
-

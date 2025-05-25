@@ -45,4 +45,9 @@ class Product extends Model
         return $this->hasMany(Review::class)->where('status', 'approved');
     }
 
+     public function lensesPrescriptions()
+    {
+        return $this->hasMany(LensesPrescription::class);
+    }
+
 }

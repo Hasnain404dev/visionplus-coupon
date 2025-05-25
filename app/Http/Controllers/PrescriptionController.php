@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Prescription;
 use App\Models\Product;
 use Illuminate\Http\Request;
+use App\Models\LensesPrescription;
+use Illuminate\Support\Facades\Auth;
 
 class PrescriptionController extends Controller
 {
@@ -95,10 +97,44 @@ class PrescriptionController extends Controller
             'description' => $product->description
         ]);
     }
+
+
+    public function lensesPrescription($productId)
+    {
+        $product = Product::findOrFail($productId);
+        return view('frontend.lensesPrescription', compact('product'));
+    }
+
+
+    public function lensesPrescriptionStore(Request $request)
+    {
+        $validated = $request->validate([
+            'product_id' => 'required|exists:products,id',
+            'sph_right' => 'nullable|string',
+            'sph_left' => 'nullable|string',
+            'cyl' => 'nullable|string',
+            'axis' => 'nullable|string',
+            'quantity' => 'required|string',
+            'total_price' => 'required|numeric'
+        ]);
+
+        $prescription = new LensesPrescription($validated);
+
+        if (Auth::check()) {
+            $prescription->user_id = Auth::id();
+        } else {
+            $prescription->session_id = session()->getId();
+        }
+
+        $prescription->save();
+
+        // Store prescription ID in session
+        session()->put('lenses_prescription_id', $prescription->id);
+
+        return response()->json([
+            'success' => true,
+            'lenses_prescription_id' => $prescription->id, // This is the crucial addition
+            'message' => 'Prescription added to cart successfully'
+        ]);
+    }
 }
-
-
-
-
-
-

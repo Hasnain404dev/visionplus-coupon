@@ -9,6 +9,8 @@ use App\Models\Color;
 use App\Models\Wishlist;
 use App\Models\Prescription;
 use App\Models\Cart;
+use App\Models\LensesPrescription;
+
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\View;
 
@@ -439,7 +441,6 @@ class CartController extends BaseFrontendController
 
     public function checkout()
     {
-        // Get cart items to display on checkout page
         $userId = Auth::id();
         $sessionId = session()->getId();
 
@@ -451,21 +452,26 @@ class CartController extends BaseFrontendController
             }
         })->with('product')->get();
 
-        // Check if we have a prescription ID in the session or URL
+        // Normal prescription
         $prescriptionId = request('prescription_id') ?? session('prescription_id');
         $prescription = null;
-
         if ($prescriptionId) {
             $prescription = \App\Models\Prescription::with('product')->find($prescriptionId);
-            // Store in session for later use
             session()->put('prescription_id', $prescriptionId);
         }
 
-        // If cart is empty but we have a prescription, allow checkout
-        if ($cartItems->isEmpty() && !$prescription) {
+        $lensesPrescriptionId = request('lenses_prescription_id') ?? session('lenses_prescription_id');
+        $lensesPrescription = null;
+        if ($lensesPrescriptionId) {
+            $lensesPrescription = \App\Models\LensesPrescription::with('product')->find($lensesPrescriptionId);
+            session()->put('lenses_prescription_id', $lensesPrescriptionId);
+        }
+
+        // If coming directly from prescription with no cart items, still allow checkout
+        if ($cartItems->isEmpty() && !$prescription && !$lensesPrescription) {
             return redirect()->route('frontend.cart')->with('error', 'Your cart is empty');
         }
 
-        return view('frontend.checkout', compact('cartItems', 'prescription'));
+        return view('frontend.checkout', compact('cartItems', 'prescription', 'lensesPrescription'));
     }
 }

@@ -18,8 +18,8 @@ use App\Http\Controllers\BlogController;
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
-use App\Http\Controllers\Auth\ForgotPasswordController;
-use App\Http\Controllers\Auth\ResetPasswordController;
+// use App\Http\Controllers\Auth\ForgotPasswordController;
+// use App\Http\Controllers\Auth\ResetPasswordController;
 
 // Auth::routes();
 
@@ -37,10 +37,10 @@ Route::get('register', [FrontendController::class, 'loginForm'])->name('register
 Route::post('register', [RegisterController::class, 'register']);
 
 // Password Reset Routes...
-Route::get('password/reset', [ForgotPasswordController::class, 'showLinkRequestForm'])->name('password.request');
-Route::post('password/email', [ForgotPasswordController::class, 'sendResetLinkEmail'])->name('password.email');
-Route::get('password/reset/{token}', [ResetPasswordController::class, 'showResetForm'])->name('password.reset');
-Route::post('password/reset', [ResetPasswordController::class, 'reset'])->name('password.update');
+// Route::get('password/reset', [ForgotPasswordController::class, 'showLinkRequestForm'])->name('password.request');
+// Route::post('password/email', [ForgotPasswordController::class, 'sendResetLinkEmail'])->name('password.email');
+// Route::get('password/reset/{token}', [ResetPasswordController::class, 'showResetForm'])->name('password.reset');
+// Route::post('password/reset', [ResetPasswordController::class, 'reset'])->name('password.update');
 
 
 
@@ -75,6 +75,10 @@ Route::get('/checkout', [CartController::class, 'checkout'])->name('frontend.che
 // Prescription routes
 Route::get('/prescription/{productId}', [PrescriptionController::class, 'show'])->name('prescription.show');
 Route::post('/prescriptions/store', [PrescriptionController::class, 'store'])->name('prescription.store');
+
+Route::get('/lenses-prescription/{productId}', [PrescriptionController::class, 'lensesPrescription'])->name('prescription.lensesPrescription');
+Route::post('/lenses-prescription', [PrescriptionController::class, 'lensesPrescriptionStore']);
+
 
 // Product API route
 Route::get('/products/{id}', [PrescriptionController::class, 'getProductData']);
