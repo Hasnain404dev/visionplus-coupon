@@ -447,8 +447,8 @@
         <div class="mobile-header-wrapper-inner">
             <div class="mobile-header-top">
                 <div class="mobile-header-logo">
-                    <a href="index.html"><img src="{{ asset('frontend/assets/imgs/theme/logo.svg') }}"
-                            alt="logo" /></a>
+                    <a href="{{ route('frontend.home') }}"><img
+                            src="{{ asset('frontend/assets/imgs/theme/logo.svg') }}" alt="logo"></a>
                 </div>
                 <div class="mobile-menu-close close-style-wrap close-style-position-inherit">
                     <button class="close-style search-close">
@@ -460,176 +460,92 @@
             <div class="mobile-header-content-area">
                 <div class="mobile-search search-style-3 mobile-header-border">
                     <form action="#">
-                        <input type="text" placeholder="Search for items…" />
+                        <input type="text" placeholder="Search for items...">
                         <button type="submit"><i class="fi-rs-search"></i></button>
                     </form>
                 </div>
                 <div class="mobile-menu-wrap mobile-header-border">
                     <div class="main-categori-wrap mobile-header-border">
-                        <a class="active" href="page-purchase-guide.html"><span class="fi-rs-apps"></span>Purchase
-                            Guide</a>
+                        <a class="active" href="{{ route('frontend.perchaseGuide') }}"><span
+                                class="fi-rs-apps"></span>Purchase Guide</a>
                     </div>
                     <!-- mobile menu start -->
                     <nav>
                         <ul class="mobile-menu">
-                            <li class="menu-item-has-children">
-                                <span class="menu-expand"></span><a href="index.html">Home</a>
+                            <li>
+                                <a href="{{ route('frontend.home') }}">Home</a>
                             </li>
 
-                            <!-- eyeglasses section strat-->
-                            <li class="menu-item-has-children">
-                                <span class="menu-expand"></span><a href="#">Eyeglasses</a>
-                                <ul class="dropdown">
-                                    <li class="menu-item-has-children">
-                                        <span class="menu-expand"></span><a href="#">Women</a>
+                            @foreach ($categories as $category)
+                                <li class="menu-item-has-children">
+                                    <span class="menu-expand"></span>
+                                    <a href="{{ route('frontend.shop', ['category' => $category->slug]) }}">
+                                        {{ $category->name }}
+                                    </a>
+
+                                    @if ($category->children->count())
                                         <ul class="dropdown">
-                                            <li><a href="{{ route('frontend.shop') }}">Dresses</a></li>
-                                            <li>
-                                                <a href="{{ route('frontend.shop') }}">Blouses & Shirts</a>
-                                            </li>
-                                            <li>
-                                                <a href="{{ route('frontend.shop') }}">Hoodies & Sweatshirts</a>
-                                            </li>
-                                            <li>
-                                                <a href="{{ route('frontend.shop') }}">Women's Sets</a>
-                                            </li>
+                                            @foreach ($category->children as $subcategory)
+                                                <li
+                                                    class="{{ $subcategory->children->count() ? 'menu-item-has-children' : '' }}">
+                                                    @if ($subcategory->children->count())
+                                                        <span class="menu-expand"></span>
+                                                    @endif
+                                                    <a
+                                                        href="{{ route('frontend.shop', ['category' => $category->slug, 'type' => $subcategory->slug]) }}">
+                                                        {{ $subcategory->name }}
+                                                    </a>
+
+                                                    @if ($subcategory->children->count())
+                                                        <ul class="dropdown">
+                                                            @foreach ($subcategory->children as $child)
+                                                                <li>
+                                                                    <a
+                                                                        href="{{ route('frontend.shop', ['category' => $category->slug, 'type' => $child->slug]) }}">
+                                                                        {{ $child->name }}
+                                                                    </a>
+                                                                </li>
+                                                            @endforeach
+                                                        </ul>
+                                                    @endif
+                                                </li>
+                                            @endforeach
                                         </ul>
-                                    </li>
-                                    <li class="menu-item-has-children">
-                                        <span class="menu-expand"></span><a
-                                            href="{{ route('frontend.shop') }}">Men</a>
-                                        <ul class="dropdown">
-                                            <li><a href="{{ route('frontend.shop') }}">Jackets</a></li>
-                                            <li>
-                                                <a href="{{ route('frontend.shop') }}">Casual Faux Leather</a>
-                                            </li>
-                                            <li>
-                                                <a href="{{ route('frontend.shop') }}">Genuine Leather</a>
-                                            </li>
-                                        </ul>
-                                    </li>
-                                    <li class="menu-item-has-children">
-                                        <span class="menu-expand"></span><a href="#">kids</a>
-                                        <ul class="dropdown">
-                                            <li>
-                                                <a href="{{ route('frontend.shop') }}">Gaming Laptops</a>
-                                            </li>
-                                            <li>
-                                                <a href="{{ route('frontend.shop') }}">Ultraslim Laptops</a>
-                                            </li>
-                                            <li><a href="{{ route('frontend.shop') }}">Tablets</a></li>
-                                            <li>
-                                                <a href="{{ route('frontend.shop') }}">Laptop Accessories</a>
-                                            </li>
-                                            <li>
-                                                <a href="{{ route('frontend.shop') }}">Tablet Accessories</a>
-                                            </li>
-                                        </ul>
-                                    </li>
-                                </ul>
+                                    @endif
+                                </li>
+                            @endforeach
+
+                            <li>
+                                <a href="{{ route('frontend.aboutUs') }}">About</a>
                             </li>
-                            <!-- eyeglasses section end-->
-                            <!-- screenglasses section strat-->
-                            <li class="menu-item-has-children">
-                                <span class="menu-expand"></span><a href="#">Screen Glasses</a>
+                            <li>
+                                <a href="{{ route('frontend.blog') }}">Blog</a>
                             </li>
-                            <!-- screenglasses section end-->
-                            <!-- sunglasses section strat-->
-                            <li class="menu-item-has-children">
-                                <span class="menu-expand"></span><a href="#">Sunglasses</a>
-                                <ul class="dropdown">
-                                    <li class="menu-item-has-children">
-                                        <span class="menu-expand"></span><a href="#">Men</a>
-                                        <ul class="dropdown">
-                                            <li><a href="{{ route('frontend.shop') }}">Dresses</a></li>
-                                            <li>
-                                                <a href="{{ route('frontend.shop') }}">Blouses & Shirts</a>
-                                            </li>
-                                            <li>
-                                                <a href="{{ route('frontend.shop') }}">Hoodies & Sweatshirts</a>
-                                            </li>
-                                            <li>
-                                                <a href="{{ route('frontend.shop') }}">Women's Sets</a>
-                                            </li>
-                                        </ul>
-                                    </li>
-                                    <li class="menu-item-has-children">
-                                        <span class="menu-expand"></span><a href="#">Women</a>
-                                        <ul class="dropdown">
-                                            <li><a href="{{ route('frontend.shop') }}">Jackets</a></li>
-                                            <li>
-                                                <a href="{{ route('frontend.shop') }}">Casual Faux Leather</a>
-                                            </li>
-                                            <li>
-                                                <a href="{{ route('frontend.shop') }}">Genuine Leather</a>
-                                            </li>
-                                        </ul>
-                                    </li>
-                                </ul>
-                            </li>
-                            <!-- sunglasses section end-->
-                            <!-- lens collection section strat-->
-                            <li class="menu-item-has-children">
-                                <span class="menu-expand"></span><a href="#"> Lenses</a>
-                                <ul class="dropdown">
-                                    <li class="menu-item-has-children">
-                                        <span class="menu-expand"></span><a href="#">Transparent Lenses</a>
-                                        <ul class="dropdown">
-                                            <li>
-                                                <a href="{{ route('frontend.shop') }}">Daily Disposable</a>
-                                            </li>
-                                            <li>
-                                                <a href="{{ route('frontend.shop') }}">Monthly Disposable</a>
-                                            </li>
-                                            <li>
-                                                <a href="{{ route('frontend.shop') }}">Toric Lenses (Monthly
-                                                    Disposable)</a>
-                                            </li>
-                                            <li>
-                                                <a href="{{ route('frontend.shop') }}">Yearly Disposable</a>
-                                            </li>
-                                        </ul>
-                                    </li>
-                                    <li class="menu-item-has-children">
-                                        <span class="menu-expand"></span><a href="#">Color Lenses</a>
-                                        <ul class="dropdown">
-                                            <li>
-                                                <a href="{{ route('frontend.shop') }}">Daily Disposable</a>
-                                            </li>
-                                            <li>
-                                                <a href="{{ route('frontend.shop') }}">Monthly Disposable</a>
-                                            </li>
-                                        </ul>
-                                    </li>
-                                </ul>
-                            </li>
-                            <!-- lens collection section end-->
                         </ul>
                     </nav>
                     <!-- mobile menu end -->
                 </div>
                 <div class="mobile-header-info-wrap mobile-header-border">
                     <div class="single-mobile-header-info mt-30">
-                        <a href="page-contact.html"> Our location </a>
+                        <a href="page-contact.html"><i class="fi-rs-marker"></i> Our location</a>
                     </div>
                     <div class="single-mobile-header-info">
-                        <a href="page-login-register.html">Log In / Sign Up </a>
+                        <a href="page-login-register.html"><i class="fi-rs-user"></i> Log In / Sign Up</a>
                     </div>
                     <div class="single-mobile-header-info">
-                        <a href="#">+92 339 1339339 </a>
+                        <a href="#"><i class="fi-rs-smartphone"></i> +92 339 1339339</a>
                     </div>
                 </div>
                 <div class="mobile-social-icon">
                     <h5 class="mb-15 text-grey-4">Follow Us</h5>
                     <a href="#"><img src="{{ asset('frontend/assets/imgs/theme/icons/icon-facebook.svg') }}"
-                            alt="" /></a>
-                    <!-- <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-twitter.svg" alt=""></a> -->
+                            alt=""></a>
                     <a href="#"><img src="{{ asset('frontend/assets/imgs/theme/icons/icon-instagram.svg') }}"
-                            alt="" /></a>
+                            alt=""></a>
                     <a href="#"><img src="{{ asset('frontend/assets/imgs/theme/icons/icon-pinterest.svg') }}"
-                            alt="" /></a>
+                            alt=""></a>
                     <a href="#"><img src="{{ asset('frontend/assets/imgs/theme/icons/icon-youtube.svg') }}"
-                            alt="" /></a>
+                            alt=""></a>
                 </div>
             </div>
         </div>
@@ -1091,10 +1007,6 @@
             }
         });
     </script>
-
-    @stack('scripts')
-
-    <!-- Search Functionality -->
     <script>
         $(document).ready(function() {
             let searchTimeout;
@@ -1121,7 +1033,7 @@
                     // Show loading state
                     searchDropdown.html(
                         '<div class="search-loading"><div class="spinner-border spinner-border-sm" role="status"></div> Searching...</div>'
-                        ).show();
+                    ).show();
 
                     // Make AJAX request
                     $.ajax({
@@ -1139,7 +1051,7 @@
                             } else {
                                 searchDropdown.html(
                                     '<div class="search-error">No results found</div>'
-                                    ).show();
+                                ).show();
                             }
                         },
                         error: function(xhr, status, error) {
@@ -1161,7 +1073,7 @@
 
                             searchDropdown.html(
                                 `<div class="search-error"><i class="fi-rs-cross-circle"></i> ${errorMessage}</div>`
-                                ).show();
+                            ).show();
                         }
                     });
                 }, 300); // 300ms delay
@@ -1185,6 +1097,10 @@
             console.log('Search form action:', searchForm.attr('action'));
         });
     </script>
+    @stack('scripts')
+
+    <!-- Search Functionality -->
+
 </body>
 
 </html>

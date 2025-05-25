@@ -101,7 +101,7 @@
                     <p class="font-sm">{{ $product->description ?? 'No description available' }}</p>
                 </div>
 
-                @if (isset($product->colors) && $product->colors->count() > 0)
+                {{-- @if (isset($product->colors) && $product->colors->count() > 0)
                     <div class="attr-detail attr-color mb-15">
                         <strong class="mr-10">Color</strong>
                         <div class="color-buttons mt-2">
@@ -118,7 +118,7 @@
                             @endforeach
                         </div>
                     </div>
-                @endif
+                @endif --}}
 
                 <div class="bt-1 border-color-1 mt-30 mb-30"></div>
                 <div class="detail-extralink">

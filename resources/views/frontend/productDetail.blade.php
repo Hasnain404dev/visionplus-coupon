@@ -17,6 +17,22 @@
         .color-button:hover {
             transform: scale(1.05);
         }
+
+        .zoom-wrapper {
+            position: relative;
+            overflow: hidden;
+            cursor: zoom-in;
+        }
+
+        .zoom-wrapper img {
+            transition: transform 0.3s ease;
+        }
+
+        .zoom-wrapper:hover img {
+            transform: scale(2);
+            /* Zoom level */
+            transform-origin: center center;
+        }
     </style>
     <main class="main">
         @if (session('success'))
@@ -47,7 +63,7 @@
                                         <span class="zoom-icon"><i class="fi-rs-search"></i></span>
                                         <!-- MAIN SLIDES -->
                                         <div class="product-image-slider">
-                                            <figure class="border-radius-10">
+                                            <figure class="border-radius-10 zoom-wrapper">
                                                 <img id="main-product-image"
                                                     src="{{ asset('uploads/products/' . $product->main_image) }}"
                                                     alt="{{ $product->name }}">
@@ -55,7 +71,7 @@
                                             @if ($product->colors->isNotEmpty())
                                                 @foreach ($product->colors as $color)
                                                     @if ($color->image)
-                                                        <figure class="border-radius-10">
+                                                        <figure class="border-radius-10 zoom-wrapper">
                                                             <img src="{{ asset('uploads/products/colors/' . $color->image) }}"
                                                                 alt="{{ $product->name }} - {{ $color->color_name }}">
                                                         </figure>
@@ -64,7 +80,7 @@
                                             @endif
                                         </div>
                                         <!-- THUMBNAILS -->
-                                        <div class="slider-nav-thumbnails">
+                                        <div class="slider-nav-thumbnails pl-15 pr-15">
                                             <div>
                                                 <img id="main-product-image"
                                                     src="{{ asset('uploads/products/' . $product->main_image) }}"
@@ -171,7 +187,7 @@
                                                     href="{{ route('prescription.show', $product->id) }}">Select Lens</a>
                                             @endif
                                             @if ($product->categories->contains('name', 'Lenses'))
-                                            {{-- @if ($product->categories->where('parent.name', 'Lenses')->isNotEmpty()) --}}
+                                                {{-- @if ($product->categories->where('parent.name', 'Lenses')->isNotEmpty()) --}}
                                                 <a class="select-lens"
                                                     href="{{ route('prescription.lensesPrescription', $product->id) }}">Add
                                                     Prescription</a>
@@ -518,7 +534,5 @@
             });
         });
     </script>
-
-
 
 @endsection
