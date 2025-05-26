@@ -153,11 +153,20 @@
                                 <select class="select-active" name="category">
                                     <option value="">All Categories</option>
                                     @foreach (\App\Models\Category::all() as $category)
-                                        <option value="{{ $category->id }}">{{ $category->name }}</option>
+                                        <option value="{{ $category->id }}" {{ request('category') == $category->id ? 'selected' : '' }}>
+                                            {{ $category->name }}
+                                        </option>
                                     @endforeach
-                                 <input type="text" placeholder="Search for items...">
+                                </select>
+                                <input type="text" name="query" id="search-input"
+                                    placeholder="Search for products..." autocomplete="off"
+                                    value="{{ request('query') }}" />
                             </form>
+                            
+                            <!-- Search results dropdown container -->
+                            <div id="search-results-dropdown" class="search-results-dropdown" style="display: none;"></div>
                         </div>
+
                         <div class="header-action-right">
                             <div class="header-action-2">
                                 <div class="header-action-icon-2">
@@ -1025,94 +1034,83 @@
         });
     </script>
     <script>
-        $(document).ready(function () {
-            let searchTimeout;
-            const searchInput = $('#search-input');
-            const searchDropdown = $('#search-results-dropdown');
-            const searchForm = searchInput.closest('form');
+      $(document).ready(function () {
+    let searchTimeout;
+    const searchInput = $('#search-input');
+    const searchResultsDropdown = $('#search-results-dropdown'); // This should be your dropdown container
+    const searchForm = searchInput.closest('form');
 
-            // Handle search input
-            searchInput.on('input', function () {
-                const query = $(this).val().trim();
-                const category = $('select[name="category"]').val();
+    searchInput.on('input', function () {
+        const query = $(this).val().trim();
+        const category = $('select[name="category"]').val();
 
-                // Clear previous timeout
-                clearTimeout(searchTimeout);
+        clearTimeout(searchTimeout);
 
-                // Hide dropdown if query is empty
-                if (!query) {
-                    searchDropdown.hide();
-                    return;
-                }
+        if (!query) {
+            searchResultsDropdown.hide();
+            return;
+        }
 
-                // Set new timeout to prevent too many requests
-                searchTimeout = setTimeout(() => {
-                    // Show loading state
-                    searchDropdown.html(
-                        '<div class="search-loading"><div class="spinner-border spinner-border-sm" role="status"></div> Searching...</div>'
+        searchTimeout = setTimeout(() => {
+            // Show loading state
+            searchResultsDropdown.html(
+                '<div class="search-loading p-3 text-center">' +
+                '<div class="spinner-border spinner-border-sm text-primary" role="status"></div>' +
+                ' Searching...</div>'
+            ).show();
+
+            $.ajax({
+                url: searchForm.attr('action'),
+                method: 'GET',
+                data: {
+                    query: query,
+                    category: category,
+                    _token: '{{ csrf_token() }}'
+                },
+                success: function (response) {
+                    if (response.success) {
+                        searchResultsDropdown.html(response.html).show();
+                    } else {
+                        searchResultsDropdown.html(
+                            '<div class="no-results-found p-4 text-center">' +
+                            '<i class="fas fa-search text-muted mb-2" style="font-size: 2rem;"></i>' +
+                            '<p class="text-muted mb-0">No products found</p></div>'
+                        ).show();
+                    }
+                },
+                error: function (xhr) {
+                    let errorMessage = 'Error performing search';
+                    if (xhr.responseJSON && xhr.responseJSON.message) {
+                        errorMessage = xhr.responseJSON.message;
+                    }
+                    searchResultsDropdown.html(
+                        '<div class="search-error p-3 text-center text-danger">' +
+                        '<i class="fas fa-exclamation-circle me-2"></i>' + errorMessage + '</div>'
                     ).show();
-
-                    // Make AJAX request
-                    $.ajax({
-                        url: searchForm.attr('action'),
-                        method: 'GET',
-                        data: {
-                            query: query,
-                            category: category,
-                            _token: '{{ csrf_token() }}'
-                        },
-                        success: function (response) {
-                            if (response.html) {
-                                searchDropdown.html(response.html);
-                                searchDropdown.show();
-                            } else {
-                                searchDropdown.html(
-                                    '<div class="search-error">No results found</div>'
-                                ).show();
-                            }
-                        },
-                        error: function (xhr, status, error) {
-                            console.error('Search error:', {
-                                xhr,
-                                status,
-                                error
-                            }); // Debug log
-                            let errorMessage = 'Error performing search';
-
-                            // Try to get more specific error message
-                            if (xhr.responseJSON && xhr.responseJSON.message) {
-                                errorMessage = xhr.responseJSON.message;
-                            } else if (xhr.status === 404) {
-                                errorMessage = 'Search endpoint not found';
-                            } else if (xhr.status === 500) {
-                                errorMessage = 'Server error occurred';
-                            }
-
-                            searchDropdown.html(
-                                `<div class="search-error"><i class="fi-rs-cross-circle"></i> ${errorMessage}</div>`
-                            ).show();
-                        }
-                    });
-                }, 300); // 300ms delay
-            });
-
-            // Close dropdown when clicking outside
-            $(document).on('click', function (e) {
-                if (!$(e.target).closest('.search-style-2').length) {
-                    searchDropdown.hide();
                 }
             });
+        }, 300); // 300ms delay
+    });
 
-            // Handle category change
-            $('select[name="category"]').on('change', function () {
-                if (searchInput.val().trim()) {
-                    searchInput.trigger('input');
-                }
-            });
+    // Close dropdown when clicking outside
+    $(document).on('click', function (e) {
+        if (!$(e.target).closest('.search-style-2').length) {
+            searchResultsDropdown.hide();
+        }
+    });
 
-            // Debug: Log the search form action URL
-            console.log('Search form action:', searchForm.attr('action'));
-        });
+    // Handle category change
+    $('select[name="category"]').on('change', function () {
+        if (searchInput.val().trim()) {
+            searchInput.trigger('input');
+        }
+    });
+
+    // Keep dropdown open when clicking inside it
+    searchResultsDropdown.on('click', function (e) {
+        e.stopPropagation();
+    });
+});
     </script>
     @stack('scripts')
 
