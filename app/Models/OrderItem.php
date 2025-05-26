@@ -13,6 +13,7 @@ class OrderItem extends Model
         'order_id',
         'product_id',
         'quantity',
+        'color_name',
         'price',
         'total',
 
@@ -29,13 +30,12 @@ class OrderItem extends Model
     {
         return $this->belongsTo(Product::class);
     }
-
     public function prescription()
     {
         return $this->belongsTo(Prescription::class, 'product_id', 'product_id');
     }
 
-     public function lensesPrescription()
+    public function lensesPrescription()
     {
         return $this->belongsTo(LensesPrescription::class, 'product_id', 'product_id');
     }

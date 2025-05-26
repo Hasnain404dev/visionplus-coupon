@@ -49,6 +49,17 @@ function renderPrescriptionForm(product) {
         select.dataset.fieldName = field.name;
         dropdown.appendChild(select);
 
+        // Set default value for quantity field
+        if (field.name === "quantity") {
+            select.textContent = "1 Pair";
+            select.dataset.value = "1 Pair";
+            // Calculate initial price
+            const totalPrice = baseProductPrice * 1;
+            document.getElementById("lens-product-price").textContent = `Price: PKR ${totalPrice}`;
+        } else {
+            select.textContent = `Select your ${field.label.toLowerCase()}...`;
+        }
+
         const optionsContainer = document.createElement("div");
         optionsContainer.className = "lenspres-options";
 

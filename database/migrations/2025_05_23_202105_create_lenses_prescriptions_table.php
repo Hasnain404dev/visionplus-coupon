@@ -20,7 +20,7 @@ return new class extends Migration
             $table->string('sph_left')->nullable();
             $table->string('cyl')->nullable();
             $table->string('axis')->nullable();
-            $table->string('quantity');
+            $table->string('quantity')->nullable();
             $table->decimal('total_price', 10, 2);
             $table->timestamps();
 

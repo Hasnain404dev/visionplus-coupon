@@ -14,7 +14,9 @@ class Cart extends Model
         'session_id',
         'product_id',
         'quantity',
-        'total_price'
+        'total_price',
+        'color_name' // Add this line
+
     ];
 
     protected $casts = [
@@ -31,4 +33,3 @@ class Cart extends Model
         return $this->belongsTo(User::class);
     }
 }
-

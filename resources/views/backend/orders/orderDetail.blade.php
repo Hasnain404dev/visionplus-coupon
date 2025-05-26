@@ -144,7 +144,9 @@
                                 <tr>
                                     <th width="40%">Product</th>
                                     <th width="20%">Product Price</th>
+                                    <th width="20%">Product Color</th>
                                     <th width="20%">Unit Price</th>
+
                                     <th width="20%">Quantity</th>
                                     <th width="20%" class="text-end">Total</th>
                                 </tr>
@@ -158,7 +160,7 @@
                                                 <div class="left">
                                                     @if ($item->product && $item->product->main_image)
                                                         <img src="{{ asset('uploads/products/' . $item->product->main_image) }}"
-                                                            width="40" height="40" class="img-xs"
+                                                            width="100%" height="auto" class="img-xs"
                                                             alt="{{ $item->product->name }}">
                                                     @else
                                                         <div class="img-xs bg-secondary rounded"
@@ -294,37 +296,52 @@
                                                     <h6 class="mb-3">Lenses Prescription Details:</h6>
                                                     <div>
                                                         <table class="table table-bordered">
-                                                            <tbody>
-                                                                <tr>
-                                                                    <th width="30%">SPH Right:</th>
-                                                                    <td>{{ $item->lensesPrescription->sph_right ?? 'N/A' }}
-                                                                    </td>
-                                                                </tr>
-                                                                <tr>
-                                                                    <th>SPH Left:</th>
-                                                                    <td>{{ $item->lensesPrescription->sph_left ?? 'N/A' }}
-                                                                    </td>
-                                                                </tr>
-                                                                <tr>
-                                                                    <th>CYL:</th>
-                                                                    <td>{{ $item->lensesPrescription->cyl ?? 'N/A' }}
-                                                                    </td>
-                                                                </tr>
-                                                                <tr>
-                                                                    <th>AXIS:</th>
-                                                                    <td>{{ $item->lensesPrescription->axis ?? 'N/A' }}
-                                                                    </td>
-                                                                </tr>
+                                                         <tbody>
+                                                                @if(isset($item->lensesPrescription->sph_right) || isset($item->lensesPrescription->sph_left))
+                                                                    @if(isset($item->lensesPrescription->sph_right))
+                                                                        <tr>
+                                                                            <th width="30%">SPH Right:</th>
+                                                                            <td>{{ $item->lensesPrescription->sph_right }}</td>
+                                                                        </tr>
+                                                                    @endif
+                                                                    @if(isset($item->lensesPrescription->sph_left))
+                                                                        <tr>
+                                                                            <th>SPH Left:</th>
+                                                                            <td>{{ $item->lensesPrescription->sph_left }}</td>
+                                                                        </tr>
+                                                                    @endif
+                                                                @elseif(isset($item->lensesPrescription->sph))
+                                                                    <tr>
+                                                                        <th>SPH:</th>
+                                                                        <td>{{ $item->lensesPrescription->sph }}</td>
+                                                                    </tr>
+                                                                @endif
+
+                                                                @if(isset($item->lensesPrescription->cyl))
+                                                                    <tr>
+                                                                        <th>CYL:</th>
+                                                                        <td>{{ $item->lensesPrescription->cyl }}</td>
+                                                                    </tr>
+                                                                @endif
+
+                                                                @if(isset($item->lensesPrescription->axis))
+                                                                    <tr>
+                                                                        <th>AXIS:</th>
+                                                                        <td>{{ $item->lensesPrescription->axis }}</td>
+                                                                    </tr>
+                                                                @endif
+
                                                                 <tr>
                                                                     <th>Quantity:</th>
-                                                                    <td>{{ $item->lensesPrescription->quantity ?? 1 }}
-                                                                    </td>
+                                                                    <td>{{ $item->lensesPrescription->quantity ?? 1 }}</td>
                                                                 </tr>
-                                                                <tr>
-                                                                    <th>Total Price:</th>
-                                                                    <td>{{ number_format($item->lensesPrescription->total_price, 2) }}
-                                                                        PKR</td>
-                                                                </tr>
+                                                                
+                                                                @if(isset($item->lensesPrescription->total_price))
+                                                                    <tr>
+                                                                        <th>Total Price:</th>
+                                                                        <td>{{ number_format($item->lensesPrescription->total_price, 2) }} PKR</td>
+                                                                    </tr>
+                                                                @endif
                                                             </tbody>
                                                         </table>
                                                     </div>
@@ -339,6 +356,13 @@
                                                     PKR</small>
                                             @else
                                                 {{ number_format($item->product->price ?? 0, 2) }} PKR
+                                            @endif
+                                        </td>
+                                        <td>
+                                            @if($item->color_name)
+                                                <span class="badge bg-primary">{{ $item->color_name }}</span>
+                                            @else
+                                                <span class="text-muted">N/A</span>
                                             @endif
                                         </td>
                                         <td> {{ $item->quantity }} </td>

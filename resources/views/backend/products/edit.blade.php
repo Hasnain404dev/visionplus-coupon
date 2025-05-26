@@ -324,11 +324,11 @@
 
                     <div class="card mb-4">
                         <div class="card-header">
-                            <h4>Virtual Try-On Image</h4>
+                            <h4>2D Virtual Try-On Image</h4>
                         </div>
                         <div class="card-body">
                             <div class="mb-3">
-                                <label class="form-label">3D/AR Image</label>
+                                <label class="form-label">2D Image</label>
                                 <input type="file" name="virtual_try_on_image" id="virtualTryOnImage"
                                     class="form-control @error('virtual_try_on_image') is-invalid @enderror"
                                     accept="image/*">

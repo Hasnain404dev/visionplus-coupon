@@ -112,9 +112,10 @@ class PrescriptionController extends Controller
             'product_id' => 'required|exists:products,id',
             'sph_right' => 'nullable|string',
             'sph_left' => 'nullable|string',
+            'sph' => 'nullable|string',
             'cyl' => 'nullable|string',
             'axis' => 'nullable|string',
-            'quantity' => 'required|string',
+            'quantity' => 'nullable|string',
             'total_price' => 'required|numeric'
         ]);
 
