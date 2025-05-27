@@ -1,15 +1,10 @@
 async function loadProductPrescription(lensesPrescriptionId) {
     try {
         const response = await fetch("../frontend/assets/js/products.json");
-        if (!response.ok) {
-            throw new Error(`HTTP error! Status: ${response.status}`);
-        }
+        if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
 
         const data = await response.json();
-
-        const product = data.lensesData.find(
-            (p) => p.id == lensesPrescriptionId
-        );
+        const product = data.lensesData.find(p => p.id == lensesPrescriptionId);
 
         if (!product) {
             document.getElementById("lens-prescription-form").innerHTML =
@@ -17,7 +12,9 @@ async function loadProductPrescription(lensesPrescriptionId) {
             return;
         }
 
-        document.getElementById("lens-product-price").textContent = "";
+        // Set initial price display
+        document.getElementById("lens-product-price").textContent =
+            `Price: PKR ${baseProductPrice}`;
 
         renderPrescriptionForm(product);
     } catch (error) {
@@ -30,6 +27,10 @@ async function loadProductPrescription(lensesPrescriptionId) {
 function renderPrescriptionForm(product) {
     const formContainer = document.getElementById("lens-prescription-form");
     formContainer.innerHTML = "";
+
+    // Set initial total price
+    let currentTotal = baseProductPrice;
+    updatePriceDisplay(currentTotal);
 
     product.fields.forEach((field) => {
         const fieldContainer = document.createElement("div");
@@ -45,20 +46,17 @@ function renderPrescriptionForm(product) {
 
         const select = document.createElement("div");
         select.className = "lenspres-select";
-        select.textContent = `Select your ${field.label.toLowerCase()}...`;
         select.dataset.fieldName = field.name;
-        dropdown.appendChild(select);
 
         // Set default value for quantity field
         if (field.name === "quantity") {
             select.textContent = "1 Pair";
             select.dataset.value = "1 Pair";
-            // Calculate initial price
-            const totalPrice = baseProductPrice * 1;
-            document.getElementById("lens-product-price").textContent = `Price: PKR ${totalPrice}`;
         } else {
             select.textContent = `Select your ${field.label.toLowerCase()}...`;
         }
+
+        dropdown.appendChild(select);
 
         const optionsContainer = document.createElement("div");
         optionsContainer.className = "lenspres-options";
@@ -72,6 +70,7 @@ function renderPrescriptionForm(product) {
             const option = document.createElement("div");
             option.className = "lenspres-option";
             option.textContent = optionValue;
+            option.dataset.value = optionValue;
             optionsContainer.appendChild(option);
         });
 
@@ -80,44 +79,43 @@ function renderPrescriptionForm(product) {
         formContainer.appendChild(fieldContainer);
     });
 
-    document
-        .querySelectorAll(".lenspres-custom-dropdown")
-        .forEach((dropdown) => {
-            const select = dropdown.querySelector(".lenspres-select");
-            const options = dropdown.querySelector(".lenspres-options");
-            const optionItems = dropdown.querySelectorAll(".lenspres-option");
+    // Add event listeners for dropdowns
+    document.querySelectorAll(".lenspres-custom-dropdown").forEach((dropdown) => {
+        const select = dropdown.querySelector(".lenspres-select");
+        const options = dropdown.querySelector(".lenspres-options");
+        const optionItems = dropdown.querySelectorAll(".lenspres-option");
 
-            select.addEventListener("click", () => {
-                dropdown.classList.toggle("open");
-            });
+        select.addEventListener("click", () => {
+            dropdown.classList.toggle("open");
+        });
 
-            optionItems.forEach((option) => {
-                option.addEventListener("click", () => {
-                    select.textContent = option.textContent;
-                    select.dataset.value = option.textContent;
-                    dropdown.classList.remove("open");
+        optionItems.forEach((option) => {
+            option.addEventListener("click", () => {
+                select.textContent = option.textContent;
+                select.dataset.value = option.dataset.value;
+                dropdown.classList.remove("open");
 
-                    // ✅ Dynamic pricing logic based on product base price
-                    if (select.dataset.fieldName === "quantity") {
-                        const quantityMatch = option.textContent.match(/\d+/);
-                        const quantity = quantityMatch
-                            ? parseInt(quantityMatch[0])
-                            : 1;
-                        const totalPrice = baseProductPrice * quantity;
-
-                        document.getElementById(
-                            "lens-product-price"
-                        ).textContent = `Price: PKR ${totalPrice}`;
-                    }
-                });
-            });
-
-            document.addEventListener("click", (e) => {
-                if (!dropdown.contains(e.target)) {
-                    dropdown.classList.remove("open");
+                // Update price when quantity changes
+                if (select.dataset.fieldName === "quantity") {
+                    const quantityMatch = option.dataset.value.match(/\d+/);
+                    const quantity = quantityMatch ? parseInt(quantityMatch[0]) : 1;
+                    currentTotal = baseProductPrice * quantity;
+                    updatePriceDisplay(currentTotal);
                 }
             });
         });
+
+        document.addEventListener("click", (e) => {
+            if (!dropdown.contains(e.target)) {
+                dropdown.classList.remove("open");
+            }
+        });
+    });
+
+    function updatePriceDisplay(price) {
+        document.getElementById("lens-product-price").textContent =
+            `Price: PKR ${price}`;
+    }
 }
 
 async function addToCart() {

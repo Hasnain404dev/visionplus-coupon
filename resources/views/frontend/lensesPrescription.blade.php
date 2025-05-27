@@ -19,7 +19,7 @@
                 </div>
             </div>
             <div class="col-md-6 lenspres-container">
-                <div id="lens-product-price"></div>
+                <div id="lens-product-price">Price: PKR {{ $product->discountprice ?? $product->price }}</div>
                 <div id="lens-prescription-form"></div>
                 <button class="pre-cart" onclick="addToCart()">Submit</button>
             </div>

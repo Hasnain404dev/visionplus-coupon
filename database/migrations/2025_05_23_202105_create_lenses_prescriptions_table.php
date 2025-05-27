@@ -22,7 +22,7 @@ return new class extends Migration
             $table->string('cyl')->nullable();
             $table->string('axis')->nullable();
             $table->string('quantity')->nullable();
-            $table->decimal('total_price', 10, 2);
+            $table->decimal('total_price', 10, 2)->nullable();
             $table->timestamps();
 
             // Foreign keys
