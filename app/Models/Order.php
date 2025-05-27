@@ -30,7 +30,6 @@ class Order extends Model
         'order_notes',
         'admin_notes',
         'different_shipping',
-        'shipping_country',
         'shipping_address',
         'shipping_address2',
         'shipping_city',
