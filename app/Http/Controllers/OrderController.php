@@ -279,4 +279,17 @@ class OrderController extends Controller
                 ->with('order_number', $order->order_number);
         });
     }
+
+
+    public function print($id)
+    {
+        $order = Order::with([
+            'items.product',
+            'items.prescription',
+            'items.lensesPrescription',
+            'user'
+        ])->findOrFail($id);
+
+        return view('backend.orders.print', compact('order'));
+    }
 }

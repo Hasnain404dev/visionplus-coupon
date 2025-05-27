@@ -73,8 +73,9 @@
                         </select>
                         <button type="submit" class="btn btn-primary">Save</button>
                     </form>
-                    <a class="btn btn-secondary print ms-2" href="javascript:window.print()"><i
-                            class="icon material-icons md-print"></i></a>
+                    <a href="{{ route('admin.orders.print', $order->id) }}" class="btn btn-secondary ms-2" target="_blank">
+                        <i class="icon material-icons md-print"></i> Print Order
+                    </a>
                 </div>
             </div>
         </header> <!-- card-header end// -->

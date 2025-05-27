@@ -178,6 +178,8 @@ Route::middleware(['auth', 'user-access:admin'])->group(function () {
     Route::get('/admin/blogs/{blog}/edit', [BlogController::class, 'edit'])->name('admin.blog.edit');
     Route::put('/admin/blogs/{blog}', [BlogController::class, 'update'])->name('admin.blog.update');
     Route::delete('/admin/blogs/{blog}', [BlogController::class, 'destroy'])->name('admin.blog.destroy');
+
+    Route::get('/admin/orders/{id}/print', [OrderController::class, 'print'])->name('admin.orders.print');
 });
 
 Route::get('/virtual-try-on/{product:slug}', [VirtualTryOnController::class, 'index'])->name('virtual.try.on');
