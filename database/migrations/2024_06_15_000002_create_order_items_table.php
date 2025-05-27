@@ -27,9 +27,6 @@ return new class extends Migration
             $table->foreign('order_id')->references('id')->on('orders')->onDelete('cascade');
             $table->foreign('product_id')->references('id')->on('products')->onDelete('cascade');
             $table->foreign('prescription_id')->references('id')->on('prescriptions')->onDelete('set null');
-
-            // Add this later after creating lenses_prescriptions table
-            // $table->foreign('lenses_prescription_id')->references('id')->on('lenses_prescriptions')->onDelete('set null');
         });
     }
 

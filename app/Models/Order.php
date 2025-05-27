@@ -37,7 +37,7 @@ class Order extends Model
         'shipping_state',
         'shipping_zipcode'
     ];
-    // app/Models/Order.php
+
     public function items()
     {
         return $this->hasMany(OrderItem::class);
@@ -46,5 +46,31 @@ class Order extends Model
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    // New relationship to get all prescriptions through order items
+    public function prescriptions()
+    {
+        return $this->hasManyThrough(
+            Prescription::class,
+            OrderItem::class,
+            'order_id', // Foreign key on OrderItem table
+            'id', // Foreign key on Prescription table
+            'id', // Local key on Order table
+            'prescription_id' // Local key on OrderItem table
+        );
+    }
+
+    // New relationship to get all lenses prescriptions through order items
+    public function lensesPrescriptions()
+    {
+        return $this->hasManyThrough(
+            LensesPrescription::class,
+            OrderItem::class,
+            'order_id', // Foreign key on OrderItem table
+            'id', // Foreign key on LensesPrescription table
+            'id', // Local key on Order table
+            'lenses_prescription_id' // Local key on OrderItem table
+        );
     }
 }

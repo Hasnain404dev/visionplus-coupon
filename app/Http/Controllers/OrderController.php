@@ -23,7 +23,7 @@ class OrderController extends Controller
     public function orders(Request $request)
     {
         // Start with a base query
-        $query = Order::with('items.product')->latest();
+        $query = Order::with(['items.product', 'user'])->latest();
 
         // Apply filters if provided
         if ($request->has('search') && !empty($request->search)) {
@@ -32,7 +32,10 @@ class OrderController extends Controller
                 $q->where('order_number', 'like', "%{$search}%")
                     ->orWhere('first_name', 'like', "%{$search}%")
                     ->orWhere('last_name', 'like', "%{$search}%")
-                    ->orWhere('email', 'like', "%{$search}%");
+                    ->orWhere('email', 'like', "%{$search}%")
+                    ->orWhereHas('items.product', function ($q) use ($search) {
+                        $q->where('name', 'like', "%{$search}%");
+                    });
             });
         }
 
@@ -41,24 +44,47 @@ class OrderController extends Controller
             $query->where('status', $request->status);
         }
 
+        // Filter by user if provided
+        if ($request->has('user_id') && !empty($request->user_id)) {
+            $query->where('user_id', $request->user_id);
+        }
+
+        // Filter by date range if provided
+        if ($request->has('date_from') && !empty($request->date_from)) {
+            $query->whereDate('created_at', '>=', $request->date_from);
+        }
+        if ($request->has('date_to') && !empty($request->date_to)) {
+            $query->whereDate('created_at', '<=', $request->date_to);
+        }
+
         // Determine items per page
         $perPage = 20;
         if ($request->has('show') && in_array($request->show, [20, 30, 40])) {
             $perPage = (int)$request->show;
         }
 
-        // Get paginated results
+        // Get paginated results with eager loading
         $orders = $query->paginate($perPage)->withQueryString();
 
-        return view('backend.orders.index', compact('orders'));
+        // Add additional data for the view
+        $orderStats = [
+            'total' => $orders->total(),
+            'pending' => Order::where('status', 'pending')->count(),
+            'processing' => Order::where('status', 'processing')->count(),
+            'completed' => Order::where('status', 'completed')->count(),
+            'cancelled' => Order::where('status', 'cancelled')->count(),
+        ];
+
+        return view('backend.orders.index', compact('orders', 'orderStats'));
     }
 
     public function orderDetail($id)
     {
         $order = Order::with([
             'items.product',
-            'items.prescription',
-            'items.lensesPrescription'
+            'items.prescription', // Now correctly related
+            'items.lensesPrescription', // Now correctly related
+            'user'
         ])->findOrFail($id);
 
         return view('backend.orders.orderDetail', compact('order'));
@@ -77,14 +103,19 @@ class OrderController extends Controller
         // Store old status to detect change
         $oldStatus = $order->status;
 
-        // Validate the request
+        // Validate the request - only allow status and admin_notes updates
         $validatedData = $request->validate([
             'status' => 'sometimes|required|in:pending,processing,completed,cancelled',
             'admin_notes' => 'sometimes|nullable|string',
         ]);
 
-        // Update order
-        $order->fill($validatedData);
+        // Only update status and admin_notes, nothing else
+        if ($request->has('status')) {
+            $order->status = $validatedData['status'];
+        }
+        if ($request->has('admin_notes')) {
+            $order->admin_notes = $validatedData['admin_notes'];
+        }
         $order->save();
 
         // Check if the status just changed to "completed"
@@ -101,7 +132,7 @@ class OrderController extends Controller
             }
         }
 
-        return redirect()->back()->with('success', 'Order updated successfully');
+        return redirect()->back()->with('success', 'Order status updated successfully');
     }
 
 
@@ -158,10 +189,15 @@ class OrderController extends Controller
                 ]);
             }
 
-            // Create completely new order with unique number
+            // Generate unique order number
+            do {
+                $orderNumber = 'ORD-' . strtoupper(uniqid());
+            } while (Order::where('order_number', $orderNumber)->exists());
+
+            // Create new order
             $order = Order::create([
                 'user_id' => $userId,
-                'order_number' => 'ORD-' . strtoupper(uniqid()),
+                'order_number' => $orderNumber,
                 'session_id' => $userId ? null : $sessionId,
                 'total_amount' => $cartItems->sum('total_price')
                     + optional($prescription)->total_price
@@ -187,10 +223,10 @@ class OrderController extends Controller
                 'shipping_zipcode' => $request->shipping_zipcode,
             ]);
 
-            // Create new order items (never update existing)
+            // Create new order items
             foreach ($cartItems as $item) {
                 OrderItem::create([
-                    'order_id' => $order->id, // Link to new order
+                    'order_id' => $order->id,
                     'product_id' => $item->product_id,
                     'quantity' => $item->quantity,
                     'price' => $item->price ?? $item->product->discountprice ?? $item->product->price,
@@ -202,20 +238,19 @@ class OrderController extends Controller
             // Create new prescription records if exists
             if ($prescription) {
                 OrderItem::create([
-                    'order_id' => $order->id, // Link to new order
+                    'order_id' => $order->id,
                     'product_id' => $prescription->product_id,
                     'quantity' => 1,
                     'price' => $prescription->total_price,
                     'total' => $prescription->total_price,
                     'prescription_id' => $prescription->id,
                 ]);
-                // Only update prescription status, not order data
                 $prescription->update(['status' => 'processing']);
             }
 
             if ($lensPrescription) {
                 OrderItem::create([
-                    'order_id' => $order->id, // Link to new order
+                    'order_id' => $order->id,
                     'product_id' => $lensPrescription->product_id,
                     'quantity' => 1,
                     'price' => $lensPrescription->total_price,
