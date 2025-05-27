@@ -6,7 +6,7 @@
             <div class="col-md-6 lenspres-image-container">
                 <div class="eyeframe-details">
                     <img id="main-product-image" src="{{ asset('uploads/products/' . $product->main_image) }}"
-                        alt="{{ $product->name }}" class="thumbnail">
+                        alt="{{ $product->name }}" class="thumbnail" width="50%">
                     <div class="eyeframe-name">{{ $product->name }}</div>
                     <div class="eyeframe-price">
                         @if ($product->discountprice)

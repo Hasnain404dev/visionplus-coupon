@@ -129,20 +129,20 @@
                                     </div>
                                     <div id="collapseAddress" class="different_address collapse in">
                                         <div class="form-group">
-                                            <input type="text" name="shipping_address" required="" placeholder="Address *">
+                                            <input type="text" name="shipping_address"  placeholder="Address *">
                                         </div>
                                         <div class="form-group">
-                                            <input type="text" name="shipping_address2" required=""
+                                            <input type="text" name="shipping_address2" 
                                                 placeholder="Address line2">
                                         </div>
                                         <div class="form-group">
-                                            <input required="" type="text" name="shipping_city" placeholder="City / Town *">
+                                            <input  type="text" name="shipping_city" placeholder="City / Town *">
                                         </div>
                                         <div class="form-group">
-                                            <input required="" type="text" name="shipping_state" placeholder="State / County *">
+                                            <input  type="text" name="shipping_state" placeholder="State / County *">
                                         </div>
                                         <div class="form-group">
-                                            <input required="" type="text" name="shipping_zipcode" placeholder="Postcode / ZIP *">
+                                            <input  type="text" name="shipping_zipcode" placeholder="Postcode / ZIP *">
                                         </div>
                                     </div>
                                 </div>
