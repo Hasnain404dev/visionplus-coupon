@@ -230,12 +230,11 @@
                                             </div>
                                         </div>
                                         <div class="selec-btns" style="display: flex; gap: 10px; flex-wrap: wrap;">
-                                            {{-- @if ($product->categories->contains('name', 'Eye Glasses')) --}}
-                                            @if ($product->categories->where('parent.name', 'eyeglasses')->isNotEmpty())
+                                            @if ($product->categories->contains('name', 'Eyeglasses'))
                                                 <a class="select-lens"
                                                     href="{{ route('prescription.show', $product->id) }}">Select Lens</a>
                                             @endif
-                                            @if ($product->categories->contains('name', 'lenses'))
+                                            @if ($product->categories->contains('name', 'Contact Lenses'))
                                                 {{-- @if ($product->categories->where('parent.name', 'Lenses')->isNotEmpty())
                                                 --}}
                                                 <a class="select-lens"

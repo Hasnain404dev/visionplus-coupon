@@ -265,50 +265,50 @@ class FrontendController extends BaseFrontendController
 
 
     public function search(Request $request)
-{
-    try {
-        $query = $request->query('query');
-        $categoryId = $request->query('category');
+    {
+        try {
+            $query = $request->query('query');
+            $categoryId = $request->query('category');
 
-        $products = Product::query()
-            ->when($query, function ($q) use ($query) {
-                $q->where('name', 'like', "%{$query}%");
-            })
-            ->when($categoryId, function ($q) use ($categoryId) {
-                $q->whereHas('categories', function ($q) use ($categoryId) {
-                    $q->where('categories.id', $categoryId);
-                });
-            })
-            ->with('categories') // Eager load categories if needed
-            ->take(5)
-            ->get();
+            $products = Product::query()
+                ->when($query, function ($q) use ($query) {
+                    $q->where('name', 'like', "%{$query}%");
+                })
+                ->when($categoryId, function ($q) use ($categoryId) {
+                    $q->whereHas('categories', function ($q) use ($categoryId) {
+                        $q->where('categories.id', $categoryId);
+                    });
+                })
+                ->with('categories') // Eager load categories if needed
+                ->take(5)
+                ->get();
 
-        if ($request->ajax()) {
-            $html = view('frontend.partials.search-results', compact('products'))->render();
-            return response()->json([
-                'html' => $html,
-                'success' => true,
-                'count' => $products->count()
+            if ($request->ajax()) {
+                $html = view('frontend.partials.search-results', compact('products'))->render();
+                return response()->json([
+                    'html' => $html,
+                    'success' => true,
+                    'count' => $products->count()
+                ]);
+            }
+
+            return redirect()->route('frontend.shop', [
+                'query' => $query,
+                'category' => $categoryId
             ]);
-        }
+        } catch (\Exception $e) {
+            \Log::error('Search error: ' . $e->getMessage());
 
-        return redirect()->route('frontend.shop', [
-            'query' => $query,
-            'category' => $categoryId
-        ]);
-    } catch (\Exception $e) {
-        \Log::error('Search error: ' . $e->getMessage());
-        
-        if ($request->ajax()) {
-            return response()->json([
-                'message' => 'An error occurred while searching',
-                'error' => $e->getMessage()
-            ], 500);
-        }
+            if ($request->ajax()) {
+                return response()->json([
+                    'message' => 'An error occurred while searching',
+                    'error' => $e->getMessage()
+                ], 500);
+            }
 
-        return redirect()->back()->with('error', 'An error occurred while searching');
+            return redirect()->back()->with('error', 'An error occurred while searching');
+        }
     }
-}
 
     public function orderComplete()
     {
@@ -345,7 +345,4 @@ class FrontendController extends BaseFrontendController
 
         return back()->with('success', 'Thank you for contacting us!');
     }
-
-
-    
 }
