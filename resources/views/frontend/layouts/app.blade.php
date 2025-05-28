@@ -2,15 +2,33 @@
 <html class="no-js" lang="en">
 
 <head>
-    <meta charset="utf-8" />
-    <title>visionplus</title>
+   <meta charset="utf-8" />
+    <title>
+        VisionPlusOpticians Pakistan | Prescription Glasses, Contact Lenses &
+        Sunglasses
+    </title>
     <meta http-equiv="x-ua-compatible" content="ie=edge" />
-    <meta name="description" content="" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta property="og:title" content="" />
-    <meta property="og:type" content="" />
-    <meta property="og:url" content="" />
-    <meta property="og:image" content="" />
+    <meta name="robots" content="index, follow" />
+    <meta name="description"
+        content="Shop premium prescription glasses, contact lenses, and stylish sunglasses with virtual try-on. Trusted by thousands across Pakistan for fast delivery & expert eye care." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://visionplus.pk/" />
+
+    <!-- Open Graph (Facebook, WhatsApp, LinkedIn) -->
+
+    <meta property="og:title" content="VisionPlusOpticians Pakistan | Stylish Eyewear & Expert Eye Care" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://visionplus.pk/" />
+    <meta property="og:image" content="https://visionplus.pk/evara-frontend/assets/imgs/banner/banner.jpg" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="VisionPlusOpticians Pakistan | Stylish Eyewear & Expert Eye Care" />
+    <meta name="twitter:description"
+        content="Pakistan’s #1 online optical store for glasses, lenses, and sunglasses. Try online, buy with ease." />
+    <meta name="twitter:image" content="https://visionplus.pk/evara-frontend/assets/imgs/banner/banner.jpg" />
+
     <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
 
     <!-- CSRF Token -->
@@ -21,10 +39,49 @@
     <link rel="stylesheet" href="{{ asset('frontend/assets/css/main.css') }}" />
     <!-- Custom CSS -->
     <link rel="stylesheet" href="{{ asset('frontend/assets/css/custom.css') }}" />
+    <link rel="stylesheet" href="{{ asset('frontend/assets/css/custome.css') }}" />
+
     <script src="https://code.jquery.com/jquery-3.7.0.min.js"
         integrity="sha256-2Pmvv0kuTBOenSvLm6bvfBSSHrUJ+3A7x6P5Ebd07/g=" crossorigin="anonymous"></script>
 
 
+
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org/",
+            "@type": "Organization",
+            "name": "VisionPlusOpticians",
+            "url": "https://visionplus.pk",
+            "logo": "https://visionplus.pk/evara-frontend/assets/imgs/theme/logo.svg",
+            "sameAs": [
+            "https://www.facebook.com/VisionPlusOpticianPK",
+            "https://www.instagram.com/visionplusopticianspk/"
+            ]
+        }
+    </script>
+    <!-- Product Schema  (for glasses): -->
+    <script type="application/ld+json">
+        {
+        "@context": "https://schema.org/",
+        "@type": "Product",
+        "name": "Classic Black Frame",
+        "image": "https://visionplus.pk/evara-frontend/assets/imgs/cards/new-card-img-1.jpg,
+        "description": "Stylish black frame with premium lenses.",
+        "brand": {
+            "@type": "Brand",
+            "name": "VisionPlusOpticians"
+        },
+        "sku": "VP1234",
+        "offers": {
+            "@type": "Offer",
+            "url": "https://visionplus.pk/evara-frontend/assets/imgs/cards/new-card-img-1.jpg",
+            "priceCurrency": "PKR",
+            "price": "3500",
+            "itemCondition": "https://schema.org/NewCondition",
+            "availability": "https://schema.org/InStock"
+        }
+        }
+    </script>
 
 </head>
 
@@ -57,7 +114,7 @@
                     <div class="col-xl-3 col-lg-4">
                         <div class="header-info">
                             <ul>
-                                <li><i class="fi-rs-smartphone"></i> <a href="#">+92 339 1339339</a></li>
+                                <li><i class="fi-rs-smartphone"></i> <a href="#">042 35197464</a></li>
                                 <li>
                                     <i class="fi-rs-marker"></i>
                                     <a href="{{ route('frontend.contactUs') }}">
@@ -71,11 +128,9 @@
                         <div class="text-center">
                             <div id="news-flash" class="d-inline-block">
                                 <ul>
-                                    <li>Get great devices up to 50% off <a href="{{route('frontend.shop')}}">View details</a>
-                                    </li>
-                                    <li>Supper Value Deals - Save more with coupons</li>
-                                    <li>Trendy 25silver jewelry, save up 35% off today <a
-                                            href="{{route('frontend.shop')}}">Shop now</a></li>
+                                <li>👁️ Book Your Eye Test Today!</li>
+                                <li>🚚 Free Shipping Across Pakistan!</li>
+                                <li>Free Shipping Across Pakistan! 🚚</li>
                                 </ul>
                             </div>
                         </div>
@@ -349,7 +404,7 @@
                         </div>
                     </div>
                     <div class="hotline d-none d-lg-block">
-                        <p><i class="fi-rs-headset"></i><span>Hotline</span>042 35197464</p>
+                        <p><i class="fi-rs-headset"></i><span>Hotline</span>0339-1339339</p>
                     </div>
                     <p class="mobile-promotion">Happy <span class="text-brand">Mother's Day</span>. Big Sale Up to 40%
                     </p>
@@ -631,7 +686,6 @@
                                 <a href="https://www.facebook.com/VisionPlusOpticianPK"><img
                                         src="{{ asset('frontend/assets/imgs/theme/icons/icon-facebook.svg') }}"
                                         alt="Facebook logo" /></a>
-                                <!-- <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-twitter.svg" alt=""></a> -->
                                 <a href="https://www.instagram.com/visionplusopticianspk/"><img
                                         src="{{ asset('frontend/assets/imgs/theme/icons/icon-instagram.svg') }}"
                                         alt="" /></a>

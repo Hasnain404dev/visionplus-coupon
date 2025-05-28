@@ -66,21 +66,18 @@
                 <ul class="text-grey-5 d-inline-block">
                     <li><strong class="mr-10">Share this:</strong></li>
                     <li class="social-facebook">
-                        <a href="#"><img src="{{ asset('frontend/assets/imgs/theme/icons/icon-facebook.svg') }}"
-                                alt="" /></a>
-                    </li>
-                    <li class="social-twitter">
-                        <a href="#"><img src="{{ asset('frontend/assets/imgs/theme/icons/icon-twitter.svg') }}"
+                        <a href="https://www.facebook.com/VisionPlusOpticianPK"><img src="{{ asset('frontend/assets/imgs/theme/icons/icon-facebook.svg') }}"
                                 alt="" /></a>
                     </li>
                     <li class="social-instagram">
-                        <a href="#"><img src="{{ asset('frontend/assets/imgs/theme/icons/icon-instagram.svg') }}"
+                        <a href="https://www.instagram.com/visionplusopticianspk/"><img src="{{ asset('frontend/assets/imgs/theme/icons/icon-instagram.svg') }}"
                                 alt="" /></a>
                     </li>
-                    <li class="social-linkedin">
-                        <a href="#"><img src="{{ asset('frontend/assets/imgs/theme/icons/icon-pinterest.svg') }}"
+                    <li class="social-youtube">
+                        <a href="https://www.youtube.com/@VisionPlusOptician"><img src="{{ asset('frontend/assets/imgs/theme/icons/icon-youtube.svg') }}"
                                 alt="" /></a>
-                    </li>
+                    </li> 
+
                 </ul>
             </div>
         </div>
@@ -100,26 +97,6 @@
                 <div class="short-desc mb-30">
                     <p class="font-sm">{{ $product->description ?? 'No description available' }}</p>
                 </div>
-
-                {{-- @if (isset($product->colors) && $product->colors->count() > 0)
-                    <div class="attr-detail attr-color mb-15">
-                        <strong class="mr-10">Color</strong>
-                        <div class="color-buttons mt-2">
-                            @foreach ($product->colors as $color)
-                                @if ($color->image && !empty($color->color_name) && strtolower($color->color_name) !== 'custom')
-                                    <li>
-                                        <button type="button" class="color-button"
-                                            data-image="{{ asset('uploads/products/colors/' . $color->image) }}"
-                                            style="background-color: {{ strtolower($color->color_name) }};">
-                                            {{ ucfirst($color->color_name) }}
-                                        </button>
-                                    </li>
-                                @endif
-                            @endforeach
-                        </div>
-                    </div>
-                @endif --}}
-
                 <div class="bt-1 border-color-1 mt-30 mb-30"></div>
                 <div class="detail-extralink">
 

@@ -36,8 +36,9 @@
 
                     </div>
                     <div class="col-lg-6">
-                        <img src="frontend/assets/imgs/page/about-1.png" alt="Shop image" height="400px"
-                            class="border-radius-10 hover-up">
+                        <img src="frontend/assets/imgs/page/about-1.png"
+                            alt="VisionPlus Opticians Main Head Branch – Gulberg, Lahore Optical Store Location"
+                            loading="lazy" height="400px" class="border-radius-10 hover-up">
                     </div>
                 </div>
             </div>
@@ -62,96 +63,81 @@
                     <div class="row wow fadeIn animated justify-content-center">
                         <div class="col-lg-3 col-md-6">
                             <div class="blog-card border-radius-10 overflow-hidden text-center">
-                                <img src="frontend/assets/imgs/page/avatar-11.jpg" alt=""
+                                <img src="frontend/assets/imgs/page/avatar-11.jpg"
+                                    alt="Maqbool Ahmad Khan – CEO and Founder of VisionPlus Opticians" loading="lazy"
                                     class="border-radius-10 mb-30 hover-up">
                                 <h4 class="fw-500 mb-0">Maqbool Ahmad Khan</h4>
                                 <p class="fw-400 text-brand mb-10">Chief Executive Officer (CEO) & Founder</p>
-                                <div class="mobile-social-icon wow fadeIn animated mb-sm-5 mb-md-0 animated">
-                                    <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-facebook.svg"
-                                            alt=""></a>
-                                    <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-twitter.svg"
-                                            alt=""></a>
-                                    <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-instagram.svg"
-                                            alt=""></a>
-                                    <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-pinterest.svg"
-                                            alt=""></a>
-                                </div>
+                                <!-- <div class="mobile-social-icon wow fadeIn animated mb-sm-5 mb-md-0 animated">
+                                        <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-facebook.svg" alt=""></a>
+                                        <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-twitter.svg" alt=""></a>
+                                        <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-instagram.svg" alt=""></a>
+                                        <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-pinterest.svg" alt=""></a>
+                                    </div> -->
                             </div>
                         </div>
                         <div class="row wow fadeIn animated">
                             <div class="col-lg-3 col-md-6">
                                 <div class="blog-card border-radius-10 overflow-hidden text-center">
-                                    <img src="frontend/assets/imgs/page/avatar-1.jpg" alt=""
-                                        class="border-radius-10 mb-30 hover-up">
+                                    <img src="frontend/assets/imgs/page/avatar-1.jpg"
+                                        alt="Abdullah Maqbool Khan – Executive Vice President at VisionPlus Opticians"
+                                        loading="lazy" class="border-radius-10 mb-30 hover-up">
                                     <h4 class="fw-500 mb-0">Abdullah Maqbool Khan</h4>
                                     <p class="fw-400 text-brand mb-10">Executive Vice President (EVP)</p>
-                                    <div class="mobile-social-icon wow fadeIn animated mb-sm-5 mb-md-0 animated">
-                                        <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-facebook.svg"
-                                                alt=""></a>
-                                        <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-twitter.svg"
-                                                alt=""></a>
-                                        <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-instagram.svg"
-                                                alt=""></a>
-                                        <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-pinterest.svg"
-                                                alt=""></a>
-                                    </div>
+                                    <!-- <div class="mobile-social-icon wow fadeIn animated mb-sm-5 mb-md-0 animated">
+                                            <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-facebook.svg" alt=""></a>
+                                            <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-twitter.svg" alt=""></a>
+                                            <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-instagram.svg" alt=""></a>
+                                            <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-pinterest.svg" alt=""></a>
+                                        </div> -->
                                 </div>
                             </div>
                             <!--col-->
                             <div class="col-lg-3 col-md-6">
                                 <div class="blog-card border-radius-10 overflow-hidden text-center">
-                                    <img src="frontend/assets/imgs/page/avatar-2.jpg" alt=""
-                                        class="border-radius-10 mb-30 hover-up">
+                                    <img src="frontend/assets/imgs/page/avatar-2.jpg"
+                                        alt="Muhammad Saqib – Finance and Operations Manager at VisionPlus Opticians"
+                                        loading="lazy" class="border-radius-10 mb-30 hover-up">
                                     <h4 class="fw-500 mb-0">Muhammad Saqib</h4>
                                     <p class="fw-400 text-brand mb-10">Finance & Operations Manager</p>
-                                    <div class="mobile-social-icon wow fadeIn animated mb-sm-5 mb-md-0 animated">
-                                        <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-facebook.svg"
-                                                alt=""></a>
-                                        <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-twitter.svg"
-                                                alt=""></a>
-                                        <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-instagram.svg"
-                                                alt=""></a>
-                                        <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-pinterest.svg"
-                                                alt=""></a>
-                                    </div>
+                                    <!-- <div class="mobile-social-icon wow fadeIn animated mb-sm-5 mb-md-0 animated">
+                                        <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-facebook.svg" alt=""></a>
+                                        <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-twitter.svg" alt=""></a>
+                                        <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-instagram.svg" alt=""></a>
+                                        <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-pinterest.svg" alt=""></a>
+                                    </div> -->
                                 </div>
                             </div>
                             <!--col-->
                             <div class="col-lg-3 col-md-6">
                                 <div class="blog-card border-radius-10 overflow-hidden text-center">
-                                    <img src="frontend/assets/imgs/page/avatar-3.jpg" alt=""
-                                        class="border-radius-10 mb-30 hover-up">
+                                    <img src="frontend/assets/imgs/page/avatar-3.jpg"
+                                        alt="Muhammad Afzal – Senior Branch Manager at VisionPlus Opticians, Gulberg Lahore"
+                                        loading="lazy" class="border-radius-10 mb-30 hover-up">
                                     <h4 class="fw-500 mb-0">Muhammad Afzal</h4>
                                     <p class="fw-400 text-brand mb-10"> Senior Branch Manager,Gulberg</p>
-                                    <div class="mobile-social-icon wow fadeIn animated mb-sm-5 mb-md-0 animated">
-                                        <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-facebook.svg"
-                                                alt=""></a>
-                                        <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-twitter.svg"
-                                                alt=""></a>
-                                        <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-instagram.svg"
-                                                alt=""></a>
-                                        <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-pinterest.svg"
-                                                alt=""></a>
-                                    </div>
+                                    <!-- <div class="mobile-social-icon wow fadeIn animated mb-sm-5 mb-md-0 animated">
+                                        <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-facebook.svg" alt=""></a>
+                                        <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-twitter.svg" alt=""></a>
+                                        <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-instagram.svg" alt=""></a>
+                                        <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-pinterest.svg" alt=""></a>
+                                    </div> -->
                                 </div>
                             </div>
                             <!--col-->
                             <div class="col-lg-3 col-md-6">
                                 <div class="blog-card border-radius-10 overflow-hidden text-center">
-                                    <img src="frontend/assets/imgs/page/avatar-4.jpg" alt=""
-                                        class="border-radius-10 mb-30 hover-up">
+                                    <img src="frontend/assets/imgs/page/avatar-4.jpg"
+                                        alt="Muhammad Ajmal Khan – Branch Operations Manager at VisionPlus Opticians, Township Lahore"
+                                        loading="lazy" class="border-radius-10 mb-30 hover-up">
                                     <h4 class="fw-500 mb-0">Muhammad Ajmal Khan</h4>
                                     <p class="fw-400 text-brand mb-10">Branch Operations Manager,Township</p>
-                                    <div class="mobile-social-icon wow fadeIn animated mb-sm-5 mb-md-0 animated">
-                                        <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-facebook.svg"
-                                                alt=""></a>
-                                        <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-twitter.svg"
-                                                alt=""></a>
-                                        <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-instagram.svg"
-                                                alt=""></a>
-                                        <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-pinterest.svg"
-                                                alt=""></a>
-                                    </div>
+                                    <!-- <div class="mobile-social-icon wow fadeIn animated mb-sm-5 mb-md-0 animated">
+                                        <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-facebook.svg" alt=""></a>
+                                        <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-twitter.svg" alt=""></a>
+                                        <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-instagram.svg" alt=""></a>
+                                        <a href="#"><img src="frontend/assets/imgs/theme/icons/icon-pinterest.svg" alt=""></a>
+                                    </div> -->
                                 </div>
                             </div>
                             <!--col-->
@@ -176,21 +162,28 @@
                 <div class="row">
                     <div class="col-md-4 text-center mb-md-0 mb-4">
                         <img class="btn-shadow-brand hover-up border-radius-10 bg-brand-muted wow fadeIn animated"
-                            src="frontend/assets/imgs/page/company-1.jpg" alt="">
+                            src="frontend/assets/imgs/page/company-1.png"
+                            alt="VisionPlus Opticians branch in Gulberg Lahore – modern eyewear and eye care store"
+                            loading="lazy">
                         <h4 class="mt-30 mb-15 wow fadeIn animated">Gulberg Lahore</h4>
-                        <p class="text-grey-3 wow fadeIn animated">27 Division St, New York<br>NY 10002, USA</p>
+                        <p class="text-grey-3 wow fadeIn animated">Shop 6,7 sheraz plaza Hali Rd,<br>Gulberg 2 Lahore</p>
                     </div>
                     <div class="col-md-4 text-center mb-md-0 mb-4">
                         <img class="btn-shadow-brand hover-up border-radius-10 bg-brand-muted wow fadeIn animated"
-                            src="frontend/assets/imgs/page/company-2.jpg" alt="">
+                            src="frontend/assets/imgs/page/company-2.png"
+                            alt="Allama Iqbal Town VisionPlus Opticians – trusted optical store in Lahore" loading="lazy">
                         <h4 class="mt-30 mb-15 wow fadeIn animated">Allama Iqbal Town</h4>
-                        <p class="text-grey-3 wow fadeIn animated">22 Rue des Carmes<br> 75005 Paris</p>
+                        <p class="text-grey-3 wow fadeIn animated">Javed Centre, Allama Iqbal Rd, Kashmir Block,<br> Allama
+                            Iqbal Town Lahore</p>
                     </div>
                     <div class="col-md-4 text-center">
                         <img class="btn-shadow-brand hover-up border-radius-10 bg-brand-muted wow fadeIn animated"
-                            src="frontend/assets/imgs/page/company-3.jpg" alt="">
+                            src="frontend/assets/imgs/page/company-3.png"
+                            alt="Township Lahore VisionPlus Opticians – premium eye care and prescription glasses outlet"
+                            loading="lazy">
                         <h4 class="mt-30 mb-15 wow fadeIn animated">Township Lahore</h4>
-                        <p class="text-grey-3 wow fadeIn animated">2476 Raya Yogyakarta,<br>89090 Indonesia</p>
+                        <p class="text-grey-3 wow fadeIn animated">779D Maulana Shaukat Ali Rd, <br>Sector B-1 Block 1
+                            Lahore</p>
                     </div>
                 </div>
             </div>
@@ -214,7 +207,9 @@
                         <div class="hero-card box-shadow-outer-6 wow fadeIn animated mb-30 hover-up d-flex">
                             <div class="hero-card-icon icon-left-2 hover-up ">
                                 <img class="btn-shadow-brand hover-up border-radius-5 bg-brand-muted"
-                                    src="frontend/assets/imgs/page/review-1.png" alt="">
+                                    src="frontend/assets/imgs/page/review-1.png"
+                                    alt="Amina Khalid sharing a positive eyewear experience – VisionPlus customer review"
+                                    loading="lazy">
                             </div>
                             <div class="pl-30">
                                 <h5 class="mb-5 fw-500">
@@ -230,7 +225,9 @@
                         <div class="hero-card box-shadow-outer-6 wow fadeIn animated mb-30 hover-up d-flex">
                             <div class="hero-card-icon icon-left-2 hover-up ">
                                 <img class="btn-shadow-brand hover-up border-radius-5 bg-brand-muted"
-                                    src="frontend/assets/imgs/page/review-2.png" alt="">
+                                    src="frontend/assets/imgs/page/review-2.png"
+                                    alt="Zeeshan Malik praises VisionPlus for fast eye test and stylish glasses"
+                                    loading="lazy">
                             </div>
                             <div class="pl-30">
                                 <h5 class="mb-5 fw-500">
@@ -246,7 +243,9 @@
                         <div class="hero-card box-shadow-outer-6 wow fadeIn animated mb-30 hover-up d-flex">
                             <div class="hero-card-icon icon-left-2 hover-up ">
                                 <img class="btn-shadow-brand hover-up border-radius-5 bg-brand-muted"
-                                    src="frontend/assets/imgs/page/review-3.png" alt="">
+                                    src="frontend/assets/imgs/page/review-3.png"
+                                    alt="Fatima Noor impressed by personalized optical service at VisionPlus"
+                                    loading="lazy">
                             </div>
                             <div class="pl-30">
                                 <h5 class="mb-5 fw-500">
@@ -262,7 +261,9 @@
                         <div class="hero-card box-shadow-outer-6 wow fadeIn animated mb-30 hover-up d-flex">
                             <div class="hero-card-icon icon-left-2 hover-up ">
                                 <img class="btn-shadow-brand hover-up border-radius-5 bg-brand-muted"
-                                    src="frontend/assets/imgs/page/review-4.png" alt="">
+                                    src="frontend/assets/imgs/page/review-4.png"
+                                    alt="Hassan Raza calls VisionPlus one of the best customer experiences ever"
+                                    loading="lazy">
                             </div>
                             <div class="pl-30">
                                 <h5 class="mb-5 fw-500">
@@ -278,15 +279,17 @@
                         <div class="hero-card box-shadow-outer-6 wow fadeIn animated mb-30 hover-up d-flex">
                             <div class="hero-card-icon icon-left-2 hover-up ">
                                 <img class="btn-shadow-brand hover-up border-radius-5 bg-brand-muted"
-                                    src="frontend/assets/imgs/page/review-5.png" alt="">
+                                    src="frontend/assets/imgs/page/review-5.png"
+                                    alt="Mehwish Tariq impressed by VisionPlus lenses and elegant frame design"
+                                    loading="lazy">
                             </div>
                             <div class="pl-30">
                                 <h5 class="mb-5 fw-500">
                                     Mehwish Tariq
                                 </h5>
                                 <p class="font-sm text-grey-5">Glow Beauty Lab</p>
-                                <p class="text-grey-3">I was amazed by the quality of the lenses. My vision is crystal
-                                    clear and the frames are so elegant!</p>
+                                <p class="text-grey-3">I was amazed by the quality of the lenses. My vision is crystal clear
+                                    and the frames are so elegant!</p>
                             </div>
                         </div>
                     </div>
@@ -294,7 +297,9 @@
                         <div class="hero-card box-shadow-outer-6 wow fadeIn animated mb-30 hover-up d-flex">
                             <div class="hero-card-icon icon-left-2 hover-up ">
                                 <img class="btn-shadow-brand hover-up border-radius-5 bg-brand-muted"
-                                    src="frontend/assets/imgs/page/review-6.png" alt="">
+                                    src="frontend/assets/imgs/page/review-6.png"
+                                    alt="Umar Farooq commends VisionPlus for excellent prescription glasses support"
+                                    loading="lazy">
                             </div>
                             <div class="pl-30">
                                 <h5 class="mb-5 fw-500">
@@ -314,36 +319,6 @@
                             </p>
                         </div>
                     </div> -->
-            </div>
-        </section>
-        <section class="section-padding">
-            <div class="container pb-25">
-                <h3 class="section-title mb-20 wow fadeIn animated text-center"><span>Featured</span> Clients</h3>
-                <div class="carausel-6-columns-cover position-relative wow fadeIn animated">
-                    <div class="carausel-6-columns text-center" id="carausel-6-columns-3">
-                        <div class="brand-logo">
-                            <img class="img-grey-hover" src="frontend/assets/imgs/banner/brand-1.png" alt="">
-                        </div>
-                        <div class="brand-logo">
-                            <img class="img-grey-hover" src="frontend/assets/imgs/banner/brand-2.png" alt="">
-                        </div>
-                        <div class="brand-logo">
-                            <img class="img-grey-hover" src="frontend/assets/imgs/banner/brand-3.png" alt="">
-                        </div>
-                        <div class="brand-logo">
-                            <img class="img-grey-hover" src="frontend/assets/imgs/banner/brand-4.png" alt="">
-                        </div>
-                        <div class="brand-logo">
-                            <img class="img-grey-hover" src="frontend/assets/imgs/banner/brand-5.png" alt="">
-                        </div>
-                        <div class="brand-logo">
-                            <img class="img-grey-hover" src="frontend/assets/imgs/banner/brand-6.png" alt="">
-                        </div>
-                        <div class="brand-logo">
-                            <img class="img-grey-hover" src="frontend/assets/imgs/banner/brand-3.png" alt="">
-                        </div>
-                    </div>
-                </div>
             </div>
         </section>
     </main>
