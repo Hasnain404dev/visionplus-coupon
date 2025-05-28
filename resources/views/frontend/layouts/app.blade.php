@@ -175,13 +175,22 @@
                                             </a>
 
                                             <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                               @if(Auth::user()->getRawOriginal('type') == 1)
+                                                    <a class="dropdown-item" href="{{ url('/admin/dashboard') }}">
+                                                        <span data-lang-en="Dashboard" data-lang-ur="ڈیش بورڈ">Dashboard</span>
+                                                    </a>
+                                                @else
+                                                    <a class="dropdown-item" href="{{ url('/home') }}">
+                                                        <span data-lang-en="Home" data-lang-ur="ہوم">Home</span>
+                                                    </a>
+                                                @endif
+
                                                 <a class="dropdown-item" href="{{ route('logout') }}"
-                                                    onclick="event.preventDefault();  document.getElementById('logout-form').submit();">
+                                                    onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                                                     <span data-lang-en="Logout" data-lang-ur="لاگ آؤٹ">Logout</span>
                                                 </a>
 
-                                                <form id="logout-form" action="{{ route('logout') }}" method="POST"
-                                                    class="d-none">
+                                                <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
                                                     @csrf
                                                 </form>
                                             </div>

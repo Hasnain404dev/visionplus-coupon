@@ -167,6 +167,24 @@ class OrderController extends Controller
             $userId = Auth::id();
             $sessionId = session()->getId();
 
+            // Update or create customer record
+            Customer::updateOrCreate(
+                ['email' => $validated['email']],
+                [
+                    'user_id' => $userId,
+                    'first_name' => $validated['fname'],
+                    'last_name' => $validated['lname'],
+                    'phone' => $validated['phone'],
+                    'company_name' => $request->cname,
+                    'country' => $request->country ?? 'Pakistan',
+                    'address' => $validated['billing_address'],
+                    'address2' => $request->billing_address2,
+                    'city' => $validated['city'],
+                    'state' => $validated['state'],
+                    'zipcode' => $validated['zipcode'],
+                ]
+            );
+
             // Always get fresh cart items
             $cartItems = Cart::with('product')
                 ->where(function ($query) use ($userId, $sessionId) {
@@ -279,8 +297,6 @@ class OrderController extends Controller
                 ->with('order_number', $order->order_number);
         });
     }
-
-
     public function print($id)
     {
         $order = Order::with([
