@@ -22,6 +22,25 @@
                                     <div class="entry-meta meta-1 font-xs mt-15 mb-15">
                                         <span class="post-on has-dot">{{ $blog->created_at->format('d M Y') }}</span>
                                     </div>
+                                    <div class="social-icons single-share">
+                                        <ul class="text-grey-5 d-inline-block">
+                                            <li><strong class="mr-10">Share this:</strong></li>
+                                            <li class="social-facebook"><a
+                                                    href="https://www.facebook.com/VisionPlusOpticianPK"
+                                                    target="_blank"><img
+                                                        src="../frontend/assets/imgs/theme/icons/icon-facebook.svg"
+                                                        alt=""></a></li>
+                                            <li class="social-instagram"><a
+                                                    href="https://www.instagram.com/visionplusopticianspk/"
+                                                    target="_blank"><img
+                                                        src="../frontend/assets/imgs/theme/icons/icon-instagram.svg"
+                                                        alt=""></a></li>
+                                            <li class="social-yotube"><a href="https://www.youtube.com/@VisionPlusOptician"
+                                                    target="_blank"><img
+                                                        src="../frontend/assets/imgs/theme/icons/icon-youtube.svg"
+                                                        alt=""></a></li>
+                                        </ul>
+                                    </div>
                                 </div>
                             </div>
                             <figure class="single-thumbnail">
@@ -30,24 +49,26 @@
                             <div class="single-content">
                                 {!! $blog->content !!}
                             </div>
-                            {{-- <div class="entry-bottom mt-50 mb-30 wow fadeIn  animated"
+                            <div class="entry-bottom mt-50 mb-30 wow fadeIn  animated"
                                 style="visibility: visible; animation-name: fadeIn;">
                                 <div class="social-icons single-share">
                                     <ul class="text-grey-5 d-inline-block">
                                         <li><strong class="mr-10">Share this:</strong></li>
-                                        <li class="social-facebook"><a href="#"><img
-                                                    src="assets/imgs/theme/icons/icon-facebook.svg" alt=""></a></li>
-                                        <li class="social-twitter"> <a href="#"><img
-                                                    src="assets/imgs/theme/icons/icon-twitter.svg" alt=""></a></li>
-                                        <li class="social-instagram"><a href="#"><img
-                                                    src="assets/imgs/theme/icons/icon-instagram.svg" alt=""></a>
+                                        <li class="social-facebook"><a href="https://www.facebook.com/VisionPlusOpticianPK"
+                                                target="_blank"><img
+                                                    src="../frontend/assets/imgs/theme/icons/icon-facebook.svg" alt=""></a>
                                         </li>
-                                        <li class="social-linkedin"><a href="#"><img
-                                                    src="assets/imgs/theme/icons/icon-pinterest.svg" alt=""></a>
+                                        <li class="social-instagram"><a
+                                                href="https://www.instagram.com/visionplusopticianspk/" target="_blank"><img
+                                                    src="../frontend/assets/imgs/theme/icons/icon-instagram.svg" alt=""></a>
+                                        </li>
+                                        <li class="social-yotube"><a href="https://www.youtube.com/@VisionPlusOptician"
+                                                target="_blank"><img
+                                                    src="../frontend/assets/imgs/theme/icons/icon-youtube.svg" alt=""></a>
                                         </li>
                                     </ul>
                                 </div>
-                            </div> --}}
+                            </div>
                         </div>
                     </div>
                 </div>

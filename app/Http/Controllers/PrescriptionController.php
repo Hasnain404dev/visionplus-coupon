@@ -7,8 +7,19 @@ use App\Models\Product;
 use Illuminate\Http\Request;
 use App\Models\LensesPrescription;
 use Illuminate\Support\Facades\Auth;
+use App\Models\Category;
+use Illuminate\Support\Facades\View;
 
-class PrescriptionController extends Controller
+
+class BaseFrontendController extends Controller
+{
+    public function __construct()
+    {
+        $categories = Category::with('children')->whereNull('parent_id')->get();
+        View::share('categories', $categories);
+    }
+}
+class PrescriptionController extends BaseFrontendController
 {
     public function show($productId)
     {
@@ -112,9 +123,10 @@ class PrescriptionController extends Controller
             'product_id' => 'required|exists:products,id',
             'sph_right' => 'nullable|string',
             'sph_left' => 'nullable|string',
+            'sph' => 'nullable|string',
             'cyl' => 'nullable|string',
             'axis' => 'nullable|string',
-            'quantity' => 'required|string',
+            'quantity' => 'nullable|string',
             'total_price' => 'required|numeric'
         ]);
 

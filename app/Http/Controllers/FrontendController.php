@@ -200,18 +200,75 @@ class FrontendController extends BaseFrontendController
     }
 
 
+    // public function search(Request $request)
+    // {
+    //     try {
+    //         $query = $request->query('query');
+    //         $categoryId = $request->query('category');
+
+    //         // Log the search parameters
+    //         \Log::info('Search request:', [
+    //             'query' => $query,
+    //             'category' => $categoryId,
+    //             'is_ajax' => $request->ajax()
+    //         ]);
+
+    //         $products = Product::query()
+    //             ->when($query, function ($q) use ($query) {
+    //                 $q->where('name', 'like', "%{$query}%");
+    //             })
+    //             ->when($categoryId, function ($q) use ($categoryId) {
+    //                 $q->whereHas('categories', function ($q) use ($categoryId) {
+    //                     $q->where('categories.id', $categoryId);
+    //                 });
+    //             })
+    //             ->take(5)
+    //             ->get();
+
+    //         // Log the search results
+    //         \Log::info('Search results:', [
+    //             'count' => $products->count(),
+    //             'products' => $products->pluck('name')->toArray()
+    //         ]);
+
+    //         if ($request->ajax()) {
+    //             $html = view('frontend.partials.search-results', compact('products'))->render();
+    //             return response()->json([
+    //                 'html' => $html,
+    //                 'success' => true,
+    //                 'count' => $products->count()
+    //             ]);
+    //         }
+
+    //         // For non-AJAX requests, redirect to shop page with search parameters
+    //         return redirect()->route('frontend.shop', [
+    //             'query' => $query,
+    //             'category' => $categoryId
+    //         ]);
+    //     } catch (\Exception $e) {
+    //         \Log::error('Search error: ' . $e->getMessage(), [
+    //             'exception' => $e,
+    //             'request' => $request->all()
+    //         ]);
+
+    //         if ($request->ajax()) {
+    //             return response()->json([
+    //                 'message' => 'An error occurred while searching',
+    //                 'error' => $e->getMessage()
+    //             ], 500);
+    //         }
+
+    //         return redirect()->back()->with('error', 'An error occurred while searching');
+    //     }
+    // }
+
+
+
     public function search(Request $request)
     {
         try {
             $query = $request->query('query');
             $categoryId = $request->query('category');
-
-            // Log the search parameters
-            \Log::info('Search request:', [
-                'query' => $query,
-                'category' => $categoryId,
-                'is_ajax' => $request->ajax()
-            ]);
 
             $products = Product::query()
                 ->when($query, function ($q) use ($query) {
@@ -222,14 +279,9 @@ class FrontendController extends BaseFrontendController
                         $q->where('categories.id', $categoryId);
                     });
                 })
+                ->with('categories') // Eager load categories if needed
                 ->take(5)
                 ->get();
-
-            // Log the search results
-            \Log::info('Search results:', [
-                'count' => $products->count(),
-                'products' => $products->pluck('name')->toArray()
-            ]);
 
             if ($request->ajax()) {
                 $html = view('frontend.partials.search-results', compact('products'))->render();
@@ -240,16 +292,12 @@ class FrontendController extends BaseFrontendController
                 ]);
             }
 
-            // For non-AJAX requests, redirect to shop page with search parameters
             return redirect()->route('frontend.shop', [
                 'query' => $query,
                 'category' => $categoryId
             ]);
         } catch (\Exception $e) {
-            \Log::error('Search error: ' . $e->getMessage(), [
-                'exception' => $e,
-                'request' => $request->all()
-            ]);
+            \Log::error('Search error: ' . $e->getMessage());
 
             if ($request->ajax()) {
                 return response()->json([
@@ -261,8 +309,6 @@ class FrontendController extends BaseFrontendController
             return redirect()->back()->with('error', 'An error occurred while searching');
         }
     }
-
-
 
     public function orderComplete()
     {
@@ -299,7 +345,4 @@ class FrontendController extends BaseFrontendController
 
         return back()->with('success', 'Thank you for contacting us!');
     }
-
-
-    
 }

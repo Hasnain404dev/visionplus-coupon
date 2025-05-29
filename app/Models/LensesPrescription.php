@@ -17,6 +17,7 @@ class LensesPrescription extends Model
         'product_id',
         'sph_right',
         'sph_left',
+        'sph',
         'cyl',
         'axis',
         'quantity',

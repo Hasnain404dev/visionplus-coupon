@@ -42,7 +42,7 @@
 
             <script>
                 // Show the modal when page loads if it exists
-                document.addEventListener('DOMContentLoaded', function() {
+                document.addEventListener('DOMContentLoaded', function () {
                     if (document.getElementById('onloadModal')) {
                         var modal = new bootstrap.Modal(document.getElementById('onloadModal'));
                         modal.show();
@@ -71,8 +71,7 @@
                                             {{ $slider->paragraph }}
                                         </p>
                                         @if ($slider->button_name && $slider->button_link)
-                                            <a class="animated btn btn-brush btn-brush-3"
-                                                href="{{ $slider->button_link }}">
+                                            <a class="animated btn btn-brush btn-brush-3" href="{{ $slider->button_link }}">
                                                 {{ $slider->button_name }}
                                             </a>
                                         @endif
@@ -95,38 +94,26 @@
         {{-- featured section --}}
         <section class="featured section-padding position-relative">
             <div class="container">
-                <div class="row">
-                    <div class="col-lg-2 col-md-4 mb-md-3 mb-lg-0">
+                <div class="row justify-content-center">
+                    <div class="col-lg-2 col-md-3 mb-md-3 mb-lg-0">
                         <div class="banner-features wow fadeIn animated hover-up">
                             <img src="frontend/assets/imgs/theme/icons/feature-1.png" alt="" />
                             <h4 class="bg-1">Free Shipping</h4>
                         </div>
                     </div>
-                    <div class="col-lg-2 col-md-4 mb-md-3 mb-lg-0">
+                    <div class="col-lg-2 col-md-3 mb-md-3 mb-lg-0">
                         <div class="banner-features wow fadeIn animated hover-up">
                             <img src="frontend/assets/imgs/theme/icons/feature-2.png" alt="" />
                             <h4 class="bg-3">Online Order</h4>
                         </div>
                     </div>
-                    <div class="col-lg-2 col-md-4 mb-md-3 mb-lg-0">
+                    <div class="col-lg-2 col-md-3 mb-md-3 mb-lg-0">
                         <div class="banner-features wow fadeIn animated hover-up">
                             <img src="frontend/assets/imgs/theme/icons/feature-3.png" alt="" />
                             <h4 class="bg-2">Save Money</h4>
                         </div>
                     </div>
-                    <div class="col-lg-2 col-md-4 mb-md-3 mb-lg-0">
-                        <div class="banner-features wow fadeIn animated hover-up">
-                            <img src="frontend/assets/imgs/theme/icons/feature-4.png" alt="" />
-                            <h4 class="bg-4">Promotions</h4>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-md-4 mb-md-3 mb-lg-0">
-                        <div class="banner-features wow fadeIn animated hover-up">
-                            <img src="frontend/assets/imgs/theme/icons/feature-5.png" alt="" />
-                            <h4 class="bg-5">Happy Sell</h4>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-md-4 mb-md-3 mb-lg-0">
+                    <div class="col-lg-2 col-md-3 mb-md-3 mb-lg-0">
                         <div class="banner-features wow fadeIn animated hover-up">
                             <img src="frontend/assets/imgs/theme/icons/feature-6.png" alt="" />
                             <h4 class="bg-6">24/7 Support</h4>
@@ -192,9 +179,8 @@
                                             </div>
                                             <div class="product-action-1">
                                                 <a aria-label="Quick view" class="action-btn hover-up quick-view-btn"
-                                                    href="{{ route('frontend.quick-view', $product) }}"
-                                                    data-bs-toggle="modal" data-bs-target="#quickViewModal"
-                                                    data-product-id="{{ $product->id }}">
+                                                    href="{{ route('frontend.quick-view', $product) }}" data-bs-toggle="modal"
+                                                    data-bs-target="#quickViewModal" data-product-id="{{ $product->id }}">
                                                     <i class="fi-rs-eye"></i>
                                                 </a>
                                                 <a aria-label="Add To Wishlist" class="action-btn hover-up"
@@ -203,8 +189,8 @@
                                                     <i class="fi-rs-heart"></i>
                                                 </a>
                                                 <form id="add-to-wishlist-{{ $product->id }}"
-                                                    action="{{ route('frontend.addToWishList', $product) }}"
-                                                    method="POST" style="display: none;">
+                                                    action="{{ route('frontend.addToWishList', $product) }}" method="POST"
+                                                    style="display: none;">
                                                     @csrf
                                                 </form>
                                             </div>
@@ -280,9 +266,8 @@
                                             </div>
                                             <div class="product-action-1">
                                                 <a aria-label="Quick view" class="action-btn hover-up quick-view-btn"
-                                                    href="{{ route('frontend.quick-view', $product) }}"
-                                                    data-bs-toggle="modal" data-bs-target="#quickViewModal"
-                                                    data-product-id="{{ $product->id }}">
+                                                    href="{{ route('frontend.quick-view', $product) }}" data-bs-toggle="modal"
+                                                    data-bs-target="#quickViewModal" data-product-id="{{ $product->id }}">
                                                     <i class="fi-rs-eye"></i>
                                                 </a>
                                                 <a aria-label="Add To Wishlist" class="action-btn hover-up"
@@ -291,8 +276,8 @@
                                                     <i class="fi-rs-heart"></i>
                                                 </a>
                                                 <form id="add-to-wishlist-{{ $product->id }}"
-                                                    action="{{ route('frontend.addToWishList', $product) }}"
-                                                    method="POST" style="display: none;">
+                                                    action="{{ route('frontend.addToWishList', $product) }}" method="POST"
+                                                    style="display: none;">
                                                     @csrf
                                                 </form>
                                             </div>
@@ -369,9 +354,8 @@
                                             </div>
                                             <div class="product-action-1">
                                                 <a aria-label="Quick view" class="action-btn hover-up quick-view-btn"
-                                                    href="{{ route('frontend.quick-view', $product) }}"
-                                                    data-bs-toggle="modal" data-bs-target="#quickViewModal"
-                                                    data-product-id="{{ $product->id }}">
+                                                    href="{{ route('frontend.quick-view', $product) }}" data-bs-toggle="modal"
+                                                    data-bs-target="#quickViewModal" data-product-id="{{ $product->id }}">
                                                     <i class="fi-rs-eye"></i>
                                                 </a>
                                                 <a aria-label="Add To Wishlist" class="action-btn hover-up"
@@ -380,8 +364,8 @@
                                                     <i class="fi-rs-heart"></i>
                                                 </a>
                                                 <form id="add-to-wishlist-{{ $product->id }}"
-                                                    action="{{ route('frontend.addToWishList', $product) }}"
-                                                    method="POST" style="display: none;">
+                                                    action="{{ route('frontend.addToWishList', $product) }}" method="POST"
+                                                    style="display: none;">
                                                     @csrf
                                                 </form>
                                             </div>
@@ -435,17 +419,203 @@
             </div>
         </section>
 
-        <section class="banner-2 section-padding pb-0">
+        <!--   Product Cards Section Hero Section -->
+        <section class="easysight-hero-section">
             <div class="container">
-                <div class="banner-img banner-big wow fadeIn animated f-none">
-                    <img src="frontend/assets/imgs/banner/banner-4.png" alt="" />
-                    <div class="banner-text d-md-block d-none">
-                        <h4 class="mb-15 mt-40 text-brand">Dummay Data</h4>
-                        <h1 class="fw-600 mb-20">
-                            This is Demo Image <br />Demo poster laga h replace nhi krna
-                            kuch b
-                        </h1>
-                        <a href="#" class="btn">Learn More <i class="fi-rs-arrow-right"></i></a>
+                <div class="text-center">
+                    <h1 class="easysight-hero-title section-title"><span>Fresh</span>Arrivals
+                    </h1>
+                    <p class="easysight-hero-subtitle">𝐋𝐢𝐦𝐢𝐭𝐞𝐝 𝐒𝐭𝐨𝐜𝐤 — 𝐆𝐫𝐚𝐛 𝐘𝐨𝐮𝐫𝐬 𝐍𝐨𝐰</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Cards Section -->
+        <section class="easysight-cards-container">
+            <div class="container">
+                <div class="row g-4">
+                    <!-- Luxury Card -->
+                    <div class="col-lg-3 col-md-6">
+                        <div class="easysight-product-card easysight-card-metal">
+                            <div class="easysight-floating-elements">
+                                <div class="easysight-floating-circle easysight-circle-1"></div>
+                                <div class="easysight-floating-circle easysight-circle-2"></div>
+                                <div class="easysight-floating-circle easysight-circle-3"></div>
+                            </div>
+                            <div class="easysight-card-overlay"></div>
+
+                            <!-- Model Image Container -->
+                            <div class="easysight-model-image">
+
+                                <div class="easysight-image-placeholder">
+                                    <img src="frontend/assets/imgs/cards/men-img.png"
+                                        alt="Buy stylish men's prescription eyeglasses online at VisionPlus Eyewear"
+                                        loading="lazy">
+
+                                </div>
+                            </div>
+
+                            <div class="easysight-card-image">
+                                <svg width="180" height="180" viewBox="0 0 200 200" fill="none">
+                                    <path
+                                        d="M50 100C50 100 70 80 100 80C130 80 150 100 150 100C150 100 130 120 100 120C70 120 50 100 50 100Z"
+                                        fill="currentColor" opacity="0.3" />
+                                    <circle cx="75" cy="100" r="20" fill="none" stroke="currentColor" stroke-width="2"
+                                        opacity="0.7" />
+                                    <circle cx="125" cy="100" r="20" fill="none" stroke="currentColor" stroke-width="2"
+                                        opacity="0.7" />
+                                    <line x1="95" y1="100" x2="105" y2="100" stroke="currentColor" stroke-width="3"
+                                        opacity="0.5" />
+                                </svg>
+                            </div>
+                            <div class="easysight-card-content">
+                                <div>
+                                    <h3 class="easysight-card-title-text text-center">Men</h3>
+                                </div>
+                                <div>
+                                    <a href="{{route('frontend.shop')}}" class="easysight-shop-btn">Shop Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chill Vibes Card -->
+                    <div class="col-lg-3 col-md-6">
+                        <div class="easysight-product-card easysight-card-metal">
+                            <div class="easysight-floating-elements">
+                                <div class="easysight-floating-circle easysight-circle-1"></div>
+                                <div class="easysight-floating-circle easysight-circle-2"></div>
+                                <div class="easysight-floating-circle easysight-circle-3"></div>
+                            </div>
+                            <div class="easysight-card-overlay"></div>
+
+                            <!-- Model Image Container -->
+                            <div class="easysight-model-image">
+
+                                <div class="easysight-image-placeholder">
+                                    <img src="frontend/assets/imgs/cards/women-img.png"
+                                        alt="Elegant women's eyeglasses for daily wear – shop VisionPlus frames online"
+                                        loading="lazy">
+
+                                </div>
+                            </div>
+
+                            <div class="easysight-card-image">
+                                <svg width="180" height="180" viewBox="0 0 200 200" fill="none">
+                                    <path
+                                        d="M50 100C50 100 70 80 100 80C130 80 150 100 150 100C150 100 130 120 100 120C70 120 50 100 50 100Z"
+                                        fill="currentColor" opacity="0.3" />
+                                    <circle cx="75" cy="100" r="20" fill="none" stroke="currentColor" stroke-width="2"
+                                        opacity="0.7" />
+                                    <circle cx="125" cy="100" r="20" fill="none" stroke="currentColor" stroke-width="2"
+                                        opacity="0.7" />
+                                    <line x1="95" y1="100" x2="105" y2="100" stroke="currentColor" stroke-width="3"
+                                        opacity="0.5" />
+                                </svg>
+                            </div>
+                            <div class="easysight-card-content">
+                                <div>
+                                    <h3 class="easysight-card-title-text text-center">WOMEN</h3>
+                                    <!-- <p class="easysight-card-subtitle">The Premium Feel</p> -->
+                                </div>
+                                <div>
+                                    <a href="{{route('frontend.shop')}}" class="easysight-shop-btn">Shop Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bold Card -->
+                    <div class="col-lg-3 col-md-6">
+                        <div class="easysight-product-card easysight-card-metal">
+                            <div class="easysight-floating-elements">
+                                <div class="easysight-floating-circle easysight-circle-1"></div>
+                                <div class="easysight-floating-circle easysight-circle-2"></div>
+                                <div class="easysight-floating-circle easysight-circle-3"></div>
+                            </div>
+                            <div class="easysight-card-overlay"></div>
+
+                            <!-- Model Image Container -->
+                            <div class="easysight-model-image">
+
+                                <div class="easysight-image-placeholder">
+                                    <img src="frontend/assets/imgs/cards/kids-img.png"
+                                        alt="Colorful and durable kids' eyeglasses – VisionPlus eyewear for children"
+                                        loading="lazy">
+
+                                </div>
+                            </div>
+
+                            <div class="easysight-card-image">
+                                <svg width="180" height="180" viewBox="0 0 200 200" fill="none">
+                                    <path
+                                        d="M50 100C50 100 70 80 100 80C130 80 150 100 150 100C150 100 130 120 100 120C70 120 50 100 50 100Z"
+                                        fill="currentColor" opacity="0.3" />
+                                    <circle cx="75" cy="100" r="20" fill="none" stroke="currentColor" stroke-width="2"
+                                        opacity="0.7" />
+                                    <circle cx="125" cy="100" r="20" fill="none" stroke="currentColor" stroke-width="2"
+                                        opacity="0.7" />
+                                    <line x1="95" y1="100" x2="105" y2="100" stroke="currentColor" stroke-width="3"
+                                        opacity="0.5" />
+                                </svg>
+                            </div>
+                            <div class="easysight-card-content">
+                                <div>
+                                    <h3 class="easysight-card-title-text text-center">Kids</h3>
+                                    <!-- <p class="easysight-card-subtitle">The Premium Feel</p> -->
+                                </div>
+                                <div>
+                                    <a href="{{route('frontend.shop')}}" class="easysight-shop-btn">Shop Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Metal Shine Card -->
+                    <div class="col-lg-3 col-md-6">
+                        <div class="easysight-product-card easysight-card-metal">
+                            <div class="easysight-floating-elements">
+                                <div class="easysight-floating-circle easysight-circle-1"></div>
+                                <div class="easysight-floating-circle easysight-circle-2"></div>
+                                <div class="easysight-floating-circle easysight-circle-3"></div>
+                            </div>
+                            <div class="easysight-card-overlay"></div>
+
+                            <!-- Model Image Container -->
+                            <div class="easysight-model-image">
+
+                                <div class="easysight-image-placeholder">
+                                    <img src="frontend/assets/imgs/cards/screen-img.png"
+                                        alt="VisionPlus blue light blocking screen glasses for digital eye protection"
+                                        loading="lazy">
+
+                                </div>
+                            </div>
+
+                            <div class="easysight-card-image">
+                                <svg width="180" height="180" viewBox="0 0 200 200" fill="none">
+                                    <path
+                                        d="M50 100C50 100 70 80 100 80C130 80 150 100 150 100C150 100 130 120 100 120C70 120 50 100 50 100Z"
+                                        fill="currentColor" opacity="0.3" />
+                                    <circle cx="75" cy="100" r="20" fill="none" stroke="currentColor" stroke-width="2"
+                                        opacity="0.7" />
+                                    <circle cx="125" cy="100" r="20" fill="none" stroke="currentColor" stroke-width="2"
+                                        opacity="0.7" />
+                                    <line x1="95" y1="100" x2="105" y2="100" stroke="currentColor" stroke-width="3"
+                                        opacity="0.5" />
+                                </svg>
+                            </div>
+                            <div class="easysight-card-content">
+                                <div>
+                                    <h3 class="easysight-card-title-text text-center">
+                                        Blue Block
+                                    </h3>
+                                </div>
+                                <div>
+                                    <a href="{{route('frontend.shop')}}" class="easysight-shop-btn">Shop Now</a>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -462,8 +632,7 @@
                             <div class="card-1">
                                 <figure class="img-hover-scale overflow-hidden">
                                     <a href="{{ route('frontend.productDetail', $product) }}"><img
-                                            src="{{ asset('uploads/products/' . $product->main_image) }}"
-                                            alt="" /></a>
+                                            src="{{ asset('uploads/products/' . $product->main_image) }}" alt="" /></a>
                                 </figure>
                                 <h5><a href="{{ route('frontend.productDetail', $product) }}">{{ $product->name }}</a>
                                 </h5>
@@ -475,42 +644,6 @@
             </div>
         </section>
 
-        <section class="banners mb-15">
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-4 col-md-6">
-                        <div class="banner-img wow fadeIn animated">
-                            <img src="frontend/assets/imgs/banner/banner-1.png" alt="" />
-                            <div class="banner-text">
-                                <span>Elevating Your Style</span>
-                                <h4>Strong Look<br />Eyeglasses for Men</h4>
-                                <a href="{{ route('frontend.shop') }}">Shop Now <i class="fi-rs-arrow-right"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-6">
-                        <div class="banner-img wow fadeIn animated">
-                            <img src="frontend/assets/imgs/banner/banner-2.png" alt="" />
-                            <div class="banner-text">
-                                <span>Beauty Meets Clarity</span>
-                                <h4>Bright Style<br />Eyeglasses for Women</h4>
-                                <a href="{{ route('frontend.shop') }}">Shop Now <i class="fi-rs-arrow-right"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 d-md-none d-lg-flex">
-                        <div class="banner-img wow fadeIn animated mb-sm-0">
-                            <img src="frontend/assets/imgs/banner/banner-3.png" alt="" />
-                            <div class="banner-text">
-                                <span>New Arrivals</span>
-                                <h4>Fun & Clear<br />Eyeglasses for Kids</h4>
-                                <a href="{{ route('frontend.shop') }}">Shop Now <i class="fi-rs-arrow-right"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
 
         <section class="section-padding">
             <div class="container wow fadeIn animated">
@@ -533,8 +666,7 @@
                                                     src="{{ asset('uploads/products/colors/' . $product->colors[0]->image) }}"
                                                     alt="{{ $product->name }}" />
                                             @else
-                                                <img class="hover-img"
-                                                    src="{{ asset('uploads/products/' . $product->main_image) }}"
+                                                <img class="hover-img" src="{{ asset('uploads/products/' . $product->main_image) }}"
                                                     alt="{{ $product->name }}" />
                                             @endif
                                         </a>
@@ -545,8 +677,7 @@
                                             data-bs-target="#quickViewModal" data-product-id="{{ $product->id }}">
                                             <i class="fi-rs-eye"></i>
                                         </a>
-                                        <a aria-label="Add To Wishlist" class="action-btn hover-up"
-                                            href="javascript:void(0);"
+                                        <a aria-label="Add To Wishlist" class="action-btn hover-up" href="javascript:void(0);"
                                             onclick="event.preventDefault(); document.getElementById('add-to-wishlist-{{ $product->id }}').submit();">
                                             <i class="fi-rs-heart"></i>
                                         </a>
@@ -562,8 +693,7 @@
                                 </div>
                                 <div class="product-content-wrap">
                                     <h2>
-                                        <a
-                                            href="{{ route('frontend.productDetail', $product) }}">{{ $product->name }}</a>
+                                        <a href="{{ route('frontend.productDetail', $product) }}">{{ $product->name }}</a>
                                     </h2>
                                     {{-- <div class="rating-result" title="90%">
                                         <span> </span>
@@ -589,23 +719,22 @@
                 <div class="row">
                     <div class="col-lg-6 deal-co">
                         <div class="deal wow fadeIn animated mb-md-4 mb-sm-4 mb-lg-0"
-                            style="
-                                  background-image: url('frontend/assets/imgs/banner/menu-banner-7.jpg');
-                                ">
-                            <div class="deal-bottom">
+                            style="background-image: url('frontend/assets/imgs/banner/menu-banner-7.jpg');">
 
-                                <a href="#" class=""></a>
+                            <div class="deal-bottom  text-center">
+                                <h1 class="sunglass-heading">Men Sunglasses</h1>
+                                <!-- <div class="deals-countdown" data-countdown="2025/03/25 00:00:00"></div> -->
+                                <a href="{{route('frontend.shop')}}" class="sunglass-btn">Shop Now</a>
                             </div>
                         </div>
                     </div>
                     <div class="col-lg-6 deal-co">
                         <div class="deal wow fadeIn animated"
-                            style="
-                                  background-image: url('frontend/assets/imgs/banner/menu-banner-8.jpg');
-                                ">
-
-                            <div class="deal-bottom">
-
+                            style="background-image: url('frontend/assets/imgs/banner/menu-banner-8.jpg');">
+                            <div class="deal-bottom  text-center">
+                                <h1 class="sunglass-heading">Women Sunglasses</h1>
+                                <!-- <div class="deals-countdown" data-countdown="2025/03/25 00:00:00"></div> -->
+                                <a href="{{route('frontend.shop')}}" class="sunglass-btn">Shop Now</a>
                             </div>
                         </div>
                     </div>
@@ -623,16 +752,16 @@
                     </div>
                     <div class="carausel-6-columns text-center" id="carausel-6-columns-3">
                         <div class="brand-logo">
-                            <img class="img-grey-hover-brand img-grey-hover"
-                                src="frontend/assets/imgs/banner/ziesslogo.jpg" alt="" />
+                            <img class="img-grey-hover-brand img-grey-hover" src="frontend/assets/imgs/banner/ziesslogo.jpg"
+                                alt="" />
                         </div>
                         <div class="brand-logo">
-                            <img class="img-grey-hover-brand img-grey-hover"
-                                src="frontend/assets/imgs/banner/privologo.png" alt="" />
+                            <img class="img-grey-hover-brand img-grey-hover" src="frontend/assets/imgs/banner/privologo.png"
+                                alt="" />
                         </div>
                         <div class="brand-logo">
-                            <img class="img-grey-hover-brand img-grey-hover"
-                                src="frontend/assets/imgs/banner/freshlook.png" alt="" />
+                            <img class="img-grey-hover-brand img-grey-hover" src="frontend/assets/imgs/banner/freshlook.png"
+                                alt="" />
                         </div>
                         <div class="brand-logo">
                             <img class="img-grey-hover-brand img-grey-hover"
@@ -647,8 +776,8 @@
                                 src="frontend/assets/imgs/banner/optianologo.jpg" alt="" />
                         </div>
                         <div class="brand-logo">
-                            <img class="img-grey-hover-brand img-grey-hover"
-                                src="frontend/assets/imgs/banner/hi-qlogo.png" alt="" />
+                            <img class="img-grey-hover-brand img-grey-hover" src="frontend/assets/imgs/banner/hi-qlogo.png"
+                                alt="" />
                         </div>
                     </div>
                 </div>
@@ -700,9 +829,8 @@
                                             </div>
                                             <div class="product-action-1">
                                                 <a aria-label="Quick view" class="action-btn hover-up quick-view-btn"
-                                                    href="{{ route('frontend.quick-view', $product) }}"
-                                                    data-bs-toggle="modal" data-bs-target="#quickViewModal"
-                                                    data-product-id="{{ $product->id }}">
+                                                    href="{{ route('frontend.quick-view', $product) }}" data-bs-toggle="modal"
+                                                    data-bs-target="#quickViewModal" data-product-id="{{ $product->id }}">
                                                     <i class="fi-rs-eye"></i>
                                                 </a>
                                                 <a aria-label="Add To Wishlist" class="action-btn hover-up"
@@ -711,8 +839,8 @@
                                                     <i class="fi-rs-heart"></i>
                                                 </a>
                                                 <form id="add-to-wishlist-{{ $product->id }}"
-                                                    action="{{ route('frontend.addToWishList', $product) }}"
-                                                    method="POST" style="display: none;">
+                                                    action="{{ route('frontend.addToWishList', $product) }}" method="POST"
+                                                    style="display: none;">
                                                     @csrf
                                                 </form>
                                             </div>
@@ -725,9 +853,9 @@
                                                 </div>
                                             @endif
                                             {{-- @if ($product->discount)
-                                                <div class="product-badges product-badges-positionTwo product-badges-mrg">
-                                                    <span class="hot">{{ $product->discount }}% Off</span>
-                                                </div>
+                                            <div class="product-badges product-badges-positionTwo product-badges-mrg">
+                                                <span class="hot">{{ $product->discount }}% Off</span>
+                                            </div>
                                             @endif --}}
                                         </div>
                                         <div class="product-content-wrap">
@@ -767,20 +895,66 @@
             </div>
         </section>
 
-        <section class="mb-40 mt-40">
+        <section class="easysight-hero-section">
             <div class="container">
-                <div class="row">
-                    <div class="col-12">
-                        <div class="banner-bg wow fadeIn animated"
-                            style="background-image: url('frontend/assets/imgs/banner/banner-8.jpg')">
-                            <div class="banner-content">
-                                <h5 class="text-grey-4 mb-15">Demo poster</h5>
-                                <h2 class="fw-600">
-                                    <span class="text-brand">Screen Glasses</span> change with
-                                    product poster
-                                </h2>
-                            </div>
-                        </div>
+                <div class="text-center">
+                    <h1 class="easysight-hero-title section-title"><span>𝐋𝐢𝐦𝐢𝐭𝐞𝐝-</span>𝐄𝐝𝐢𝐭𝐢𝐨𝐧</h1>
+                    <p class="easysight-hero-subtitle"> 𝐄𝐱𝐩𝐥𝐨𝐫𝐞 𝐓𝐡𝐞 𝐋𝐚𝐭𝐞𝐬𝐭 𝐓𝐫𝐞𝐧𝐝𝐬 𝐃𝐨𝐧’𝐭
+                        𝐌𝐢𝐬𝐬 𝐎𝐮𝐭!
+
+                    </p>
+                </div>
+            </div>
+        </section>
+        <section class="new-card-section">
+            <div class="prod-grid">
+                <!-- Card 1 -->
+                <div class="prod-card fader-effect delay-1">
+                    <img src="frontend/assets/imgs/cards/new-card-img-2.jpg"
+                        alt="Limited edition men's designer sunglasses by VisionPlus – stylish UV protection" loading="lazy"
+                        class="prod-img prod-img-2">
+                    <div class="prod-overlay"></div>
+                    <div class="prod-shine"></div>
+                    <!-- <div class="prod-badge">Trending</div> -->
+                    <div class="prod-btn-wrap">
+                        <a href="{{route('frontend.shop')}}" class="prod-btn">Shop Now</a>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="prod-card fader-effect delay-2">
+                    <img src="frontend/assets/imgs/cards/new-card-img.png"
+                        alt="Limited edition women's prescription eyeglasses – elegant frames by VisionPlus" loading="lazy"
+                        class="prod-img prod-img-2">
+                    <div class="prod-overlay"></div>
+                    <div class="prod-shine"></div>
+                    <!-- <div class="prod-badge">New Arrival</div> -->
+                    <div class="prod-btn-wrap">
+                        <a href="{{route('frontend.shop')}}" class="prod-btn">Shop Now</a>
+                    </div>
+                </div>
+
+                <!-- card-3 -->
+                <div class="prod-card fader-effect">
+                    <img src="frontend/assets/imgs/cards/new-card-img-4.jpg"
+                        alt="Men's Clubmaster-style eyeglasses – limited edition VisionPlus frame" loading="lazy"
+                        class="prod-img prod-img-2">
+                    <div class="prod-overlay"></div>
+                    <div class="prod-shine"></div>
+                    <!-- <div class="prod-badge">Premium</div> -->
+                    <div class="prod-btn-wrap">
+                        <a href="{{route('frontend.shop')}}" class="prod-btn">Shop Now</a>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="prod-card fader-effect delay-3">
+                    <img src="frontend/assets/imgs/cards/new-card-img-1.jpg"
+                        alt="Limited edition women's fashion sunglasses – UV-protected by VisionPlus" loading="lazy"
+                        class="prod-img prod-img-2">
+                    <div class="prod-overlay"></div>
+                    <div class="prod-shine"></div>
+                    <!-- <div class="prod-badge">Best Seller</div> -->
+                    <div class="prod-btn-wrap">
+                        <a href="{{route('frontend.shop')}}" class="prod-btn">Shop Now</a>
                     </div>
                 </div>
             </div>

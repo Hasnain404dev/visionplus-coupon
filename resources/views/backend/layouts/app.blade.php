@@ -12,7 +12,8 @@
     <meta property="og:url" content="">
     <meta property="og:image" content="">
     <!-- Favicon -->
-    <link rel="shortcut icon" type="image/x-icon" href="assets/imgs/theme/favicon.svg">
+    <link rel="shortcut icon" type="image/x-icon" href="{{asset('backend/assets/imgs/theme/vp_favicon.png')}}">
+
     <!-- Template CSS -->
     <link href="{{ asset('backend/assets/css/main.css') }}" rel="stylesheet" type="text/css" />
 </head>

@@ -18,10 +18,11 @@ return new class extends Migration
             $table->unsignedBigInteger('product_id');
             $table->string('sph_right')->nullable();
             $table->string('sph_left')->nullable();
+            $table->string('sph')->nullable();
             $table->string('cyl')->nullable();
             $table->string('axis')->nullable();
-            $table->string('quantity');
-            $table->decimal('total_price', 10, 2);
+            $table->string('quantity')->nullable();
+            $table->decimal('total_price', 10, 2)->nullable();
             $table->timestamps();
 
             // Foreign keys

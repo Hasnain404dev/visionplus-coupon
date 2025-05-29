@@ -25,7 +25,6 @@
 
 
 <body>
-    <div id="particles-js"></div>
 
     <!-- Popup Modal -->
     <div class="modal fade custom-modal" id="onloadModal" tabindex="-1" aria-labelledby="onloadModalLabel"
@@ -99,76 +98,6 @@
     <script src="{{ asset('frontend/assets/js/prescription.js') }}"></script>
 
 
-
-    <script>
-        particlesJS("particles-js", {
-            particles: {
-                number: {
-                    value: 100,
-                    density: {
-                        enable: true,
-                        value_area: 800,
-                    },
-                },
-                color: {
-                    value: "#D0F3EC",
-                },
-                shape: {
-                    type: "circle",
-                },
-                opacity: {
-                    value: 0.8,
-                    random: false,
-                },
-                size: {
-                    value: 3,
-                    random: true,
-                },
-                line_linked: {
-                    enable: true,
-                    distance: 150,
-                    color: "#D0F3EC",
-                    opacity: 0.5,
-                    width: 1,
-                },
-                move: {
-                    enable: true,
-                    speed: 3,
-                    direction: "none",
-                    random: false,
-                    straight: false,
-                    out_mode: "out",
-                    attract: {
-                        enable: true,
-                        rotateX: 600,
-                        rotateY: 1200,
-                    },
-                },
-            },
-            interactivity: {
-                detect_on: "canvas",
-                events: {
-                    onhover: {
-                        enable: true,
-                        mode: "grab",
-                    },
-                    onclick: {
-                        enable: false,
-                    },
-                    resize: true,
-                },
-                modes: {
-                    grab: {
-                        distance: 200,
-                        line_linked: {
-                            opacity: 0.6,
-                        },
-                    },
-                },
-            },
-            retina_detect: true,
-        });
-    </script>
     <!--Start of Tawk.to Script-->
     <script type="text/javascript">
         var Tawk_API = Tawk_API || {},

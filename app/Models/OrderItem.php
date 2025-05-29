@@ -13,12 +13,12 @@ class OrderItem extends Model
         'order_id',
         'product_id',
         'quantity',
+        'color_name',
         'price',
         'total',
-
+        'prescription_id',
+        'lenses_prescription_id',
     ];
-
-
 
     public function order()
     {
@@ -30,13 +30,15 @@ class OrderItem extends Model
         return $this->belongsTo(Product::class);
     }
 
+    // Corrected prescription relationship
     public function prescription()
     {
-        return $this->belongsTo(Prescription::class, 'product_id', 'product_id');
+        return $this->belongsTo(Prescription::class, 'prescription_id');
     }
 
-     public function lensesPrescription()
+    // Corrected lenses prescription relationship
+    public function lensesPrescription()
     {
-        return $this->belongsTo(LensesPrescription::class, 'product_id', 'product_id');
+        return $this->belongsTo(LensesPrescription::class, 'lenses_prescription_id');
     }
 }

@@ -11,8 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('order_items', function (Blueprint $table) {
-            $table->json('lens_prescription')->nullable();
+        Schema::table('carts', function (Blueprint $table) {
+            $table->string('color_name')->nullable()->after('total_price');
         });
     }
 
@@ -21,8 +21,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('order_items', function (Blueprint $table) {
-            $table->dropColumn('lens_prescription');
+        Schema::table('carts', function (Blueprint $table) {
+            $table->dropColumn('color_name');
         });
     }
 };

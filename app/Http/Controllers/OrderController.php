@@ -23,7 +23,7 @@ class OrderController extends Controller
     public function orders(Request $request)
     {
         // Start with a base query
-        $query = Order::with('items.product')->latest();
+        $query = Order::with(['items.product', 'user'])->latest();
 
         // Apply filters if provided
         if ($request->has('search') && !empty($request->search)) {
@@ -32,7 +32,10 @@ class OrderController extends Controller
                 $q->where('order_number', 'like', "%{$search}%")
                     ->orWhere('first_name', 'like', "%{$search}%")
                     ->orWhere('last_name', 'like', "%{$search}%")
-                    ->orWhere('email', 'like', "%{$search}%");
+                    ->orWhere('email', 'like', "%{$search}%")
+                    ->orWhereHas('items.product', function ($q) use ($search) {
+                        $q->where('name', 'like', "%{$search}%");
+                    });
             });
         }
 
@@ -41,24 +44,47 @@ class OrderController extends Controller
             $query->where('status', $request->status);
         }
 
+        // Filter by user if provided
+        if ($request->has('user_id') && !empty($request->user_id)) {
+            $query->where('user_id', $request->user_id);
+        }
+
+        // Filter by date range if provided
+        if ($request->has('date_from') && !empty($request->date_from)) {
+            $query->whereDate('created_at', '>=', $request->date_from);
+        }
+        if ($request->has('date_to') && !empty($request->date_to)) {
+            $query->whereDate('created_at', '<=', $request->date_to);
+        }
+
         // Determine items per page
         $perPage = 20;
         if ($request->has('show') && in_array($request->show, [20, 30, 40])) {
             $perPage = (int)$request->show;
         }
 
-        // Get paginated results
+        // Get paginated results with eager loading
         $orders = $query->paginate($perPage)->withQueryString();
 
-        return view('backend.orders.index', compact('orders'));
+        // Add additional data for the view
+        $orderStats = [
+            'total' => $orders->total(),
+            'pending' => Order::where('status', 'pending')->count(),
+            'processing' => Order::where('status', 'processing')->count(),
+            'completed' => Order::where('status', 'completed')->count(),
+            'cancelled' => Order::where('status', 'cancelled')->count(),
+        ];
+
+        return view('backend.orders.index', compact('orders', 'orderStats'));
     }
 
     public function orderDetail($id)
     {
         $order = Order::with([
             'items.product',
-            'items.prescription',
-            'items.lensesPrescription'
+            'items.prescription', // Now correctly related
+            'items.lensesPrescription', // Now correctly related
+            'user'
         ])->findOrFail($id);
 
         return view('backend.orders.orderDetail', compact('order'));
@@ -77,14 +103,19 @@ class OrderController extends Controller
         // Store old status to detect change
         $oldStatus = $order->status;
 
-        // Validate the request
+        // Validate the request - only allow status and admin_notes updates
         $validatedData = $request->validate([
             'status' => 'sometimes|required|in:pending,processing,completed,cancelled',
             'admin_notes' => 'sometimes|nullable|string',
         ]);
 
-        // Update order
-        $order->fill($validatedData);
+        // Only update status and admin_notes, nothing else
+        if ($request->has('status')) {
+            $order->status = $validatedData['status'];
+        }
+        if ($request->has('admin_notes')) {
+            $order->admin_notes = $validatedData['admin_notes'];
+        }
         $order->save();
 
         // Check if the status just changed to "completed"
@@ -101,7 +132,7 @@ class OrderController extends Controller
             }
         }
 
-        return redirect()->back()->with('success', 'Order updated successfully');
+        return redirect()->back()->with('success', 'Order status updated successfully');
     }
 
 
@@ -120,7 +151,6 @@ class OrderController extends Controller
 
     public function placeOrder(Request $request)
     {
-        // Validate the request with proper error messages
         $validated = $request->validate([
             'fname' => 'required|string|max:255',
             'lname' => 'required|string|max:255',
@@ -131,64 +161,13 @@ class OrderController extends Controller
             'phone' => 'required|string|max:20',
             'email' => 'required|email|max:255',
             'payment_option' => 'required',
-        ], [
-            'fname.required' => 'First name is required',
-            'email.email' => 'Please enter a valid email address',
         ]);
-
-        \Log::info('Lenses prescription session:', ['id' => $request->session()->get('lenses_prescription_id')]);
 
         return DB::transaction(function () use ($request, $validated) {
             $userId = Auth::id();
             $sessionId = session()->getId();
 
-            $cartItems = Cart::with('product')
-                ->where(function ($query) use ($userId, $sessionId) {
-                    $userId ? $query->where('user_id', $userId)
-                        : $query->where('session_id', $sessionId);
-                })->get();
-
-            $prescription = $request->session()->get('prescription_id')
-                ? Prescription::find($request->session()->get('prescription_id'))
-                : null;
-
-            $lensPrescription = $request->session()->get('lenses_prescription_id')
-                ? LensesPrescription::find($request->session()->get('lenses_prescription_id'))
-                : null;
-
-            if ($cartItems->isEmpty() && !$prescription && !$lensPrescription) {
-                throw ValidationException::withMessages([
-                    'cart' => 'Your cart is empty',
-                ]);
-            }
-
-            // Calculate total
-            $totalAmount = $cartItems->sum('total_price')
-                + optional($prescription)->total_price
-                + optional($lensPrescription)->total_price;
-
-            $order = Order::create([
-                'user_id' => $userId,
-                'order_number' => 'ORD-' . strtoupper(uniqid()),
-                'session_id' => $userId ? null : $sessionId,
-                'total_amount' => $totalAmount,
-                'status' => 'pending',
-                'payment_method' => $request->payment_option,
-                'first_name' => $validated['fname'],
-                'last_name' => $validated['lname'],
-                'email' => $validated['email'],
-                'phone' => $validated['phone'],
-                'company_name' => $request->cname,
-                'country' => $request->country ?? 'Pakistan',
-                'address' => $validated['billing_address'],
-                'address2' => $request->billing_address2,
-                'city' => $validated['city'],
-                'state' => $validated['state'],
-                'zipcode' => $validated['zipcode'],
-                'order_notes' => $request->order_notes,
-            ]);
-
-            // Create/Update customer
+            // Update or create customer record
             Customer::updateOrCreate(
                 ['email' => $validated['email']],
                 [
@@ -206,31 +185,75 @@ class OrderController extends Controller
                 ]
             );
 
-            // If different shipping
-            if ($request->boolean('different_shipping')) {
-                $order->update([
-                    'different_shipping' => true,
-                    'shipping_country' => $request->shipping_country,
-                    'shipping_address' => $request->shipping_address,
-                    'shipping_address2' => $request->shipping_address2,
-                    'shipping_city' => $request->shipping_city,
-                    'shipping_state' => $request->shipping_state,
-                    'shipping_zipcode' => $request->shipping_zipcode,
+            // Always get fresh cart items
+            $cartItems = Cart::with('product')
+                ->where(function ($query) use ($userId, $sessionId) {
+                    $userId ? $query->where('user_id', $userId)
+                        : $query->where('session_id', $sessionId);
+                })->get();
+
+            // Get fresh prescription data
+            $prescription = $request->session()->get('prescription_id')
+                ? Prescription::find($request->session()->get('prescription_id'))
+                : null;
+
+            $lensPrescription = $request->session()->get('lenses_prescription_id')
+                ? LensesPrescription::find($request->session()->get('lenses_prescription_id'))
+                : null;
+
+            if ($cartItems->isEmpty() && !$prescription && !$lensPrescription) {
+                throw ValidationException::withMessages([
+                    'cart' => 'Your cart is empty',
                 ]);
             }
 
-            // Add all cart items
-            $cartItems->each(function ($item) use ($order) {
+            // Generate unique order number
+            do {
+                $orderNumber = 'ORD-' . strtoupper(uniqid());
+            } while (Order::where('order_number', $orderNumber)->exists());
+
+            // Create new order
+            $order = Order::create([
+                'user_id' => $userId,
+                'order_number' => $orderNumber,
+                'session_id' => $userId ? null : $sessionId,
+                'total_amount' => $cartItems->sum('total_price')
+                    + optional($prescription)->total_price
+                    + optional($lensPrescription)->total_price,
+                'status' => 'pending',
+                'payment_method' => $request->payment_option,
+                'first_name' => $validated['fname'],
+                'last_name' => $validated['lname'],
+                'email' => $validated['email'],
+                'phone' => $validated['phone'],
+                'company_name' => $request->cname,
+                'address' => $validated['billing_address'],
+                'address2' => $request->billing_address2,
+                'city' => $validated['city'],
+                'state' => $validated['state'],
+                'zipcode' => $validated['zipcode'],
+                'order_notes' => $request->order_notes,
+                'different_shipping' => $request->boolean('different_shipping'),
+                'shipping_address' => $request->shipping_address,
+                'shipping_address2' => $request->shipping_address2,
+                'shipping_city' => $request->shipping_city,
+                'shipping_state' => $request->shipping_state,
+                'shipping_zipcode' => $request->shipping_zipcode,
+            ]);
+
+            // Create new order items
+            foreach ($cartItems as $item) {
                 OrderItem::create([
                     'order_id' => $order->id,
                     'product_id' => $item->product_id,
                     'quantity' => $item->quantity,
                     'price' => $item->price ?? $item->product->discountprice ?? $item->product->price,
                     'total' => $item->total_price,
+                    'color_name' => $item->color_name,
                 ]);
-            });
+            }
 
-            // Add regular prescription if exists
+            // Create new prescription records if exists
             if ($prescription) {
                 OrderItem::create([
                     'order_id' => $order->id,
@@ -240,11 +263,9 @@ class OrderController extends Controller
                     'total' => $prescription->total_price,
                     'prescription_id' => $prescription->id,
                 ]);
-
                 $prescription->update(['status' => 'processing']);
             }
 
-            // Add lenses prescription if exists
             if ($lensPrescription) {
                 OrderItem::create([
                     'order_id' => $order->id,
@@ -261,10 +282,9 @@ class OrderController extends Controller
                 ->orWhere('session_id', $sessionId)
                 ->delete();
 
-            $request->session()->forget('prescription_id');
-            $request->session()->forget('lenses_prescription_id');
+            $request->session()->forget(['prescription_id', 'lenses_prescription_id']);
 
-            // Send emails
+            // Send notification emails
             try {
                 Mail::to(config('mail.admin_email'))->send(new AdminOrderNotification($order));
                 Mail::to($order->email)->send(new CustomerOrderConfirmation($order));
@@ -276,5 +296,16 @@ class OrderController extends Controller
                 ->with('success', 'Order placed successfully!')
                 ->with('order_number', $order->order_number);
         });
+    }
+    public function print($id)
+    {
+        $order = Order::with([
+            'items.product',
+            'items.prescription',
+            'items.lensesPrescription',
+            'user'
+        ])->findOrFail($id);
+
+        return view('backend.orders.print', compact('order'));
     }
 }

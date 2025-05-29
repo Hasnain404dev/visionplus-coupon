@@ -26,7 +26,6 @@ return new class extends Migration
             $table->string('email');
             $table->string('phone');
             $table->string('company_name')->nullable();
-            $table->string('country');
             $table->string('address');
             $table->string('address2')->nullable();
             $table->string('city');
@@ -36,7 +35,6 @@ return new class extends Migration
 
             // Shipping details (if different)
             $table->boolean('different_shipping')->default(false);
-            $table->string('shipping_country')->nullable();
             $table->string('shipping_address')->nullable();
             $table->string('shipping_address2')->nullable();
             $table->string('shipping_city')->nullable();
@@ -52,6 +50,10 @@ return new class extends Migration
      */
     public function down(): void
     {
+        Schema::disableForeignKeyConstraints();
+
         Schema::dropIfExists('orders');
+
+        Schema::enableForeignKeyConstraints();
     }
 };

@@ -135,6 +135,7 @@ class CartController extends BaseFrontendController
         try {
             $productId = $request->product_id;
             $quantity = $request->quantity ?? 1;
+            $colorName = $request->color_name ?? null; // Get the selected color
             $product = Product::findOrFail($productId);
             $identifier = $this->getCartIdentifier();
 
@@ -146,8 +147,15 @@ class CartController extends BaseFrontendController
                 return back()->with('error', 'Only ' . $product->stock . ' items available in stock');
             }
 
-            // Check if product already in cart
+            // Check if product with same color already in cart
             $cartItem = Cart::where('product_id', $productId)
+                ->where(function ($query) use ($colorName) {
+                    if ($colorName) {
+                        $query->where('color_name', $colorName);
+                    } else {
+                        $query->whereNull('color_name');
+                    }
+                })
                 ->where(function ($query) use ($identifier) {
                     if ($identifier['user_id']) {
                         $query->where('user_id', $identifier['user_id']);
@@ -158,18 +166,19 @@ class CartController extends BaseFrontendController
                 ->first();
 
             if ($cartItem) {
-                // Update quantity if already exists
+                // Update quantity if same product with same color exists
                 $cartItem->quantity += $quantity;
                 $cartItem->total_price = $price * $cartItem->quantity;
                 $cartItem->save();
             } else {
-                // Create new cart item
+                // Create new cart item with color information
                 Cart::create([
                     'user_id' => $identifier['user_id'],
                     'session_id' => $identifier['session_id'],
                     'product_id' => $product->id,
                     'quantity' => $quantity,
-                    'total_price' => $price * $quantity
+                    'total_price' => $price * $quantity,
+                    'color_name' => $colorName // Store the color name
                 ]);
             }
 
@@ -186,7 +195,7 @@ class CartController extends BaseFrontendController
     {
         $identifier = $this->getCartIdentifier();
 
-        // Get cart items from database
+        // Get cart items from database with product relationship
         $cartItems = Cart::where(function ($query) use ($identifier) {
             if ($identifier['user_id']) {
                 $query->where('user_id', $identifier['user_id']);
@@ -209,12 +218,27 @@ class CartController extends BaseFrontendController
                 'discount_price' => $item->product->discountprice,
                 'price' => $price, // The actual price used for calculations
                 'quantity' => $item->quantity,
-                'image' => $item->product->main_image,
+                'image' => $item->product->main_image, // Just use main image
+                'color_name' => $item->color_name, // Include color name
                 'total' => $price * $item->quantity
             ];
         }
 
         return view('frontend.cart', compact('cart'));
+    }
+
+    // Add this helper method to your controller
+    private function getProductImage($product, $colorName)
+    {
+        if ($colorName) {
+            // Find the color image if color is selected
+            $color = $product->colors->where('color_name', $colorName)->first();
+            if ($color && $color->image) {
+                return asset('uploads/products/colors/' . $color->image);
+            }
+        }
+        // Default to main product image
+        return asset('uploads/products/' . $product->main_image);
     }
 
     /**
