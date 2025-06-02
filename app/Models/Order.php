@@ -20,7 +20,6 @@ class Order extends Model
         'last_name',
         'email',
         'phone',
-        'company_name',
         'country',
         'address',
         'address2',

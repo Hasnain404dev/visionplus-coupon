@@ -17,17 +17,20 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <!-- Favicon -->
     <link rel="shortcut icon" type="image/x-icon" href="{{ asset('frontend/assets/imgs/theme/favicon.svg') }}" />
-    <link rel="stylesheet" href="{{ asset('frontend/assets/css/main.css') }}" />
-    <link rel="stylesheet" href="{{ asset('frontend/assets/css/custom.css') }}" />
+    <link rel="shortcut icon" type="image/x-icon" href="{{asset('frontend/assets/imgs/theme/vp_favicon.png')}}" />
+
+    {{-- <link rel="stylesheet" href="{{ asset('frontend/assets/css/main.css') }}" /> --}}
+    {{-- <link rel="stylesheet" href="{{ asset('frontend/assets/css/custom.css') }}" /> --}}
     <link rel="stylesheet" href="{{ asset('frontend/assets/css/prescription.css') }}" />
     <link rel="stylesheet" href="{{ asset('frontend/assets/css/lensesPrescription.css') }}" />
+
 </head>
 
 
 <body>
 
     <!-- Popup Modal -->
-    <div class="modal fade custom-modal" id="onloadModal" tabindex="-1" aria-labelledby="onloadModalLabel"
+    {{-- <div class="modal fade custom-modal" id="onloadModal" tabindex="-1" aria-labelledby="onloadModalLabel"
         aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -42,7 +45,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> --}}
     <div class="success-popup" id="successPopup">
         <p>
             Thank you for your order! It has been successfully submitted. You'll
@@ -88,13 +91,13 @@
     </a>
     <!-- End Elegant WhatsApp Floating Button -->
     <!--Live sales notification  start-->
-    <div id="sales-notification" class="sales-popup">
+    {{-- <div id="sales-notification" class="sales-popup">
         <span id="sales-text">🛍️ A customer just made a purchase!</span>
-    </div>
+    </div> --}}
     <!--Live sales notification  End-->
 
 
-    <script src="{{ asset('frontend/assets/js/main.js') }}"></script>
+    {{-- <script src="{{ asset('frontend/assets/js/main.js') }}"></script> --}}
     <script src="{{ asset('frontend/assets/js/prescription.js') }}"></script>
 
 
@@ -115,7 +118,7 @@
     <!--End of Tawk.to Script-->
 
     <!--Live sales notification  start-->
-    <script>
+    {{-- <script>
         const messages = [
             "👓 Abdullah from Lahore purchased Eyeglasses – 5 min ago",
             "🛍 Sara from Karachi just bought Screen Glasses  – few minutes ago!",
@@ -142,7 +145,7 @@
 
         // Show popup every 15–25 seconds randomly
         setInterval(showSalePopup, Math.floor(Math.random() * 10000) + 5000);
-    </script>
+    </script> --}}
     <!--Live sales notification  End-->
     @stack('scripts')
 </body>

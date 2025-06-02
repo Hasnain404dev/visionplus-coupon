@@ -23,14 +23,14 @@ return new class extends Migration
             // Billing details
             $table->string('first_name');
             $table->string('last_name');
-            $table->string('email');
+            $table->string('email')->nullable();
             $table->string('phone');
             $table->string('company_name')->nullable();
-            $table->string('address');
+            $table->string('address')->nullable();
             $table->string('address2')->nullable();
-            $table->string('city');
-            $table->string('state');
-            $table->string('zipcode');
+            $table->string('city')->nullable();
+            $table->string('state')->nullable();
+            $table->string('zipcode')->nullable();
             $table->text('order_notes')->nullable();
 
             // Shipping details (if different)

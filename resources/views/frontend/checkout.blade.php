@@ -29,9 +29,9 @@
                                     <div class="form-group">
                                         <input type="text" name="email" placeholder="Username Or Email">
                                     </div>
-                                    <div class="form-group">
+                                    {{-- <div class="form-group">
                                         <input type="password" name="password" placeholder="Password">
-                                    </div>
+                                    </div> --}}
                                     <div class="login_footer form-group">
                                         <div class="chek-form">
                                             <div class="custome-checkbox">
@@ -92,30 +92,27 @@
                                 <input type="text" required="" name="lname" placeholder="Last name *">
                             </div>
                             <div class="form-group">
-                                <input required="" type="text" name="cname" placeholder="Company Name">
+                                <input type="text" name="billing_address" placeholder="Address">
                             </div>
                             <div class="form-group">
-                                <input type="text" name="billing_address" required="" placeholder="Address *">
+                                <input type="text" name="billing_address2"  placeholder="Address line2">
                             </div>
                             <div class="form-group">
-                                <input type="text" name="billing_address2" required="" placeholder="Address line2">
+                                <input  type="text" name="city" placeholder="City / Town">
                             </div>
                             <div class="form-group">
-                                <input required="" type="text" name="city" placeholder="City / Town *">
+                                <input  type="text" name="state" placeholder="State / County">
                             </div>
                             <div class="form-group">
-                                <input required="" type="text" name="state" placeholder="State / County *">
-                            </div>
-                            <div class="form-group">
-                                <input required="" type="text" name="zipcode" placeholder="Postcode / ZIP *">
+                                <input  type="text" name="zipcode" placeholder="Postcode / ZIP">
                             </div>
                             <div class="form-group">
                                 <input required="" type="text" name="phone" placeholder="Phone *">
                             </div>
                             <div class="form-group">
-                                <input required="" type="text" name="email" placeholder="Email address *">
+                                <input type="text" name="email" placeholder="Email address">
                             </div>
-                            <div class="ship_detail">
+                            {{-- <div class="ship_detail">
                                 <div class="form-group">
                                     <div class="chek-form">
                                         <div class="custome-checkbox">
@@ -146,7 +143,7 @@
                                         </div>
                                     </div>
                                 </div>
-                            </div>
+                            </div> --}}
                             <div class="mb-20">
                                 <h5>Additional information</h5>
                             </div>

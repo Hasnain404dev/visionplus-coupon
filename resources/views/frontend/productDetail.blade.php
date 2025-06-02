@@ -284,50 +284,64 @@
                                 <div class="col-lg-10 m-auto entry-main-content">
                                     <h2 class="section-title style-1 mb-30">Description</h2>
                                     <div class="description mb-50">
-                                        {{ $product->longDescription ?? $product->description }}
+                                        {!! $product->longDescription !!}
                                     </div>
 
-                                    <h3 class="section-title style-1 mb-30">Additional info</h3>
-                                    <table class="font-md mb-30">
-                                        <tbody>
-                                            <tr class="weight-wo-wheels">
-                                                <th>Shape</th>
-                                                <td>
-                                                    <p>{{ $product->shape }}</p>
-                                                </td>
-                                            </tr>
-                                            <tr class="weight-capacity">
-                                                <th>Rim</th>
-                                                <td>
-                                                    <p>{{ $product->rim }}</p>
-                                                </td>
-                                            </tr>
-                                            <tr class="width">
-                                                <th>Material</th>
-                                                <td>
-                                                    <p>{{ $product->material }}</p>
-                                                </td>
-                                            </tr>
-                                            <tr class="pa_color">
-                                                <th>Product Color</th>
-                                                <td>
-                                                    <p>{{ $product->color }}</p>
-                                                </td>
-                                            </tr>
-                                            <tr class="pa_color">
-                                                <th>Product Colors</th>
-                                                <td>
-                                                    <p>{{ $product->colors->pluck('color_name')->implode(', ') }}</p>
-                                                </td>
-                                            </tr>
-                                            <tr class="pa_size">
-                                                <th>Size</th>
-                                                <td>
-                                                    <p>{{ $product->size }}</p>
-                                                </td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
+                                    @unless(empty($product->shape) && empty($product->rim) && empty($product->material) && empty($product->color) && (empty($product->colors) || $product->colors->isEmpty()) && empty($product->size))
+                                        <h3 class="section-title style-1 mb-30">Additional info</h3>
+                                        <table class="font-md mb-30">
+                                            <tbody>
+                                                @if($product->shape)
+                                                    <tr class="weight-wo-wheels">
+                                                        <th>Shape</th>
+                                                        <td>
+                                                            <p>{{ $product->shape }}</p>
+                                                        </td>
+                                                    </tr>
+                                                @endif
+                                                @if($product->rim)
+                                                    <tr class="weight-capacity">
+                                                        <th>Rim</th>
+                                                        <td>
+                                                            <p>{{ $product->rim }}</p>
+                                                        </td>
+                                                    </tr>
+                                                @endif
+                                                @if($product->material)
+                                                    <tr class="width">
+                                                        <th>Material</th>
+                                                        <td>
+                                                            <p>{{ $product->material }}</p>
+                                                        </td>
+                                                    </tr>
+                                                @endif
+                                                @if($product->color)
+                                                    <tr class="pa_color">
+                                                        <th>Product Color</th>
+                                                        <td>
+                                                            <p>{{ $product->color }}</p>
+                                                        </td>
+                                                    </tr>
+                                                @endif
+                                                @if($product->colors && $product->colors->isNotEmpty())
+                                                    <tr class="pa_color">
+                                                        <th>Product Colors</th>
+                                                        <td>
+                                                            <p>{{ $product->colors->pluck('color_name')->implode(', ') }}</p>
+                                                        </td>
+                                                    </tr>
+                                                @endif
+                                                @if($product->size)
+                                                    <tr class="pa_size">
+                                                        <th>Size</th>
+                                                        <td>
+                                                            <p>{{ $product->size }}</p>
+                                                        </td>
+                                                    </tr>
+                                                @endif
+                                            </tbody>
+                                        </table>
+                                    @endunless
                                     <h3 class="section-title style-1 mb-30 mt-30">Reviews
                                         ({{ $product->approvedReviews->count() }})</h3>
                                     <!--Comments-->
@@ -592,4 +606,5 @@
             selectedColorInput.value = initialColor;
         });
     </script>
+
 @endsection

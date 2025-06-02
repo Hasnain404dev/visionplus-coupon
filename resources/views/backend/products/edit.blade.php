@@ -53,10 +53,14 @@
                                 <label class="form-label">Product Description</label>
                                 <textarea name="description" class="form-control" rows="4" placeholder="Short description for product listing">{{ old('description', $product->description) }}</textarea>
                             </div>
-                            <div class="mb-4">
+                           <div class="mb-4">
                                 <label class="form-label">Product Long Description</label>
-                                <textarea name="longDescription" class="form-control" rows="4"
-                                    placeholder="Detailed description for product page">{{ old('longDescription', $product->longDescription) }}</textarea>
+                                <!-- Quill Editor Container -->
+                                <div id="editor">{!! old('longDescription', $product->longDescription) !!}</div>
+                                <!-- Hidden textarea that will store the HTML -->
+                                <textarea name="longDescription" id="longDescription" style="display:none;">
+                                    {{ old('longDescription', $product->longDescription) }}
+                                </textarea>
                             </div>
                             <div class="row">
                                 <div class="col-lg-6 mb-4">
@@ -598,4 +602,31 @@
             });
         });
     </script>
+
+    <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+        <script>
+            // Initialize Quill with formatting options
+            var quill = new Quill('#editor', {
+                theme: 'snow',
+                modules: {
+                    toolbar: [
+                        [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
+                        ['bold', 'italic', 'underline', 'strike'],
+                        [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+                        ['link', 'image'],
+                        ['clean']
+                    ]
+                }
+            });
+
+            // When editor content changes, update textarea
+            quill.on('text-change', function() {
+                document.getElementById('longDescription').value = quill.root.innerHTML;
+            });
+
+            // Initialize with existing content
+            quill.clipboard.dangerouslyPasteHTML(
+                document.getElementById('longDescription').value
+            );
+        </script>
 @endsection

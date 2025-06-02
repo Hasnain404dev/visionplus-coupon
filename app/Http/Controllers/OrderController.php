@@ -154,12 +154,12 @@ class OrderController extends Controller
         $validated = $request->validate([
             'fname' => 'required|string|max:255',
             'lname' => 'required|string|max:255',
-            'billing_address' => 'required|string|max:500',
-            'city' => 'required|string|max:255',
-            'state' => 'required|string|max:255',
-            'zipcode' => 'required|string|max:20',
             'phone' => 'required|string|max:20',
-            'email' => 'required|email|max:255',
+            'billing_address' => 'nullable|string|max:500',
+            'city' => 'nullable|string|max:255',
+            'state' => 'nullable|string|max:255',
+            'zipcode' => 'nullable|string|max:20',
+            'email' => 'nullable|email|max:255',
             'payment_option' => 'required',
         ]);
 
@@ -169,7 +169,7 @@ class OrderController extends Controller
 
             // Update or create customer record
             Customer::updateOrCreate(
-                ['email' => $validated['email']],
+                ['email' => $validated['email'] ?? 'no-email@example.com'], // Default email
                 [
                     'user_id' => $userId,
                     'first_name' => $validated['fname'],

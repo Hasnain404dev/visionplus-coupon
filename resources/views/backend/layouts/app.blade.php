@@ -16,6 +16,9 @@
 
     <!-- Template CSS -->
     <link href="{{ asset('backend/assets/css/main.css') }}" rel="stylesheet" type="text/css" />
+
+    <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+    <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
 </head>
 
 <body>
@@ -125,8 +128,8 @@
                         </a>
                     </li> --}}
                     <li class="nav-item">
-                        <a class="nav-link btn-icon darkmode" href="#"> <i
-                                class="material-icons md-nights_stay"></i> </a>
+                        <a class="nav-link btn-icon darkmode" href="#"> <i class="material-icons md-nights_stay"></i>
+                        </a>
                     </li>
                     <li class="nav-item">
                         <a href="#" class="requestfullscreen nav-link btn-icon"><i
@@ -151,8 +154,7 @@
                             aria-expanded="false"> <img class="img-xs rounded-circle"
                                 src="/backend/assets/imgs/people/avatar2.jpg" alt="User"></a>
                         <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownAccount">
-                            <a class="dropdown-item text-danger" href="{{ route('logout') }}"
-                                onclick="event.preventDefault();
+                            <a class="dropdown-item text-danger" href="{{ route('logout') }}" onclick="event.preventDefault();
                                                      document.getElementById('logout-form').submit();"><i
                                     class="material-icons md-exit_to_app"></i>Logout</a>
                             <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
@@ -170,7 +172,7 @@
         <footer class="main-footer font-xs">
             <div class="row pb-30 pt-15">
                 <div class="col-sm-6">
-                     <script>
+                    <script>
                     </script> ©, vision plus optical.
                 </div>
                 <div class="col-sm-6">
@@ -194,5 +196,3 @@
 </body>
 
 </html>
-
-
