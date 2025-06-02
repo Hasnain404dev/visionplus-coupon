@@ -542,10 +542,13 @@
             </div>
             <div class="mobile-header-content-area">
                 <div class="mobile-search search-style-3 mobile-header-border">
-                    <form action="#">
-                        <input type="text" placeholder="Search for items…">
-                        <button type="submit"><i class="fi-rs-search"></i></button>
+                    <form action="{{ route('frontend.search') }}" method="GET">
+                        <input type="text" name="query" id="search-input"
+                            placeholder="Search for products..." autocomplete="off"
+                            value="{{ request('query') }}" />
                     </form>
+                    <!-- This dropdown must be immediately after the form -->
+                    <div class="search-results-dropdown" style="display: none;"></div>
                 </div>
                 <div class="mobile-menu-wrap mobile-header-border">
                     <div class="main-categori-wrap mobile-header-border">
@@ -1085,83 +1088,84 @@
         });
     </script>
     <script>
-      $(document).ready(function () {
-        let searchTimeout;
-        const searchInput = $('#search-input');
-        const searchResultsDropdown = $('#search-results-dropdown'); // This should be your dropdown container
-        const searchForm = searchInput.closest('form');
+            $(document).ready(function () {
+            let searchTimeout;
+            
+            // Handle both desktop and mobile search inputs
+            $('.search-style-2 #search-input, .mobile-search #search-input').on('input', function() {
+                const query = $(this).val().trim();
+                const form = $(this).closest('form');
+                const dropdown = form.next('.search-results-dropdown');
+                const category = form.find('select[name="category"]').val();
 
-        searchInput.on('input', function () {
-            const query = $(this).val().trim();
-            const category = $('select[name="category"]').val();
+                clearTimeout(searchTimeout);
 
-            clearTimeout(searchTimeout);
+                if (!query) {
+                    dropdown.hide();
+                    return;
+                }
 
-            if (!query) {
-                searchResultsDropdown.hide();
-                return;
-            }
+                searchTimeout = setTimeout(() => {
+                    // Show loading state
+                    dropdown.html(
+                        '<div class="search-loading p-3 text-center">' +
+                        '<div class="spinner-border spinner-border-sm text-primary" role="status"></div>' +
+                        ' Searching...</div>'
+                    ).show();
 
-            searchTimeout = setTimeout(() => {
-                // Show loading state
-                searchResultsDropdown.html(
-                    '<div class="search-loading p-3 text-center">' +
-                    '<div class="spinner-border spinner-border-sm text-primary" role="status"></div>' +
-                    ' Searching...</div>'
-                ).show();
-
-                $.ajax({
-                    url: searchForm.attr('action'),
-                    method: 'GET',
-                    data: {
-                        query: query,
-                        category: category,
-                        _token: '{{ csrf_token() }}'
-                    },
-                    success: function (response) {
-                        if (response.success) {
-                            searchResultsDropdown.html(response.html).show();
-                        } else {
-                            searchResultsDropdown.html(
-                                '<div class="no-results-found p-4 text-center">' +
-                                '<i class="fas fa-search text-muted mb-2" style="font-size: 2rem;"></i>' +
-                                '<p class="text-muted mb-0">No products found</p></div>'
+                    $.ajax({
+                        url: form.attr('action'),
+                        method: 'GET',
+                        data: {
+                            query: query,
+                            category: category,
+                            _token: '{{ csrf_token() }}'
+                        },
+                        success: function (response) {
+                            if (response.success) {
+                                dropdown.html(response.html).show();
+                            } else {
+                                dropdown.html(
+                                    '<div class="no-results-found p-4 text-center">' +
+                                    '<i class="fas fa-search text-muted mb-2" style="font-size: 2rem;"></i>' +
+                                    '<p class="text-muted mb-0">No products found</p></div>'
+                                ).show();
+                            }
+                        },
+                        error: function (xhr) {
+                            let errorMessage = 'Error performing search';
+                            if (xhr.responseJSON && xhr.responseJSON.message) {
+                                errorMessage = xhr.responseJSON.message;
+                            }
+                            dropdown.html(
+                                '<div class="search-error p-3 text-center text-danger">' +
+                                '<i class="fas fa-exclamation-circle me-2"></i>' + errorMessage + '</div>'
                             ).show();
                         }
-                    },
-                    error: function (xhr) {
-                        let errorMessage = 'Error performing search';
-                        if (xhr.responseJSON && xhr.responseJSON.message) {
-                            errorMessage = xhr.responseJSON.message;
-                        }
-                        searchResultsDropdown.html(
-                            '<div class="search-error p-3 text-center text-danger">' +
-                            '<i class="fas fa-exclamation-circle me-2"></i>' + errorMessage + '</div>'
-                        ).show();
-                    }
-                });
-            }, 300); // 300ms delay
-        });
+                    });
+                }, 300);
+            });
 
-        // Close dropdown when clicking outside
-        $(document).on('click', function (e) {
-            if (!$(e.target).closest('.search-style-2').length) {
-                searchResultsDropdown.hide();
-            }
-        });
+            // Close dropdown when clicking outside (for both desktop and mobile)
+            $(document).on('click', function (e) {
+                if (!$(e.target).closest('.search-style-2, .mobile-search').length) {
+                    $('.search-results-dropdown').hide();
+                }
+            });
 
-        // Handle category change
-        $('select[name="category"]').on('change', function () {
-            if (searchInput.val().trim()) {
-                searchInput.trigger('input');
-            }
-        });
+            // Handle category change (desktop only)
+            $('.search-style-2 select[name="category"]').on('change', function () {
+                const searchInput = $(this).closest('form').find('#search-input');
+                if (searchInput.val().trim()) {
+                    searchInput.trigger('input');
+                }
+            });
 
-        // Keep dropdown open when clicking inside it
-        searchResultsDropdown.on('click', function (e) {
-            e.stopPropagation();
+            // Keep dropdown open when clicking inside it (both versions)
+            $('.search-results-dropdown').on('click', function (e) {
+                e.stopPropagation();
+            });
         });
-    });
     </script>
     @stack('scripts')
 
