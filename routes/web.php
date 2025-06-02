@@ -44,7 +44,10 @@ Route::post('register', [RegisterController::class, 'register']);
 
 
 
-Route::get('/', [FrontendController::class, 'index'])->name('frontend.home');
+Route::get('/', [FrontendController::class, 'underWorking'])->name('frontend.underWorking');
+
+
+Route::get('/index', [FrontendController::class, 'index'])->name('frontend.home');
 Route::get('/about-us', [FrontendController::class, 'aboutUs'])->name('frontend.aboutUs');
 Route::get('/terms-conditions', [FrontendController::class, 'termsConditions'])->name('frontend.termsConditions');
 Route::get('/privacy-policy', [FrontendController::class, 'privacyPolicy'])->name('frontend.privacyPolicy');
