@@ -1,1 +1,9 @@
- 
+@media only screen and (max-width: 425px) {
+    .selec-btns{
+        justify-content: center;
+    }
+    .detail-extralink{
+        justify-content: center;
+
+    }
+}

@@ -1086,82 +1086,82 @@
     </script>
     <script>
       $(document).ready(function () {
-    let searchTimeout;
-    const searchInput = $('#search-input');
-    const searchResultsDropdown = $('#search-results-dropdown'); // This should be your dropdown container
-    const searchForm = searchInput.closest('form');
+        let searchTimeout;
+        const searchInput = $('#search-input');
+        const searchResultsDropdown = $('#search-results-dropdown'); // This should be your dropdown container
+        const searchForm = searchInput.closest('form');
 
-    searchInput.on('input', function () {
-        const query = $(this).val().trim();
-        const category = $('select[name="category"]').val();
+        searchInput.on('input', function () {
+            const query = $(this).val().trim();
+            const category = $('select[name="category"]').val();
 
-        clearTimeout(searchTimeout);
+            clearTimeout(searchTimeout);
 
-        if (!query) {
-            searchResultsDropdown.hide();
-            return;
-        }
+            if (!query) {
+                searchResultsDropdown.hide();
+                return;
+            }
 
-        searchTimeout = setTimeout(() => {
-            // Show loading state
-            searchResultsDropdown.html(
-                '<div class="search-loading p-3 text-center">' +
-                '<div class="spinner-border spinner-border-sm text-primary" role="status"></div>' +
-                ' Searching...</div>'
-            ).show();
+            searchTimeout = setTimeout(() => {
+                // Show loading state
+                searchResultsDropdown.html(
+                    '<div class="search-loading p-3 text-center">' +
+                    '<div class="spinner-border spinner-border-sm text-primary" role="status"></div>' +
+                    ' Searching...</div>'
+                ).show();
 
-            $.ajax({
-                url: searchForm.attr('action'),
-                method: 'GET',
-                data: {
-                    query: query,
-                    category: category,
-                    _token: '{{ csrf_token() }}'
-                },
-                success: function (response) {
-                    if (response.success) {
-                        searchResultsDropdown.html(response.html).show();
-                    } else {
+                $.ajax({
+                    url: searchForm.attr('action'),
+                    method: 'GET',
+                    data: {
+                        query: query,
+                        category: category,
+                        _token: '{{ csrf_token() }}'
+                    },
+                    success: function (response) {
+                        if (response.success) {
+                            searchResultsDropdown.html(response.html).show();
+                        } else {
+                            searchResultsDropdown.html(
+                                '<div class="no-results-found p-4 text-center">' +
+                                '<i class="fas fa-search text-muted mb-2" style="font-size: 2rem;"></i>' +
+                                '<p class="text-muted mb-0">No products found</p></div>'
+                            ).show();
+                        }
+                    },
+                    error: function (xhr) {
+                        let errorMessage = 'Error performing search';
+                        if (xhr.responseJSON && xhr.responseJSON.message) {
+                            errorMessage = xhr.responseJSON.message;
+                        }
                         searchResultsDropdown.html(
-                            '<div class="no-results-found p-4 text-center">' +
-                            '<i class="fas fa-search text-muted mb-2" style="font-size: 2rem;"></i>' +
-                            '<p class="text-muted mb-0">No products found</p></div>'
+                            '<div class="search-error p-3 text-center text-danger">' +
+                            '<i class="fas fa-exclamation-circle me-2"></i>' + errorMessage + '</div>'
                         ).show();
                     }
-                },
-                error: function (xhr) {
-                    let errorMessage = 'Error performing search';
-                    if (xhr.responseJSON && xhr.responseJSON.message) {
-                        errorMessage = xhr.responseJSON.message;
-                    }
-                    searchResultsDropdown.html(
-                        '<div class="search-error p-3 text-center text-danger">' +
-                        '<i class="fas fa-exclamation-circle me-2"></i>' + errorMessage + '</div>'
-                    ).show();
-                }
-            });
-        }, 300); // 300ms delay
-    });
+                });
+            }, 300); // 300ms delay
+        });
 
-    // Close dropdown when clicking outside
-    $(document).on('click', function (e) {
-        if (!$(e.target).closest('.search-style-2').length) {
-            searchResultsDropdown.hide();
-        }
-    });
+        // Close dropdown when clicking outside
+        $(document).on('click', function (e) {
+            if (!$(e.target).closest('.search-style-2').length) {
+                searchResultsDropdown.hide();
+            }
+        });
 
-    // Handle category change
-    $('select[name="category"]').on('change', function () {
-        if (searchInput.val().trim()) {
-            searchInput.trigger('input');
-        }
-    });
+        // Handle category change
+        $('select[name="category"]').on('change', function () {
+            if (searchInput.val().trim()) {
+                searchInput.trigger('input');
+            }
+        });
 
-    // Keep dropdown open when clicking inside it
-    searchResultsDropdown.on('click', function (e) {
-        e.stopPropagation();
+        // Keep dropdown open when clicking inside it
+        searchResultsDropdown.on('click', function (e) {
+            e.stopPropagation();
+        });
     });
-});
     </script>
     @stack('scripts')
 

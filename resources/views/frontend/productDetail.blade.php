@@ -18,23 +18,6 @@
             transform: scale(1.05);
         }
 
-        .zoom-wrapper {
-            position: relative;
-            overflow: hidden;
-            cursor: zoom-in;
-        }
-
-        .zoom-wrapper img {
-            transition: transform 0.3s ease;
-        }
-
-        .zoom-wrapper:hover img {
-            transform: scale(2);
-            /* Zoom level */
-            transform-origin: center center;
-        }
-
-
         .color-radio-group {
             display: flex;
             flex-wrap: wrap;
@@ -113,17 +96,18 @@
                                         <span class="zoom-icon"><i class="fi-rs-search"></i></span>
                                         <!-- MAIN SLIDES -->
                                         <div class="product-image-slider">
-                                            <figure class="border-radius-10 zoom-wrapper">
+                                            <figure class="border-radius-10 zoom-container">
                                                 <img id="main-product-image"
                                                     src="{{ asset('uploads/products/' . $product->main_image) }}"
-                                                    alt="{{ $product->name }}">
+                                                    alt="{{ $product->name }}" class="zoom-target">
                                             </figure>
                                             @if ($product->colors->isNotEmpty())
                                                 @foreach ($product->colors as $color)
                                                     @if ($color->image)
-                                                        <figure class="border-radius-10 zoom-wrapper">
+                                                        <figure class="border-radius-10 zoom-container">
                                                             <img src="{{ asset('uploads/products/colors/' . $color->image) }}"
-                                                                alt="{{ $product->name }} - {{ $color->color_name }}">
+                                                                alt="{{ $product->name }} - {{ $color->color_name }}"
+                                                                class="zoom-target">
                                                         </figure>
                                                     @endif
                                                 @endforeach
@@ -132,16 +116,14 @@
                                         <!-- THUMBNAILS -->
                                         <div class="slider-nav-thumbnails pl-15 pr-15">
                                             <div>
-                                                <img id="main-product-image"
-                                                    src="{{ asset('uploads/products/' . $product->main_image) }}"
+                                                <img src="{{ asset('uploads/products/' . $product->main_image) }}"
                                                     alt="{{ $product->name }}" class="thumbnail"
                                                     data-image="{{ asset('uploads/products/' . $product->main_image) }}">
                                             </div>
                                             @foreach ($product->colors as $color)
                                                 @if ($color->image)
                                                     <div>
-                                                        <img id="main-product-image"
-                                                            src="{{ asset('uploads/products/colors/' . $color->image) }}"
+                                                        <img src="{{ asset('uploads/products/colors/' . $color->image) }}"
                                                             alt="{{ $product->name }} - {{ $color->color_name }}" class="thumbnail"
                                                             data-image="{{ asset('uploads/products/colors/' . $color->image) }}">
                                                     </div>
@@ -149,6 +131,7 @@
                                             @endforeach
                                         </div>
                                     </div>
+                                    <!-- End Gallery -->
                                 </div>
                                 <div class="col-md-6 col-sm-12 col-xs-12">
                                     <div class="detail-info">
@@ -200,11 +183,14 @@
 
                                         <div class="bt-1 border-color-1 mt-30 mb-30"></div>
                                         <div class="detail-extralink" style="display: flex;">
-                                            <div class="detail-qty border radius">
-                                                <a href="#" class="qty-down"><i class="fi-rs-angle-small-down"></i></a>
-                                                <span class="qty-val">1</span>
-                                                <a href="#" class="qty-up"><i class="fi-rs-angle-small-up"></i></a>
-                                            </div>
+                                            @if (!$product->categories->contains('name', 'Eyeglasses') && !$product->categories->contains('name', 'Contact Lenses'))
+                                                <div class="detail-qty border radius">
+                                                    <a href="#" class="qty-down"><i class="fi-rs-angle-small-down"></i></a>
+                                                    <span class="qty-val">1</span>
+                                                    <a href="#" class="qty-up"><i class="fi-rs-angle-small-up"></i></a>
+                                                </div>
+                                            @endif
+
                                             <div class="product-extra-link2">
                                                 <form action="{{ route('frontend.addToCart') }}" method="POST"
                                                     style="display: inline;">
@@ -213,7 +199,7 @@
                                                     <input type="hidden" name="quantity" value="1" class="quantity-input">
                                                     <!-- This will be updated by the JavaScript -->
                                                     <input type="hidden" name="color_name" id="selected-color" value="">
-                                                    <button type="submit" class="button button-add-to-cart">Add to
+                                                    <button type="submit" class="button button-add-to-cart ">Add to
                                                         cart</button>
                                                 </form>
 
@@ -231,28 +217,29 @@
                                         </div>
                                         <div class="selec-btns" style="display: flex; gap: 10px; flex-wrap: wrap;">
                                             @if ($product->categories->contains('name', 'Eyeglasses'))
-                                                <a class="select-lens"
+                                                <a class="select-lens mt-2"
                                                     href="{{ route('prescription.show', $product->id) }}">Select Lens</a>
                                             @endif
                                             @if ($product->categories->contains('name', 'Contact Lenses'))
                                                 {{-- @if ($product->categories->where('parent.name', 'Lenses')->isNotEmpty())
                                                 --}}
-                                                <a class="select-lens"
+                                                <a class="select-lens mt-2"
                                                     href="{{ route('prescription.lensesPrescription', $product->id) }}">Add
                                                     Lenses
                                                     Prescription</a>
                                             @endif
-                                            <a class="select-lens"
+                                            <a class="select-lens mt-2"
                                                 href="https://wa.me/923391339339?text=Hi%20Vision%20Plus%20Optical,%20I%20want%20to%20place%20an%20order%20for%20{{ urlencode($product->name) }}.%20Please%20assist%20me.">Order
                                                 On WhatsApp</a>
 
                                             @if ($product->virtual_try_on_image)
-                                                <a class="select-lens" href="{{ route('virtual.try.on', $product->slug) }}">2D
+                                                <a class="select-lens mt-2"
+                                                    href="{{ route('virtual.try.on', $product->slug) }}">2D
                                                     Try
                                                     On</a>
                                             @endif
                                             @if ($product->threeD_try_on_name)
-                                                <a class="select-lens"
+                                                <a class="select-lens mt-2"
                                                     href="{{ route('virtual.try.on.3d', $product->slug) }}">3D Try
                                                     On</a>
                                             @endif
@@ -539,28 +526,6 @@
     </main>
 
     <script>
-        $(document).ready(function () {
-            // Initialize product image slider
-            $('.product-image-slider').slick({
-                slidesToShow: 1,
-                slidesToScroll: 1,
-                arrows: false,
-                fade: false,
-                asNavFor: '.slider-nav-thumbnails',
-            });
-
-            $('.slider-nav-thumbnails').slick({
-                slidesToShow: 5,
-                slidesToScroll: 1,
-                asNavFor: '.product-image-slider',
-                dots: false,
-                focusOnSelect: true,
-                prevArrow: '<button type="button" class="slick-prev"><i class="fi-rs-angle-left"></i></button>',
-                nextArrow: '<button type="button" class="slick-next"><i class="fi-rs-angle-right"></i></button>'
-            });
-        });
-    </script>
-    <script>
         document.addEventListener('DOMContentLoaded', function () {
             // Quantity buttons
             $('.qty-up').on('click', function (e) {
@@ -606,5 +571,4 @@
             selectedColorInput.value = initialColor;
         });
     </script>
-
 @endsection

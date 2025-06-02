@@ -12,17 +12,21 @@
     <meta property="og:url" content="" />
     <meta property="og:image" content="" />
     <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-4Q6Gf2aSP4eDXB8Miphtr37CMZZQ5oXLH2yaXMJ2w8e2ZtHTl7GptT4jmndRuHDT" crossorigin="anonymous">
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <!-- Favicon -->
     <link rel="shortcut icon" type="image/x-icon" href="{{ asset('frontend/assets/imgs/theme/favicon.svg') }}" />
     <link rel="shortcut icon" type="image/x-icon" href="{{asset('frontend/assets/imgs/theme/vp_favicon.png')}}" />
 
-    {{-- <link rel="stylesheet" href="{{ asset('frontend/assets/css/main.css') }}" /> --}}
-    {{-- <link rel="stylesheet" href="{{ asset('frontend/assets/css/custom.css') }}" /> --}}
+    {{--
+    <link rel="stylesheet" href="{{ asset('frontend/assets/css/main.css') }}" /> --}}
+    {{--
+    <link rel="stylesheet" href="{{ asset('frontend/assets/css/custom.css') }}" /> --}}
     <link rel="stylesheet" href="{{ asset('frontend/assets/css/prescription.css') }}" />
     <link rel="stylesheet" href="{{ asset('frontend/assets/css/lensesPrescription.css') }}" />
+
 
 </head>
 
@@ -52,10 +56,7 @@
             receive a confirmation soon.
         </p>
     </div>
-    <div class="container">
-        @yield('content')
-
-    </div>
+    @yield('content')
     <!-- Preloader Start -->
     <div id="preloader-active">
         <div class="preloader d-flex align-items-center justify-content-center">
@@ -74,7 +75,7 @@
 
     <!-- Add this script to handle the preloader -->
     <script>
-        window.addEventListener('load', function() {
+        window.addEventListener('load', function () {
             document.getElementById('preloader-active').style.display = 'none';
         });
     </script>
@@ -97,7 +98,8 @@
     <!--Live sales notification  End-->
 
 
-    {{-- <script src="{{ asset('frontend/assets/js/main.js') }}"></script> --}}
+    {{--
+    <script src="{{ asset('frontend/assets/js/main.js') }}"></script> --}}
     <script src="{{ asset('frontend/assets/js/prescription.js') }}"></script>
 
 
@@ -105,7 +107,7 @@
     <script type="text/javascript">
         var Tawk_API = Tawk_API || {},
             Tawk_LoadStart = new Date();
-        (function() {
+        (function () {
             var s1 = document.createElement("script"),
                 s0 = document.getElementsByTagName("script")[0];
             s1.async = true;
@@ -118,7 +120,8 @@
     <!--End of Tawk.to Script-->
 
     <!--Live sales notification  start-->
-    {{-- <script>
+    {{--
+    <script>
         const messages = [
             "👓 Abdullah from Lahore purchased Eyeglasses – 5 min ago",
             "🛍 Sara from Karachi just bought Screen Glasses  – few minutes ago!",
