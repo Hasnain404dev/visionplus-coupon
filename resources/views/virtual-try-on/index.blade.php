@@ -34,8 +34,8 @@
                                 <div class="col-md-4">
                                     <label class="form-label">Frame Height</label>
                                     <input type="range" class="form-range" id="heightControl" min="0.5" max="1.2"
-                                        step="0.01" value="0.60">
-                                    <span id="heightValue">60%</span> of face height
+                                        step="0.01" value="0.85">
+                                    <span id="heightValue">85%</span> of face height
                                 </div>
                                 <div class="col-md-4">
                                     <label class="form-label">Vertical Position</label>
@@ -85,7 +85,7 @@
 
             // Configuration with your requested defaults
             let widthPercent = 1.10;
-            let heightPercent = 0.60;
+            let heightPercent = 0.85;
             let verticalOffset = 0.10;
 
             // Load glasses image first
