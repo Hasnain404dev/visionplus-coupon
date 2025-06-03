@@ -10547,8 +10547,8 @@ span.fi-rs-apps {
 
 
 
-/* Search Dropdown Container */
-.search-results-dropdown {
+/* Desktop Search Dropdown */
+.search-style-2 .search-results-dropdown {
   position: absolute;
   width: 39%;
   overflow-y: auto;
@@ -10560,7 +10560,23 @@ span.fi-rs-apps {
   display: none;
 }
 
-/* Search Result Item */
+/* Mobile Search Dropdown */
+.mobile-search .search-results-dropdown {
+  position: absolute;
+  width: 100%;
+  max-height: 300px;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  display: none;
+  left: 0;
+  right: 0;
+}
+
+/* Search Result Item (both versions) */
 .search-result-item {
   display: flex;
   padding: 12px;
@@ -10572,6 +10588,20 @@ span.fi-rs-apps {
 
 .search-result-item:hover {
   background-color: #f9f9f9;
+}
+
+/* Loading spinner */
+.search-loading {
+  padding: 15px;
+  text-align: center;
+  color: #666;
+}
+
+/* No results message */
+.no-results-found {
+  padding: 20px;
+  text-align: center;
+  color: #888;
 }
 
 /* Product Image */
