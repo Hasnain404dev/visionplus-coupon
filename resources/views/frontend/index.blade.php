@@ -585,7 +585,7 @@
                             <div class="easysight-model-image">
 
                                 <div class="easysight-image-placeholder">
-                                    <img src="frontend/assets/imgs/cards/screen-img.png"
+                                    <img src="frontend/assets/imgs/cards/model-card-img.png"
                                         alt="VisionPlus blue light blocking screen glasses for digital eye protection"
                                         loading="lazy">
 
@@ -608,7 +608,7 @@
                             <div class="easysight-card-content">
                                 <div>
                                     <h3 class="easysight-card-title-text text-center">
-                                        Blue Block
+                                         Lenses
                                     </h3>
                                 </div>
                                 <div>
@@ -796,7 +796,7 @@
                 <div class="row">
                     <div class="col-lg-3 d-none d-lg-flex">
                         <div class="banner-img style-2 wow fadeIn animated">
-                            <img src="frontend/assets/imgs/banner/banner-9.jpg" alt="" />
+                            <img src="frontend/assets/imgs/banner/contact-lens-model.png" alt="" />
                             <div class="banner-text">
                                 <a href="#" class="text-white">Shop Now <i class="fi-rs-arrow-right"></i></a>
                             </div>
