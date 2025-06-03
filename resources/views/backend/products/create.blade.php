@@ -50,18 +50,19 @@
                             </div>
                             <div class="mb-4">
                                 <label class="form-label">Product Description</label>
-                                <textarea name="description" class="form-control" rows="4" placeholder="Short description for product listing"></textarea>
+                                <textarea name="description" class="form-control" rows="4"
+                                    placeholder="Short description for product listing"></textarea>
                             </div>
                             <div class="mb-4">
                                 <label class="form-label">Product Long Description</label>
-                                <textarea name="longDescription" class="form-control" rows="4"
-                                    placeholder="Detailed description for product page"></textarea>
+                                <div id="editor" style="height: 300px;"></div>
+                                <textarea id="longDescription" name="longDescription" style="display:none;"></textarea>
                             </div>
                             <div class="row">
                                 <div class="col-lg-6 mb-4">
                                     <label class="form-label">Product Price</label>
-                                    <input type="number" name="price" class="form-control" id="productPrice"
-                                        step="0.01" min="0" required>
+                                    <input type="number" name="price" class="form-control" id="productPrice" step="0.01"
+                                        min="0" required>
                                 </div>
 
                                 <div class="col-lg-6 mb-4">
@@ -86,8 +87,7 @@
                                 </div>
                                 <div class="col-lg-6 mb-4">
                                     <label class="form-label">Product Shape</label>
-                                    <input type="text" name="shape" class="form-control"
-                                        placeholder="e.g., Round, Square">
+                                    <input type="text" name="shape" class="form-control" placeholder="e.g., Round, Square">
                                 </div>
                                 <div class="col-lg-6 mb-4">
                                     <label class="form-label">Product Rim</label>
@@ -96,8 +96,7 @@
                                 </div>
                                 <div class="col-lg-6 mb-4">
                                     <label class="form-label">Product Color</label>
-                                    <input type="text" name="color" class="form-control"
-                                        placeholder="Primary color">
+                                    <input type="text" name="color" class="form-control" placeholder="Primary color">
                                 </div>
 
                                 <!-- Color variations -->
@@ -212,8 +211,8 @@
                         <div class="card-body">
                             <div class="mb-3">
                                 <label class="form-label">Stock Quantity</label>
-                                <input type="number" name="stock" class="form-control"
-                                    placeholder="Available quantity" min="0">
+                                <input type="number" name="stock" class="form-control" placeholder="Available quantity"
+                                    min="0">
                             </div>
                         </div>
                     </div>
@@ -236,7 +235,7 @@
 
     <script>
         // Auto-generate slug from product name
-        document.getElementById('productName').addEventListener('input', function() {
+        document.getElementById('productName').addEventListener('input', function () {
             const nameInput = this;
             const slugInput = document.getElementById('productSlug');
 
@@ -257,13 +256,13 @@
         }
 
         // Preview Main Image
-        document.getElementById("mainImage").addEventListener("change", function(event) {
+        document.getElementById("mainImage").addEventListener("change", function (event) {
             const input = event.target;
             const preview = document.getElementById("mainImagePreview");
 
             if (input.files && input.files[0]) {
                 const reader = new FileReader();
-                reader.onload = function(e) {
+                reader.onload = function (e) {
                     preview.src = e.target.result;
                     preview.style.display = "block";
                 };
@@ -272,13 +271,13 @@
         });
 
         // Preview Virtual Try-On Image
-        document.getElementById("virtualTryOnImage").addEventListener("change", function(event) {
+        document.getElementById("virtualTryOnImage").addEventListener("change", function (event) {
             const input = event.target;
             const preview = document.getElementById("virtualTryOnPreview");
 
             if (input.files && input.files[0]) {
                 const reader = new FileReader();
-                reader.onload = function(e) {
+                reader.onload = function (e) {
                     preview.src = e.target.result;
                     preview.style.display = "block";
                 };
@@ -305,7 +304,7 @@
     </script>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             const colorInputsContainer = document.getElementById('colorInputs');
             const addColorButton = document.getElementById('addColor');
 
@@ -328,44 +327,44 @@
                 const colorField = document.createElement('div');
                 colorField.className = 'color-field-group mb-3 p-3 border rounded';
                 colorField.innerHTML = `
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label class="form-label">Color Name</label>
-                                <select name="color_name[]" class="form-select color-select" data-id="${colorFieldId}">
-                                    <option value="">Select a color or type custom</option>
-                                    ${colorOptions.map(color => `<option value="${color}">${color}</option>`).join('')}
-                                    <option value="custom">Custom Color...</option>
-                                </select>
-                                <input type="text" name="custom_color_name[]"
-                                       class="form-control mt-2 custom-color-input"
-                                       placeholder="Enter custom color"
-                                       id="custom-color-${colorFieldId}"
-                                       style="display: none;">
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label class="form-label">Color Image (max 2MB)</label>
-                                <input type="file" name="color_image[]" class="form-control" required>
-                            </div>
-                        </div>
-                    </div>
-                    <button type="button" class="btn btn-danger btn-sm remove-color mt-2">
-                        <i class="fas fa-trash me-1"></i> Remove
-                    </button>
-                `;
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label class="form-label">Color Name</label>
+                                                        <select name="color_name[]" class="form-select color-select" data-id="${colorFieldId}">
+                                                            <option value="">Select a color or type custom</option>
+                                                            ${colorOptions.map(color => `<option value="${color}">${color}</option>`).join('')}
+                                                            <option value="custom">Custom Color...</option>
+                                                        </select>
+                                                        <input type="text" name="custom_color_name[]"
+                                                               class="form-control mt-2 custom-color-input"
+                                                               placeholder="Enter custom color"
+                                                               id="custom-color-${colorFieldId}"
+                                                               style="display: none;">
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label class="form-label">Color Image (max 2MB)</label>
+                                                        <input type="file" name="color_image[]" class="form-control" required>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <button type="button" class="btn btn-danger btn-sm remove-color mt-2">
+                                                <i class="fas fa-trash me-1"></i> Remove
+                                            </button>
+                                        `;
 
                 colorInputsContainer.appendChild(colorField);
 
                 // Add event listener for remove button
-                colorField.querySelector('.remove-color').addEventListener('click', function() {
+                colorField.querySelector('.remove-color').addEventListener('click', function () {
                     colorInputsContainer.removeChild(colorField);
                 });
 
                 // Add event listener for color select change
                 const selectElement = colorField.querySelector('.color-select');
-                selectElement.addEventListener('change', function() {
+                selectElement.addEventListener('change', function () {
                     const customInput = colorField.querySelector('.custom-color-input');
                     if (this.value === 'custom') {
                         customInput.style.display = 'block';
@@ -382,7 +381,7 @@
 
 
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             // Cache DOM elements
             const checkboxes = document.querySelectorAll('.category-checkbox');
             const prescriptionField = document.querySelector('.prescription-field');
@@ -394,7 +393,7 @@
 
             // Add validation to the input
             if (prescriptionInput) {
-                prescriptionInput.addEventListener('input', function() {
+                prescriptionInput.addEventListener('input', function () {
                     // Ensure value is between 1-19
                     let value = parseInt(this.value);
                     if (isNaN(value)) {
@@ -431,4 +430,32 @@
             handleCategoryChange();
         });
     </script>
+
+
+    <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+        <script>
+            // Initialize Quill with formatting options
+            var quill = new Quill('#editor', {
+                theme: 'snow',
+                modules: {
+                    toolbar: [
+                        [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
+                        ['bold', 'italic', 'underline', 'strike'],
+                        [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+                        ['link', 'image'],
+                        ['clean']
+                    ]
+                }
+            });
+
+            // When editor content changes, update textarea
+            quill.on('text-change', function() {
+                document.getElementById('longDescription').value = quill.root.innerHTML;
+            });
+
+            // Initialize with existing content
+            quill.clipboard.dangerouslyPasteHTML(
+                document.getElementById('longDescription').value
+            );
+        </script>
 @endsection

@@ -1,7 +1,7 @@
 @extends('frontend.layouts.prescriptionApp')
 
 @section('content')
-    <div class="containerTwo">
+    <div class="container">
         <div class="eyeframe-section">
             <div class="eyeframe-details">
                 <img id="eyeframeImage" class="eyeframe-image" src="{{ asset('uploads/products/' . $product->main_image) }}"
