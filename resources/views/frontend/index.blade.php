@@ -473,7 +473,10 @@
                                     <h3 class="easysight-card-title-text text-center">Men</h3>
                                 </div>
                                 <div>
-                                    <a href="{{route('frontend.shop')}}" class="easysight-shop-btn">Shop Now</a>
+                                    <a href="{{ route('frontend.shop', ['categories' => ['menss-eyeglasses', 'mens-sunglasses']]) }}"
+                                        class="easysight-shop-btn">
+                                        Shop Now
+                                    </a>
                                 </div>
                             </div>
                         </div>
@@ -519,7 +522,10 @@
                                     <!-- <p class="easysight-card-subtitle">The Premium Feel</p> -->
                                 </div>
                                 <div>
-                                    <a href="{{route('frontend.shop')}}" class="easysight-shop-btn">Shop Now</a>
+                                      <a href="{{ route('frontend.shop', ['categories' => ['womens-eyeglasses', 'womens-sunglasses']]) }}"
+                                        class="easysight-shop-btn">
+                                        Shop Now
+                                    </a>
                                 </div>
                             </div>
                         </div>
@@ -565,7 +571,10 @@
                                     <!-- <p class="easysight-card-subtitle">The Premium Feel</p> -->
                                 </div>
                                 <div>
-                                    <a href="{{route('frontend.shop')}}" class="easysight-shop-btn">Shop Now</a>
+                                      <a href="{{ route('frontend.shop', ['categories' => ['kids-eyeglasses', 'kids-sunglasses']]) }}"
+                                        class="easysight-shop-btn">
+                                        Shop Now
+                                    </a>
                                 </div>
                             </div>
                         </div>
@@ -612,7 +621,7 @@
                                     </h3>
                                 </div>
                                 <div>
-                                    <a href="{{route('frontend.shop')}}" class="easysight-shop-btn">Shop Now</a>
+                                      <a href="{{ route('frontend.shop', ['category' => 'contact-lenses']) }}" class="easysight-shop-btn">Shop Now</a>
                                 </div>
                             </div>
                         </div>
