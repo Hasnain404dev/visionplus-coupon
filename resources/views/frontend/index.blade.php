@@ -617,7 +617,7 @@
                             <div class="easysight-card-content">
                                 <div>
                                     <h3 class="easysight-card-title-text text-center">
-                                        Blue Block
+                                         Lenses
                                     </h3>
                                 </div>
                                 <div>
