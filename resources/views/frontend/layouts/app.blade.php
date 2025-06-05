@@ -867,7 +867,7 @@
     <!-- End language button  -->
 
     <!-- Animated curser -->
-    <script>
+    {{-- <script>
         const cursor = document.createElement("div");
         cursor.classList.add("custom-cursor");
         document.body.appendChild(cursor);
@@ -904,7 +904,7 @@
         }
 
         animateDots();
-    </script>
+    </script> --}}
 
     <!--Start of Tawk.to Script-->
     <script type="text/javascript">
@@ -924,32 +924,54 @@
 
     <!--Live sales notification  start-->
     <script>
-        const messages = [
-            "👓 Abdullah from Lahore purchased Eyeglasses – 5 min ago",
-            "🛍 Sara from Karachi just bought Screen Glasses  – few minutes ago!",
-            "👓 Ali from Lahore purchased Eyeglasses  – few minutes ago!",
-            "📦 Aysha from Islamabad ordered Contact Lenses 🔥 Just now!",
-            "🛒 Hamza from Multan just placed an order 🔥 Just now!",
-            "💼 Ahsan from Faisalabad bought Sunglasses ",
-            "👓 Saqib Ali from Lahore purchased Club Master 🔥Stylish pick!",
-        ];
+const messages = [
+  "👓 Zoya from Karachi got Eyeglasses",
+  "🛍 Sara from Karachi bought Screen Glasses",
+  "👓 Ali from Lahore got Eyeglasses",
+  "📦 Aysha from Islamabad ordered Lenses 🔥",
+  "🛒 Hamza from Multan placed an order 🔥",
+  "💼 Ahsan from Faisalabad got Sunglasses",
+  "👓 Saqib from Lahore picked Club Master 🔥",
+  "👓 Farah from Lahore got New Frames",
+  "🛍 Bilal from Islamabad bought Glasses",
+  "📦 Umar from Multan got Lenses 🔥",
+  "🛒 Sana from Faisalabad checked out",
+  "💼 Rehan from Peshawar got Shades",
+  "👓 Hira from Rawalpindi chose Cat Eye",
+  "🛍 Daniyal from Gujranwala got Screen Glasses",
+  "📦 Anum from Sialkot got Daily Lenses",
+  "🛒 Taimoor from Hyderabad bought Eyewear",
+  "👓 Laiba from Lahore got Bold Frames 🔥",
+  "💼 Faizan from Quetta picked Polarized",
+  "🛍 Iqra from Bahawalpur got Anti-Glare",
+  "📦 Yasir from Sargodha got Lenses – 1d ago",
+  "👓 Areeba from Lahore got Eyeglasses – 1d ago",
+  "🛍 Fahad from Karachi bought Glasses – 2d ago",
+  "💼 Muneeb from Islamabad got Shades – 1d ago",
+  "📦 Mehwish from Multan got Lenses – 2d ago",
+  "🛒 Imran from Faisalabad ordered – 1d ago"
+];
 
-        function showSalePopup() {
-            const popup = document.getElementById("sales-notification");
-            const text = document.getElementById("sales-text");
+function showSalePopup() {
+  const popup = document.getElementById("sales-notification");
+  const text = document.getElementById("sales-text");
 
-            const randomMsg = messages[Math.floor(Math.random() * messages.length)];
-            text.textContent = randomMsg;
+  const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+  text.textContent = randomMsg;
 
-            popup.style.display = "block";
+  popup.style.display = "block";
 
-            setTimeout(() => {
-                popup.style.display = "none";
-            }, 5000);
-        }
+  setTimeout(() => {
+    popup.style.display = "none";
+  }, 5000);
+}
 
-        // Show popup every 15–25 seconds randomly
-        setInterval(showSalePopup, Math.floor(Math.random() * 10000) + 5000);
+// Show the first popup after 10 seconds
+setTimeout(() => {
+  showSalePopup();
+  // Then keep showing every 10 seconds
+  setInterval(showSalePopup, 12000);
+}, 12000);
     </script>
     <!--Live sales notification  End-->
 

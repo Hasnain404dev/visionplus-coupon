@@ -58,8 +58,8 @@
                 @foreach ($sliders as $slider)
                     <div class="single-hero-slider single-animation-wrap">
                         <div class="container">
-                            <div class="row align-items-center slider-animated-1">
-                                <div class="col-lg-4 col-md-5 col-sm-12">
+                            <div class="row  align-items-center slider-animated-1">
+                                <div class="col-lg-5 col-md-5 col-12">
                                     <div class="hero-slider-content-2">
                                         @if ($slider->heading)
                                             <h4 class="animated">{{ $slider->heading }}</h4>
@@ -77,7 +77,7 @@
                                         @endif
                                     </div>
                                 </div>
-                                <div class="col-lg-8 col-md-7 col-sm-12">
+                                <div class="col-lg-7 col-md-7 col-12">
                                     <div class="single-slider-img single-slider-img-1">
                                         <img class="animated slider-1-1" src="{{ asset($slider->image) }}"
                                             alt="{{ $slider->heading }}" />
