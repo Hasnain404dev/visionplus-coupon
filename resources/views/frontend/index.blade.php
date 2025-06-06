@@ -42,7 +42,7 @@
 
             <script>
                 // Show the modal when page loads if it exists
-                document.addEventListener('DOMContentLoaded', function () {
+                document.addEventListener('DOMContentLoaded', function() {
                     if (document.getElementById('onloadModal')) {
                         var modal = new bootstrap.Modal(document.getElementById('onloadModal'));
                         modal.show();
@@ -71,7 +71,8 @@
                                             {{ $slider->paragraph }}
                                         </p>
                                         @if ($slider->button_name && $slider->button_link)
-                                            <a class="animated btn btn-brush btn-brush-3" href="{{ $slider->button_link }}">
+                                            <a class="animated btn btn-brush btn-brush-3"
+                                                href="{{ $slider->button_link }}">
                                                 {{ $slider->button_name }}
                                             </a>
                                         @endif
@@ -179,8 +180,9 @@
                                             </div>
                                             <div class="product-action-1">
                                                 <a aria-label="Quick view" class="action-btn hover-up quick-view-btn"
-                                                    href="{{ route('frontend.quick-view', $product) }}" data-bs-toggle="modal"
-                                                    data-bs-target="#quickViewModal" data-product-id="{{ $product->id }}">
+                                                    href="{{ route('frontend.quick-view', $product) }}"
+                                                    data-bs-toggle="modal" data-bs-target="#quickViewModal"
+                                                    data-product-id="{{ $product->id }}">
                                                     <i class="fi-rs-eye"></i>
                                                 </a>
                                                 <a aria-label="Add To Wishlist" class="action-btn hover-up"
@@ -189,8 +191,8 @@
                                                     <i class="fi-rs-heart"></i>
                                                 </a>
                                                 <form id="add-to-wishlist-{{ $product->id }}"
-                                                    action="{{ route('frontend.addToWishList', $product) }}" method="POST"
-                                                    style="display: none;">
+                                                    action="{{ route('frontend.addToWishList', $product) }}"
+                                                    method="POST" style="display: none;">
                                                     @csrf
                                                 </form>
                                             </div>
@@ -266,8 +268,9 @@
                                             </div>
                                             <div class="product-action-1">
                                                 <a aria-label="Quick view" class="action-btn hover-up quick-view-btn"
-                                                    href="{{ route('frontend.quick-view', $product) }}" data-bs-toggle="modal"
-                                                    data-bs-target="#quickViewModal" data-product-id="{{ $product->id }}">
+                                                    href="{{ route('frontend.quick-view', $product) }}"
+                                                    data-bs-toggle="modal" data-bs-target="#quickViewModal"
+                                                    data-product-id="{{ $product->id }}">
                                                     <i class="fi-rs-eye"></i>
                                                 </a>
                                                 <a aria-label="Add To Wishlist" class="action-btn hover-up"
@@ -276,8 +279,8 @@
                                                     <i class="fi-rs-heart"></i>
                                                 </a>
                                                 <form id="add-to-wishlist-{{ $product->id }}"
-                                                    action="{{ route('frontend.addToWishList', $product) }}" method="POST"
-                                                    style="display: none;">
+                                                    action="{{ route('frontend.addToWishList', $product) }}"
+                                                    method="POST" style="display: none;">
                                                     @csrf
                                                 </form>
                                             </div>
@@ -354,8 +357,9 @@
                                             </div>
                                             <div class="product-action-1">
                                                 <a aria-label="Quick view" class="action-btn hover-up quick-view-btn"
-                                                    href="{{ route('frontend.quick-view', $product) }}" data-bs-toggle="modal"
-                                                    data-bs-target="#quickViewModal" data-product-id="{{ $product->id }}">
+                                                    href="{{ route('frontend.quick-view', $product) }}"
+                                                    data-bs-toggle="modal" data-bs-target="#quickViewModal"
+                                                    data-product-id="{{ $product->id }}">
                                                     <i class="fi-rs-eye"></i>
                                                 </a>
                                                 <a aria-label="Add To Wishlist" class="action-btn hover-up"
@@ -364,8 +368,8 @@
                                                     <i class="fi-rs-heart"></i>
                                                 </a>
                                                 <form id="add-to-wishlist-{{ $product->id }}"
-                                                    action="{{ route('frontend.addToWishList', $product) }}" method="POST"
-                                                    style="display: none;">
+                                                    action="{{ route('frontend.addToWishList', $product) }}"
+                                                    method="POST" style="display: none;">
                                                     @csrf
                                                 </form>
                                             </div>
@@ -460,12 +464,12 @@
                                     <path
                                         d="M50 100C50 100 70 80 100 80C130 80 150 100 150 100C150 100 130 120 100 120C70 120 50 100 50 100Z"
                                         fill="currentColor" opacity="0.3" />
-                                    <circle cx="75" cy="100" r="20" fill="none" stroke="currentColor" stroke-width="2"
-                                        opacity="0.7" />
-                                    <circle cx="125" cy="100" r="20" fill="none" stroke="currentColor" stroke-width="2"
-                                        opacity="0.7" />
-                                    <line x1="95" y1="100" x2="105" y2="100" stroke="currentColor" stroke-width="3"
-                                        opacity="0.5" />
+                                    <circle cx="75" cy="100" r="20" fill="none" stroke="currentColor"
+                                        stroke-width="2" opacity="0.7" />
+                                    <circle cx="125" cy="100" r="20" fill="none" stroke="currentColor"
+                                        stroke-width="2" opacity="0.7" />
+                                    <line x1="95" y1="100" x2="105" y2="100"
+                                        stroke="currentColor" stroke-width="3" opacity="0.5" />
                                 </svg>
                             </div>
                             <div class="easysight-card-content">
@@ -508,12 +512,12 @@
                                     <path
                                         d="M50 100C50 100 70 80 100 80C130 80 150 100 150 100C150 100 130 120 100 120C70 120 50 100 50 100Z"
                                         fill="currentColor" opacity="0.3" />
-                                    <circle cx="75" cy="100" r="20" fill="none" stroke="currentColor" stroke-width="2"
-                                        opacity="0.7" />
-                                    <circle cx="125" cy="100" r="20" fill="none" stroke="currentColor" stroke-width="2"
-                                        opacity="0.7" />
-                                    <line x1="95" y1="100" x2="105" y2="100" stroke="currentColor" stroke-width="3"
-                                        opacity="0.5" />
+                                    <circle cx="75" cy="100" r="20" fill="none" stroke="currentColor"
+                                        stroke-width="2" opacity="0.7" />
+                                    <circle cx="125" cy="100" r="20" fill="none" stroke="currentColor"
+                                        stroke-width="2" opacity="0.7" />
+                                    <line x1="95" y1="100" x2="105" y2="100"
+                                        stroke="currentColor" stroke-width="3" opacity="0.5" />
                                 </svg>
                             </div>
                             <div class="easysight-card-content">
@@ -522,7 +526,7 @@
                                     <!-- <p class="easysight-card-subtitle">The Premium Feel</p> -->
                                 </div>
                                 <div>
-                                      <a href="{{ route('frontend.shop', ['categories' => ['womens-eyeglasses', 'womens-sunglasses']]) }}"
+                                    <a href="{{ route('frontend.shop', ['categories' => ['womens-eyeglasses', 'womens-sunglasses']]) }}"
                                         class="easysight-shop-btn">
                                         Shop Now
                                     </a>
@@ -557,12 +561,12 @@
                                     <path
                                         d="M50 100C50 100 70 80 100 80C130 80 150 100 150 100C150 100 130 120 100 120C70 120 50 100 50 100Z"
                                         fill="currentColor" opacity="0.3" />
-                                    <circle cx="75" cy="100" r="20" fill="none" stroke="currentColor" stroke-width="2"
-                                        opacity="0.7" />
-                                    <circle cx="125" cy="100" r="20" fill="none" stroke="currentColor" stroke-width="2"
-                                        opacity="0.7" />
-                                    <line x1="95" y1="100" x2="105" y2="100" stroke="currentColor" stroke-width="3"
-                                        opacity="0.5" />
+                                    <circle cx="75" cy="100" r="20" fill="none" stroke="currentColor"
+                                        stroke-width="2" opacity="0.7" />
+                                    <circle cx="125" cy="100" r="20" fill="none" stroke="currentColor"
+                                        stroke-width="2" opacity="0.7" />
+                                    <line x1="95" y1="100" x2="105" y2="100"
+                                        stroke="currentColor" stroke-width="3" opacity="0.5" />
                                 </svg>
                             </div>
                             <div class="easysight-card-content">
@@ -571,7 +575,7 @@
                                     <!-- <p class="easysight-card-subtitle">The Premium Feel</p> -->
                                 </div>
                                 <div>
-                                      <a href="{{ route('frontend.shop', ['categories' => ['kids-eyeglasses', 'kids-sunglasses']]) }}"
+                                    <a href="{{ route('frontend.shop', ['categories' => ['kids-eyeglasses', 'kids-sunglasses']]) }}"
                                         class="easysight-shop-btn">
                                         Shop Now
                                     </a>
@@ -606,22 +610,23 @@
                                     <path
                                         d="M50 100C50 100 70 80 100 80C130 80 150 100 150 100C150 100 130 120 100 120C70 120 50 100 50 100Z"
                                         fill="currentColor" opacity="0.3" />
-                                    <circle cx="75" cy="100" r="20" fill="none" stroke="currentColor" stroke-width="2"
-                                        opacity="0.7" />
-                                    <circle cx="125" cy="100" r="20" fill="none" stroke="currentColor" stroke-width="2"
-                                        opacity="0.7" />
-                                    <line x1="95" y1="100" x2="105" y2="100" stroke="currentColor" stroke-width="3"
-                                        opacity="0.5" />
+                                    <circle cx="75" cy="100" r="20" fill="none" stroke="currentColor"
+                                        stroke-width="2" opacity="0.7" />
+                                    <circle cx="125" cy="100" r="20" fill="none" stroke="currentColor"
+                                        stroke-width="2" opacity="0.7" />
+                                    <line x1="95" y1="100" x2="105" y2="100"
+                                        stroke="currentColor" stroke-width="3" opacity="0.5" />
                                 </svg>
                             </div>
                             <div class="easysight-card-content">
                                 <div>
                                     <h3 class="easysight-card-title-text text-center">
-                                         Lenses
+                                        Lenses
                                     </h3>
                                 </div>
                                 <div>
-                                      <a href="{{ route('frontend.shop', ['category' => 'contact-lenses']) }}" class="easysight-shop-btn">Shop Now</a>
+                                    <a href="{{ route('frontend.shop', ['category' => 'contact-lenses']) }}"
+                                        class="easysight-shop-btn">Shop Now</a>
                                 </div>
                             </div>
                         </div>
@@ -641,7 +646,8 @@
                             <div class="card-1">
                                 <figure class="img-hover-scale overflow-hidden">
                                     <a href="{{ route('frontend.productDetail', $product) }}"><img
-                                            src="{{ asset('uploads/products/' . $product->main_image) }}" alt="" /></a>
+                                            src="{{ asset('uploads/products/' . $product->main_image) }}"
+                                            alt="" /></a>
                                 </figure>
                                 <h5><a href="{{ route('frontend.productDetail', $product) }}">{{ $product->name }}</a>
                                 </h5>
@@ -675,7 +681,8 @@
                                                     src="{{ asset('uploads/products/colors/' . $product->colors[0]->image) }}"
                                                     alt="{{ $product->name }}" />
                                             @else
-                                                <img class="hover-img" src="{{ asset('uploads/products/' . $product->main_image) }}"
+                                                <img class="hover-img"
+                                                    src="{{ asset('uploads/products/' . $product->main_image) }}"
                                                     alt="{{ $product->name }}" />
                                             @endif
                                         </a>
@@ -686,7 +693,8 @@
                                             data-bs-target="#quickViewModal" data-product-id="{{ $product->id }}">
                                             <i class="fi-rs-eye"></i>
                                         </a>
-                                        <a aria-label="Add To Wishlist" class="action-btn hover-up" href="javascript:void(0);"
+                                        <a aria-label="Add To Wishlist" class="action-btn hover-up"
+                                            href="javascript:void(0);"
                                             onclick="event.preventDefault(); document.getElementById('add-to-wishlist-{{ $product->id }}').submit();">
                                             <i class="fi-rs-heart"></i>
                                         </a>
@@ -702,7 +710,8 @@
                                 </div>
                                 <div class="product-content-wrap">
                                     <h2>
-                                        <a href="{{ route('frontend.productDetail', $product) }}">{{ $product->name }}</a>
+                                        <a
+                                            href="{{ route('frontend.productDetail', $product) }}">{{ $product->name }}</a>
                                     </h2>
                                     {{-- <div class="rating-result" title="90%">
                                         <span> </span>
@@ -733,7 +742,7 @@
                             <div class="deal-bottom  text-center">
                                 <h1 class="sunglass-heading">Men Sunglasses</h1>
                                 <!-- <div class="deals-countdown" data-countdown="2025/03/25 00:00:00"></div> -->
-                                <a href="{{route('frontend.shop')}}" class="sunglass-btn">Shop Now</a>
+                                <a href="{{ route('frontend.shop') }}" class="sunglass-btn">Shop Now</a>
                             </div>
                         </div>
                     </div>
@@ -743,7 +752,7 @@
                             <div class="deal-bottom  text-center">
                                 <h1 class="sunglass-heading">Women Sunglasses</h1>
                                 <!-- <div class="deals-countdown" data-countdown="2025/03/25 00:00:00"></div> -->
-                                <a href="{{route('frontend.shop')}}" class="sunglass-btn">Shop Now</a>
+                                <a href="{{ route('frontend.shop') }}" class="sunglass-btn">Shop Now</a>
                             </div>
                         </div>
                     </div>
@@ -761,16 +770,16 @@
                     </div>
                     <div class="carausel-6-columns text-center" id="carausel-6-columns-3">
                         <div class="brand-logo">
-                            <img class="img-grey-hover-brand img-grey-hover" src="frontend/assets/imgs/banner/ziesslogo.jpg"
-                                alt="" />
+                            <img class="img-grey-hover-brand img-grey-hover"
+                                src="frontend/assets/imgs/banner/ziesslogo.jpg" alt="" />
                         </div>
                         <div class="brand-logo">
-                            <img class="img-grey-hover-brand img-grey-hover" src="frontend/assets/imgs/banner/privologo.png"
-                                alt="" />
+                            <img class="img-grey-hover-brand img-grey-hover"
+                                src="frontend/assets/imgs/banner/privologo.png" alt="" />
                         </div>
                         <div class="brand-logo">
-                            <img class="img-grey-hover-brand img-grey-hover" src="frontend/assets/imgs/banner/freshlook.png"
-                                alt="" />
+                            <img class="img-grey-hover-brand img-grey-hover"
+                                src="frontend/assets/imgs/banner/freshlook.png" alt="" />
                         </div>
                         <div class="brand-logo">
                             <img class="img-grey-hover-brand img-grey-hover"
@@ -785,8 +794,8 @@
                                 src="frontend/assets/imgs/banner/optianologo.jpg" alt="" />
                         </div>
                         <div class="brand-logo">
-                            <img class="img-grey-hover-brand img-grey-hover" src="frontend/assets/imgs/banner/hi-qlogo.png"
-                                alt="" />
+                            <img class="img-grey-hover-brand img-grey-hover"
+                                src="frontend/assets/imgs/banner/hi-qlogo.png" alt="" />
                         </div>
                     </div>
                 </div>
@@ -838,8 +847,9 @@
                                             </div>
                                             <div class="product-action-1">
                                                 <a aria-label="Quick view" class="action-btn hover-up quick-view-btn"
-                                                    href="{{ route('frontend.quick-view', $product) }}" data-bs-toggle="modal"
-                                                    data-bs-target="#quickViewModal" data-product-id="{{ $product->id }}">
+                                                    href="{{ route('frontend.quick-view', $product) }}"
+                                                    data-bs-toggle="modal" data-bs-target="#quickViewModal"
+                                                    data-product-id="{{ $product->id }}">
                                                     <i class="fi-rs-eye"></i>
                                                 </a>
                                                 <a aria-label="Add To Wishlist" class="action-btn hover-up"
@@ -848,8 +858,8 @@
                                                     <i class="fi-rs-heart"></i>
                                                 </a>
                                                 <form id="add-to-wishlist-{{ $product->id }}"
-                                                    action="{{ route('frontend.addToWishList', $product) }}" method="POST"
-                                                    style="display: none;">
+                                                    action="{{ route('frontend.addToWishList', $product) }}"
+                                                    method="POST" style="display: none;">
                                                     @csrf
                                                 </form>
                                             </div>
@@ -878,7 +888,9 @@
                                                     href="{{ route('frontend.productDetail', $product) }}">{{ $product->name }}</a>
                                             </h2>
 
-                                            <span>{{ $product->discount }} % off</span>
+                                            @if ($product->discount)
+                                                <span>{{ $product->discount }}% off</span>
+                                            @endif
 
                                             <div class="product-price">
                                                 <div class="product-price">
@@ -920,25 +932,25 @@
                 <!-- Card 1 -->
                 <div class="prod-card fader-effect delay-1">
                     <img src="frontend/assets/imgs/cards/new-card-img-2.jpg"
-                        alt="Limited edition men's designer sunglasses by VisionPlus – stylish UV protection" loading="lazy"
-                        class="prod-img prod-img-2">
+                        alt="Limited edition men's designer sunglasses by VisionPlus – stylish UV protection"
+                        loading="lazy" class="prod-img prod-img-2">
                     <div class="prod-overlay"></div>
                     <div class="prod-shine"></div>
                     <!-- <div class="prod-badge">Trending</div> -->
                     <div class="prod-btn-wrap">
-                        <a href="{{route('frontend.shop')}}" class="prod-btn">Shop Now</a>
+                        <a href="{{ route('frontend.shop') }}" class="prod-btn">Shop Now</a>
                     </div>
                 </div>
                 <!-- Card 2 -->
                 <div class="prod-card fader-effect delay-2">
                     <img src="frontend/assets/imgs/cards/new-card-img.png"
-                        alt="Limited edition women's prescription eyeglasses – elegant frames by VisionPlus" loading="lazy"
-                        class="prod-img prod-img-2">
+                        alt="Limited edition women's prescription eyeglasses – elegant frames by VisionPlus"
+                        loading="lazy" class="prod-img prod-img-2">
                     <div class="prod-overlay"></div>
                     <div class="prod-shine"></div>
                     <!-- <div class="prod-badge">New Arrival</div> -->
                     <div class="prod-btn-wrap">
-                        <a href="{{route('frontend.shop')}}" class="prod-btn">Shop Now</a>
+                        <a href="{{ route('frontend.shop') }}" class="prod-btn">Shop Now</a>
                     </div>
                 </div>
 
@@ -951,7 +963,7 @@
                     <div class="prod-shine"></div>
                     <!-- <div class="prod-badge">Premium</div> -->
                     <div class="prod-btn-wrap">
-                        <a href="{{route('frontend.shop')}}" class="prod-btn">Shop Now</a>
+                        <a href="{{ route('frontend.shop') }}" class="prod-btn">Shop Now</a>
                     </div>
                 </div>
                 <!-- Card 4 -->
@@ -963,7 +975,7 @@
                     <div class="prod-shine"></div>
                     <!-- <div class="prod-badge">Best Seller</div> -->
                     <div class="prod-btn-wrap">
-                        <a href="{{route('frontend.shop')}}" class="prod-btn">Shop Now</a>
+                        <a href="{{ route('frontend.shop') }}" class="prod-btn">Shop Now</a>
                     </div>
                 </div>
             </div>
