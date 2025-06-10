@@ -321,12 +321,17 @@ const audioMessages = {
 };
 
 // Toggle ADD fields based on lens type
+// function toggleAddFields() {
+//     const isBifocalOrProgressive = ["bifocal", "progressive"].includes(
+//         formData.lensType
+//     );
+//     document.querySelectorAll(".add-field").forEach((field) => {
+//         field.classList.toggle("hidden", !isBifocalOrProgressive);
+//     });
+// }
 function toggleAddFields() {
-    const isBifocalOrProgressive = ["bifocal", "progressive"].includes(
-        formData.lensType
-    );
-    document.querySelectorAll(".add-field").forEach((field) => {
-        field.classList.toggle("hidden", !isBifocalOrProgressive);
+    document.querySelectorAll('.add-field').forEach(field => {
+        field.classList.remove('hidden');
     });
 }
 
@@ -406,8 +411,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 const eye = this.name.startsWith("od_")
                     ? "od"
                     : this.name.startsWith("os_")
-                    ? "os"
-                    : null;
+                        ? "os"
+                        : null;
                 if (eye) {
                     formData.prescription[eye][field] = this.value
                         ? parseFloat(this.value)
@@ -429,35 +434,77 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
     // Existing event listeners unchanged
-    document
-        .getElementById("imageUpload")
-        .addEventListener("change", function (e) {
-            const file = e.target.files[0];
-            if (file) {
-                if (file.size > 5 * 1024 * 1024) {
-                    showUploadError("File size exceeds 5MB limit");
-                    return;
-                }
-                const reader = new FileReader();
-                reader.onload = function (event) {
-                    const preview = document.getElementById("imagePreview");
-                    preview.src = event.target.result;
-                    preview.style.display = "block";
-                    formData.image = event.target.result;
-                    document.getElementById("uploadError").style.display =
-                        "none";
-                    document.getElementById("uploadSuccess").style.display =
-                        "block";
-                };
-                reader.readAsDataURL(file);
-            }
-        });
+    // document
+    //     .getElementById("imageUpload")
+    //     .addEventListener("change", function (e) {
+    //         const file = e.target.files[0];
+    //         if (file) {
+    //             if (file.size > 5 * 1024 * 1024) {
+    //                 showUploadError("File size exceeds 5MB limit");
+    //                 return;
+    //             }
+    //             const reader = new FileReader();
+    //             reader.onload = function (event) {
+    //                 const preview = document.getElementById("imagePreview");
+    //                 preview.src = event.target.result;
+    //                 preview.style.display = "block";
+    //                 formData.image = event.target.result;
+    //                 document.getElementById("uploadError").style.display =
+    //                     "none";
+    //                 document.getElementById("uploadSuccess").style.display =
+    //                     "block";
+    //             };
+    //             reader.readAsDataURL(file);
+    //         }
+    //     });
+    document.getElementById('imageUpload').addEventListener('change', function (e) {
+        const file = e.target.files[0];
+        const allowedTypes = ['image/jpeg', 'image/png', 'image/jpg'];
+        const allowedExtensions = ['jpg', 'jpeg', 'png'];
 
-    document
-        .getElementById("uploadArea")
-        .addEventListener("click", function () {
-            document.getElementById("imageUpload").click();
-        });
+        if (!file) {
+            showUploadError('No file selected. Please upload an image.');
+            this.value = '';
+            return;
+        }
+
+        const fileExtension = file.name.split('.').pop().toLowerCase();
+        if (!allowedTypes.includes(file.type) && !allowedExtensions.includes(fileExtension)) {
+            showUploadError('Invalid file format. Only JPG, JPEG, or PNG images are allowed.');
+            this.value = ''; // Reset input
+            return;
+        }
+
+        if (file.size > 5 * 1024 * 1024) {
+            showUploadError('File size exceeds 5MB limit');
+            this.value = '';
+            return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function (event) {
+            const preview = document.getElementById('imagePreview');
+            preview.src = event.target.result;
+            preview.style.display = 'block';
+            formData.image = event.target.result;
+            document.getElementById('uploadError').style.display = 'none';
+            document.getElementById('uploadSuccess').style.display = 'block';
+
+        };
+        reader.readAsDataURL(file);
+
+    });
+
+    // document
+    //     .getElementById("uploadArea")
+    //     .addEventListener("click", function () {
+    //         document.getElementById("imageUpload").click();
+    //     });
+    document.getElementById('uploadArea').addEventListener('click', function () {
+        const fileInput = document.getElementById('imageUpload');
+        fileInput.value = ''; // Reset before opening dialog
+        fileInput.click();
+    });
 
     document.querySelectorAll(".cardT[data-lensType]").forEach((cardT) => {
         cardT.addEventListener("click", toggleAddFields);
@@ -596,9 +643,8 @@ async function displayEyeframeDetails() {
         frameData.imageUrl || "https://via.placeholder.com/300";
     document.getElementById("eyeframeName").textContent =
         frameData.name || "Unknown Frame";
-    document.getElementById("eyeframePrice").textContent = `Rs ${
-        frameData.price?.toLocaleString() || 0
-    }`;
+    document.getElementById("eyeframePrice").textContent = `Rs ${frameData.price?.toLocaleString() || 0
+        }`;
 
     // Store the frame ID in the hidden element
     if (document.getElementById("eyeframeId")) {
@@ -759,9 +805,8 @@ function updateProgressBar() {
 
     if (formData.lensType === "non-prescription") {
         const stepWidthPercentage = 100 / (visibleSteps.length - 1);
-        progressBar.style.width = `${
-            stepWidthPercentage * (visibleSteps.length - 1)
-        }%`;
+        progressBar.style.width = `${stepWidthPercentage * (visibleSteps.length - 1)
+            }%`;
     } else {
         progressBar.style.width = "100%";
     }
@@ -793,23 +838,62 @@ function validateStep(step) {
                     return false;
                 }
                 return true;
+            // case 2:
+            //     if (formData.prescriptionType === "upload") {
+            //         if (!formData.image) {
+            //             showUploadError("Please upload a prescription image");
+            //             return false;
+            //         }
+            //     } 
+            //     else {
+            //         if (!formData.prescription.readingMagnification) {
+            //             document.getElementById(
+            //                 "magnificationError"
+            //             ).style.display = "block";
+            //             return false;
+            //         }
+            //     }
+            //     document.getElementById("magnificationError").style.display =
+            //         "none";
+            //     document.getElementById("uploadError").style.display = "none";
+            //     return true;
             case 2:
-                if (formData.prescriptionType === "upload") {
+                if (formData.prescriptionType === 'upload') {
                     if (!formData.image) {
-                        showUploadError("Please upload a prescription image");
+                        showUploadError('Please upload a prescription image');
                         return false;
                     }
-                } else {
-                    if (!formData.prescription.readingMagnification) {
-                        document.getElementById(
-                            "magnificationError"
-                        ).style.display = "block";
-                        return false;
+                    // comment out logic for reading magnification
+                    // } else {
+                    //     if (!formData.prescription.readingMagnification) {
+                    //         document.getElementById('magnificationError').style.display = 'block';
+                    //         return false;
+                    //     }
+                    else {
+                        const hasData = Object.values(formData.prescription.od).some(v => v !== null) &&
+                            Object.values(formData.prescription.os).some(v => v !== null);
+                        const isValid = document.querySelectorAll('input:invalid').length === 0;
+                        // add logic if cyl value is not null then axis value should be present
+                        const odCyl = formData.prescription.od.cyl;
+                        const odAxis = formData.prescription.od.axis;
+                        const osCyl = formData.prescription.os.cyl;
+                        const osAxis = formData.prescription.os.axis;
+
+                        if ((odCyl !== null && odCyl !== '' && (odAxis === null || odAxis === '')) ||
+                            (osCyl !== null && osCyl !== '' && (osAxis === null || osAxis === ''))) {
+                            document.getElementById('prescriptionError').textContent = 'If you enter CYL, AXIS is required for both eyes.';
+                            document.getElementById('prescriptionError').style.display = 'block';
+                            return false;
+                        }
+                        document.getElementById('prescriptionError').textContent = 'Please fill in all required fields correctly.';
+                        if (!hasData || !isValid) {
+                            document.getElementById('prescriptionError').style.display = 'block';
+                            return false;
+                        }
                     }
                 }
-                document.getElementById("magnificationError").style.display =
-                    "none";
-                document.getElementById("uploadError").style.display = "none";
+                document.getElementById('prescriptionError').style.display = 'none';
+                document.getElementById('uploadError').style.display = 'none';
                 return true;
             case 3:
                 if (!formData.lensFeature) {
@@ -834,33 +918,67 @@ function validateStep(step) {
                     return false;
                 }
                 return true;
-            case 2:
-                if (formData.prescriptionType === "upload") {
+            // case 2:
+            //     if (formData.prescriptionType === "upload") {
+            //         if (!formData.image) {
+            //             showUploadError("Please upload a prescription image");
+            //             return false;
+            //         }
+            //     } else {
+            //         const hasData =
+            //             Object.values(formData.prescription.od).some(
+            //                 (v) => v !== null
+            //             ) &&
+            //             Object.values(formData.prescription.os).some(
+            //                 (v) => v !== null
+            //             ) &&
+            //             formData.prescription.pd !== null;
+            //         const isValid =
+            //             document.querySelectorAll("input:invalid").length === 0;
+            //         if (!hasData || !isValid) {
+            //             document.getElementById(
+            //                 "prescriptionError"
+            //             ).style.display = "block";
+            //             return false;
+            //         }
+            //     }
+            //     document.getElementById("prescriptionError").style.display =
+            //         "none";
+            //     document.getElementById("uploadError").style.display = "none";
+            //     return true;
+             case 2:
+                if (formData.prescriptionType === 'upload') {
                     if (!formData.image) {
-                        showUploadError("Please upload a prescription image");
+                        showUploadError('Please upload a prescription image');
                         return false;
                     }
                 } else {
-                    const hasData =
-                        Object.values(formData.prescription.od).some(
-                            (v) => v !== null
-                        ) &&
-                        Object.values(formData.prescription.os).some(
-                            (v) => v !== null
-                        ) &&
-                        formData.prescription.pd !== null;
-                    const isValid =
-                        document.querySelectorAll("input:invalid").length === 0;
+                    const hasData = Object.values(formData.prescription.od).some(v => v !== null) &&
+                        Object.values(formData.prescription.os).some(v => v !== null);
+                    // comment logic for required pd now its optional also remove required from html written in pd input field   &&
+                    // formData.prescription.pd !== null;
+                    const isValid = document.querySelectorAll('input:invalid').length === 0;
+                    // add logic if cyl value is not null then axis value should be present
+                    const odCyl = formData.prescription.od.cyl;
+                    const odAxis = formData.prescription.od.axis;
+                    const osCyl = formData.prescription.os.cyl;
+                    const osAxis = formData.prescription.os.axis;
+
+                    // If CYL is entered, AXIS is required for both eyes
+                    if ((odCyl !== null && odCyl !== '' && (odAxis === null || odAxis === '')) ||
+                        (osCyl !== null && osCyl !== '' && (osAxis === null || osAxis === ''))) {
+                        document.getElementById('prescriptionError').textContent = 'If you enter CYL, AXIS is required for both eyes.';
+                        document.getElementById('prescriptionError').style.display = 'block';
+                        return false;
+                    }
+                    document.getElementById('prescriptionError').textContent = 'Please fill in all required fields correctly.';
                     if (!hasData || !isValid) {
-                        document.getElementById(
-                            "prescriptionError"
-                        ).style.display = "block";
+                        document.getElementById('prescriptionError').style.display = 'block';
                         return false;
                     }
                 }
-                document.getElementById("prescriptionError").style.display =
-                    "none";
-                document.getElementById("uploadError").style.display = "none";
+                document.getElementById('prescriptionError').style.display = 'none';
+                document.getElementById('uploadError').style.display = 'none';
                 return true;
             case 3:
                 if (!formData.lensFeature) {
@@ -893,44 +1011,59 @@ function selectcardT(cardT, type) {
     nextStep();
 }
 
+// function updateStep2() {
+//     const isNonPrescription = formData.lensType === "non-prescription";
+//     document
+//         .getElementById("prescription-type")
+//         .classList.toggle("hidden", isNonPrescription);
+//     document
+//         .getElementById("manualPrescription")
+//         .classList.toggle(
+//             "active",
+//             !isNonPrescription &&
+//             formData.lensType !== "reading" &&
+//             formData.prescriptionType === "manual"
+//         );
+//     document
+//         .getElementById("readingMagnification")
+//         .classList.toggle(
+//             "active",
+//             formData.lensType === "reading" &&
+//             formData.prescriptionType === "manual"
+//         );
+//     document
+//         .getElementById("uploadPrescription")
+//         .classList.toggle(
+//             "active",
+//             !isNonPrescription && formData.prescriptionType === "upload"
+//         );
+//     document
+//         .getElementById("nonPrescriptionFeatures")
+//         .classList.toggle("active", isNonPrescription);
+//     document.getElementById("step2-title").textContent = isNonPrescription
+//         ? "Select Lens Feature"
+//         : "Enter Your Prescription";
+//     document.getElementById("step-2-label").textContent = isNonPrescription
+//         ? "Lens Feature"
+//         : "Prescription";
+//     document.getElementById("step-3-label").textContent = isNonPrescription
+//         ? "Review"
+//         : "Lens Features";
+//     totalSteps = isNonPrescription ? 3 : 5;
+//     updateProgressBar();
+// }
 function updateStep2() {
-    const isNonPrescription = formData.lensType === "non-prescription";
-    document
-        .getElementById("prescription-type")
-        .classList.toggle("hidden", isNonPrescription);
-    document
-        .getElementById("manualPrescription")
-        .classList.toggle(
-            "active",
-            !isNonPrescription &&
-                formData.lensType !== "reading" &&
-                formData.prescriptionType === "manual"
-        );
-    document
-        .getElementById("readingMagnification")
-        .classList.toggle(
-            "active",
-            formData.lensType === "reading" &&
-                formData.prescriptionType === "manual"
-        );
-    document
-        .getElementById("uploadPrescription")
-        .classList.toggle(
-            "active",
-            !isNonPrescription && formData.prescriptionType === "upload"
-        );
-    document
-        .getElementById("nonPrescriptionFeatures")
-        .classList.toggle("active", isNonPrescription);
-    document.getElementById("step2-title").textContent = isNonPrescription
-        ? "Select Lens Feature"
-        : "Enter Your Prescription";
-    document.getElementById("step-2-label").textContent = isNonPrescription
-        ? "Lens Feature"
-        : "Prescription";
-    document.getElementById("step-3-label").textContent = isNonPrescription
-        ? "Review"
-        : "Lens Features";
+    const isNonPrescription = formData.lensType === 'non-prescription';
+    document.getElementById('prescription-type').classList.toggle('hidden', isNonPrescription);
+    // Show manualPrescription for all except non-prescription
+    document.getElementById('manualPrescription').classList.toggle('active', !isNonPrescription && formData.prescriptionType === 'manual');
+    // Hide magnification grid always
+    document.getElementById('readingMagnification').classList.remove('active');
+    document.getElementById('uploadPrescription').classList.toggle('active', !isNonPrescription && formData.prescriptionType === 'upload');
+    document.getElementById('nonPrescriptionFeatures').classList.toggle('active', isNonPrescription);
+    document.getElementById('step2-title').textContent = isNonPrescription ? 'Select Lens Feature' : 'Enter Your Prescription';
+    document.getElementById('step-2-label').textContent = isNonPrescription ? 'Lens Feature' : 'Prescription';
+    document.getElementById('step-3-label').textContent = isNonPrescription ? 'Review' : 'Lens Features';
     totalSteps = isNonPrescription ? 3 : 5;
     updateProgressBar();
 }
@@ -951,11 +1084,10 @@ function initializeNonPrescriptionFeatures() {
             div.setAttribute("data-lensFeature", feature);
             div.innerHTML = `
     <img class="cardT-image" src="../frontend/assets/images/${opt.name
-        .replace(/\s+/g, "-")
-        .toLowerCase()}.jpg" alt="${opt.name} Lens Option Icon">
-    <div class="details"><div class="cardT-title">${opt.name}<span>Rs:${
-                opt.price
-            }</span></div>
+                    .replace(/\s+/g, "-")
+                    .toLowerCase()}.jpg" alt="${opt.name} Lens Option Icon">
+    <div class="details"><div class="cardT-title">${opt.name}<span>Rs:${opt.price
+                }</span></div>
     <div class="cardT-desc">${opt.description}</div></div>
   `;
             div.onclick = () => {
@@ -1027,11 +1159,10 @@ function initializeLensOptions() {
             div.className = "cardT";
             div.innerHTML = `
     <img class="cardT-image" src="../frontend/assets/images/${opt.name
-        .replace(/\s+/g, "-")
-        .toLowerCase()}.jpg" alt="${opt.name} Lens Option Icon">
-    <div class="details"><div class="cardT-title">${opt.name} <span>Rs:${
-                opt.price
-            }</span></div>
+                    .replace(/\s+/g, "-")
+                    .toLowerCase()}.jpg" alt="${opt.name} Lens Option Icon">
+    <div class="details"><div class="cardT-title">${opt.name} <span>Rs:${opt.price
+                }</span></div>
     <div class="cardT-desc">${opt.description}</div></div>
   `;
             div.onclick = () => {
@@ -1084,12 +1215,13 @@ function selectPrescriptionType(type) {
     document
         .querySelectorAll(".prescription-section")
         .forEach((section) => section.classList.remove("active"));
-    if (formData.lensType === "reading" && type === "manual") {
-        document.getElementById("readingMagnification").classList.add("active");
-    } else if (formData.lensType !== "non-prescription" && type === "upload") {
-        document.getElementById("uploadPrescription").classList.add("active");
-    } else if (formData.lensType !== "non-prescription" && type === "manual") {
-        document.getElementById("manualPrescription").classList.add("active");
+    // if (formData.lensType === "reading" && type === "manual") {
+    //     document.getElementById("readingMagnification").classList.add("active");
+    // } 
+     if (formData.lensType !== 'non-prescription' && type === 'upload') {
+        document.getElementById('uploadPrescription').classList.add('active');
+    } else if (formData.lensType !== 'non-prescription' && type === 'manual') {
+        document.getElementById('manualPrescription').classList.add('active');
     }
     document.getElementById("prescriptionError").style.display = "none";
     document.getElementById("uploadError").style.display = "none";
@@ -1107,52 +1239,52 @@ async function updateSummary() {
     const frameData = await loadFrameData();
     const framePreview = document.getElementById("framePreview");
     framePreview.innerHTML = `
-<img src="${frameData.imageUrl || "https://via.placeholder.com/100"}" alt="${
-        frameData.name || "Frame"
-    }">
+<img src="${frameData.imageUrl || "https://via.placeholder.com/100"}" alt="${frameData.name || "Frame"
+        }">
 <div class="frame-preview-details">
   <h3>Selected Frame</h3>
   <p><strong>Frame:</strong> ${frameData.name || "--"}</p>
 </div>
 `;
 
-    document.getElementById("summary-framePrice").textContent = `Rs ${
-        frameData.price?.toLocaleString() || 0
-    }`;
+    document.getElementById("summary-framePrice").textContent = `Rs ${frameData.price?.toLocaleString() || 0
+        }`;
     document.getElementById("summary-lensType").textContent =
         lensTypeLabels[formData.lensType] || "--";
     document.getElementById("summary-features").textContent =
         featureLabels[formData.lensFeature] || "--";
     document.getElementById("summary-lensOption").textContent =
         formData.lensOption || "--";
-    document.getElementById("summary-lensPrice").textContent = `Rs ${
-        formData.lensPrice?.toLocaleString() || 0
-    }`;
-    document.getElementById("summary-totalPrice").textContent = `Rs ${
-        formData.totalPrice?.toLocaleString() || 0
-    }`;
-    if (
-        formData.lensType === "reading" &&
-        formData.prescriptionType === "manual"
-    ) {
-        document.getElementById("summary-prescription").innerHTML = `
-  <h3>Prescription Details</h3>
-  <table class="summary-table">
-    <tr><th>Magnification Strength</th><td>${
-        formData.prescription.readingMagnification
-            ? "+" + formData.prescription.readingMagnification.toFixed(2)
-            : "--"
-    }</td></tr>
-  </table>
-`;
-    } else if (
-        formData.prescriptionType === "manual" &&
-        formData.lensType !== "non-prescription"
-    ) {
-        document.getElementById("summary-prescription").innerHTML =
-            generatePrescriptionTable();
+    document.getElementById("summary-lensPrice").textContent = `Rs ${formData.lensPrice?.toLocaleString() || 0
+        }`;
+    document.getElementById("summary-totalPrice").textContent = `Rs ${formData.totalPrice?.toLocaleString() || 0
+        }`;
+//     if (
+//         formData.lensType === "reading" &&
+//         formData.prescriptionType === "manual"
+//     ) {
+//         document.getElementById("summary-prescription").innerHTML = `
+//   <h3>Prescription Details</h3>
+//   <table class="summary-table">
+//     <tr><th>Magnification Strength</th><td>${formData.prescription.readingMagnification
+//                 ? "+" + formData.prescription.readingMagnification.toFixed(2)
+//                 : "--"
+//             }</td></tr>
+//   </table>
+// `;
+//     } else if (
+//         formData.prescriptionType === "manual" &&
+//         formData.lensType !== "non-prescription"
+//     ) {
+//         document.getElementById("summary-prescription").innerHTML =
+//             generatePrescriptionTable();
+//     } else {
+//         document.getElementById("summary-prescription").innerHTML = "";
+//     }
+ if (formData.prescriptionType === 'manual' && formData.lensType !== 'non-prescription') {
+        document.getElementById('summary-prescription').innerHTML = generatePrescriptionTable();
     } else {
-        document.getElementById("summary-prescription").innerHTML = "";
+        document.getElementById('summary-prescription').innerHTML = '';
     }
     if (formData.image) {
         document
