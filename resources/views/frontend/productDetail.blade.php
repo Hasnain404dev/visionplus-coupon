@@ -310,14 +310,14 @@
                                                         </td>
                                                     </tr>
                                                 @endif
-                                                @if($product->colors && $product->colors->isNotEmpty())
+                                                {{-- @if($product->colors && $product->colors->isNotEmpty())
                                                     <tr class="pa_color">
                                                         <th>Product Colors</th>
                                                         <td>
                                                             <p>{{ $product->colors->pluck('color_name')->implode(', ') }}</p>
                                                         </td>
                                                     </tr>
-                                                @endif
+                                                @endif --}}
                                                 @if($product->size)
                                                     <tr class="pa_size">
                                                         <th>Size</th>

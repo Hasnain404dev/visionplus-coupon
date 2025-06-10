@@ -1,9 +1,13 @@
+@media only screen and (max-width: 769px) {
+    .quick-view-btn {
+        display: none !important;
+    }
+}
 @media only screen and (max-width: 425px) {
-    .selec-btns{
+    .selec-btns {
         justify-content: center;
     }
-    .detail-extralink{
+    .detail-extralink {
         justify-content: center;
-
     }
 }

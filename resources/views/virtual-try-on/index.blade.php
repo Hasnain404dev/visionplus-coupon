@@ -10,16 +10,21 @@
                     <div class="product-meta">
                         <a href="{{ route('frontend.productDetail', $product->slug) }}"
                             class="btn btn-sm btn-outline-secondary">
-                            ← Back to Product Details
+                            Back
                         </a>
                     </div>
                     </div>
                     <div class="card-body">
-                        <div class="try-on-container position-relative mx-auto  virtualTryOnSection">
+                        {{-- <div class="try-on-container position-relative mx-auto  virtualTryOnSection">
                             <video id="video" width="640" height="480" autoplay playsinline
                                 style="transform: scaleX(-1); display: block;"></video>
                             <canvas id="canvas" width="640" height="480"
                                 style="position: absolute; top: 0; left: 0; transform: scaleX(-1); pointer-events: none;"></canvas>
+                        </div> --}}
+
+                       <div class="try-on-container position-relative mx-auto virtualTryOnSection">
+                            <video id="video" autoplay playsinline></video>
+                            <canvas id="canvas"></canvas>
                         </div>
 
                         <!-- Size Controls -->
@@ -176,54 +181,69 @@
             }
 
             async function detectFace() {
-                if (!isRunning) return;
+    if (!isRunning) return;
 
-                try {
-                    const predictions = await model.estimateFaces({
-                        input: video,
-                        returnTensors: false,
-                        flipHorizontal: false,
-                        predictIrises: true
-                    });
+    try {
+        const predictions = await model.estimateFaces({
+            input: video,
+            returnTensors: false,
+            flipHorizontal: false,
+            predictIrises: true
+        });
 
-                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const rect = video.getBoundingClientRect();
+        canvas.width = rect.width;
+        canvas.height = rect.height;
 
-                    if (predictions.length > 0) {
-                        const keypoints = predictions[0].scaledMesh;
-                        const leftEye = keypoints[33];
-                        const rightEye = keypoints[263];
+        const scaleX = canvas.width / 640;
+        const scaleY = canvas.height / 480;
 
-                        const faceWidth = Math.abs(keypoints[234][0] - keypoints[454][0]);
-                        const faceHeight = Math.abs(keypoints[10][1] - keypoints[152][1]);
-                        const eyeDistance = Math.abs(rightEye[0] - leftEye[0]);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-                        const glassesWidth = faceWidth * widthPercent;
-                        const glassesHeight = faceHeight * heightPercent;
+        if (predictions.length > 0) {
+            const keypoints = predictions[0].scaledMesh;
 
-                        const centerX = (leftEye[0] + rightEye[0]) / 2;
-                        const centerY = ((leftEye[1] + rightEye[1]) / 2) + (eyeDistance * verticalOffset);
+            const leftEye = keypoints[33];
+            const rightEye = keypoints[263];
 
-                        ctx.save();
-                        ctx.globalAlpha = 0.9;
-                        const angle = Math.atan2(rightEye[1] - leftEye[1], rightEye[0] - leftEye[0]);
-                        ctx.translate(centerX, centerY);
-                        ctx.rotate(angle);
-                        ctx.drawImage(
-                            glasses,
-                            -glassesWidth / 2,
-                            -glassesHeight / 2,
-                            glassesWidth,
-                            glassesHeight
-                        );
-                        ctx.restore();
-                    }
-                } catch (error) {
-                    console.error('Face detection error:', error);
-                    showError('Adjustment error. Please try again.');
-                }
+            const faceWidth = Math.abs(keypoints[234][0] - keypoints[454][0]) * scaleX;
+            const faceHeight = Math.abs(keypoints[10][1] - keypoints[152][1]) * scaleY;
+            const eyeDistance = Math.abs((rightEye[0] - leftEye[0]) * scaleX);
 
-                requestAnimationFrame(detectFace);
-            }
+            const glassesWidth = faceWidth * widthPercent;
+            const glassesHeight = faceHeight * heightPercent;
+
+            const leftEyeX = leftEye[0] * scaleX;
+            const leftEyeY = leftEye[1] * scaleY;
+            const rightEyeX = rightEye[0] * scaleX;
+            const rightEyeY = rightEye[1] * scaleY;
+
+            const centerX = (leftEyeX + rightEyeX) / 2;
+            const centerY = ((leftEyeY + rightEyeY) / 2) + (eyeDistance * verticalOffset);
+
+            const angle = Math.atan2(rightEyeY - leftEyeY, rightEyeX - leftEyeX);
+
+            ctx.save();
+            ctx.globalAlpha = 0.9;
+            ctx.translate(centerX, centerY);
+            ctx.rotate(angle);
+            ctx.drawImage(
+                glasses,
+                -glassesWidth / 2,
+                -glassesHeight / 2,
+                glassesWidth,
+                glassesHeight
+            );
+            ctx.restore();
+        }
+    } catch (error) {
+        console.error('Face detection error:', error);
+        showError('Adjustment error. Please try again.');
+    }
+
+    requestAnimationFrame(detectFace);
+}
+
 
             // Initialize everything automatically
             try {

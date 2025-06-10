@@ -178,7 +178,7 @@
                                                 </a>
                                             </div>
                                             <div class="product-action-1">
-                                                <a aria-label="Quick view" class="action-btn hover-up quick-view-btn"
+                                                <a aria-label="Quick view" class="action-btn hover-up quick-view-btn "
                                                     href="{{ route('frontend.quick-view', $product) }}" data-bs-toggle="modal"
                                                     data-bs-target="#quickViewModal" data-product-id="{{ $product->id }}">
                                                     <i class="fi-rs-eye"></i>
