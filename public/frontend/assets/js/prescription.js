@@ -502,7 +502,7 @@ document.addEventListener("DOMContentLoaded", function () {
     //     });
     document.getElementById('uploadArea').addEventListener('click', function () {
         const fileInput = document.getElementById('imageUpload');
-        fileInput.value = ''; // Reset before opening dialog
+        fileInput.value = ''; 
         fileInput.click();
     });
 
@@ -863,38 +863,33 @@ function validateStep(step) {
                         showUploadError('Please upload a prescription image');
                         return false;
                     }
-                    // comment out logic for reading magnification
-                    // } else {
-                    //     if (!formData.prescription.readingMagnification) {
-                    //         document.getElementById('magnificationError').style.display = 'block';
-                    //         return false;
-                    //     }
-                    else {
-                        const hasData = Object.values(formData.prescription.od).some(v => v !== null) &&
-                            Object.values(formData.prescription.os).some(v => v !== null);
-                        const isValid = document.querySelectorAll('input:invalid').length === 0;
-                        // add logic if cyl value is not null then axis value should be present
-                        const odCyl = formData.prescription.od.cyl;
-                        const odAxis = formData.prescription.od.axis;
-                        const osCyl = formData.prescription.os.cyl;
-                        const osAxis = formData.prescription.os.axis;
+                    document.getElementById('prescriptionError').style.display = 'none';
+                    document.getElementById('uploadError').style.display = 'none';
+                    return true;
+                } else {
+                    const hasData = Object.values(formData.prescription.od).some(v => v !== null) &&
+                        Object.values(formData.prescription.os).some(v => v !== null);
+                    const isValid = document.querySelectorAll('input:invalid').length === 0;
+                    const odCyl = formData.prescription.od.cyl;
+                    const odAxis = formData.prescription.od.axis;
+                    const osCyl = formData.prescription.os.cyl;
+                    const osAxis = formData.prescription.os.axis;
 
-                        if ((odCyl !== null && odCyl !== '' && (odAxis === null || odAxis === '')) ||
-                            (osCyl !== null && osCyl !== '' && (osAxis === null || osAxis === ''))) {
-                            document.getElementById('prescriptionError').textContent = 'If you enter CYL, AXIS is required for both eyes.';
-                            document.getElementById('prescriptionError').style.display = 'block';
-                            return false;
-                        }
-                        document.getElementById('prescriptionError').textContent = 'Please fill in all required fields correctly.';
-                        if (!hasData || !isValid) {
-                            document.getElementById('prescriptionError').style.display = 'block';
-                            return false;
-                        }
+                    if ((odCyl !== null && odCyl !== '' && (odAxis === null || odAxis === '')) ||
+                        (osCyl !== null && osCyl !== '' && (osAxis === null || osAxis === ''))) {
+                        document.getElementById('prescriptionError').textContent = 'If you enter CYL, AXIS is required for both eyes.';
+                        document.getElementById('prescriptionError').style.display = 'block';
+                        return false;
                     }
+                    document.getElementById('prescriptionError').textContent = 'Please fill in all required fields correctly.';
+                    if (!hasData || !isValid) {
+                        document.getElementById('prescriptionError').style.display = 'block';
+                        return false;
+                    }
+                    document.getElementById('prescriptionError').style.display = 'none';
+                    document.getElementById('uploadError').style.display = 'none';
+                    return true;
                 }
-                document.getElementById('prescriptionError').style.display = 'none';
-                document.getElementById('uploadError').style.display = 'none';
-                return true;
             case 3:
                 if (!formData.lensFeature) {
                     alert("Please select a lens feature");
