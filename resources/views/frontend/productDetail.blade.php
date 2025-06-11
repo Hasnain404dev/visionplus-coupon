@@ -289,20 +289,24 @@
                                     </div>
 
                                     @php
+                                        // Strictly check each field (trim whitespace, ignore empty strings)
+                                        $hasShape = isset($product->shape) && strlen(trim($product->shape)) > 0;
+                                        $hasRim = isset($product->rim) && strlen(trim($product->rim)) > 0;
+                                        $hasMaterial =
+                                            isset($product->material) && strlen(trim($product->material)) > 0;
+                                        $hasColor = isset($product->color) && strlen(trim($product->color)) > 0;
+                                        $hasSize = isset($product->size) && strlen(trim($product->size)) > 0;
+
+                                        // Only show if at least one field has content
                                         $hasAdditionalInfo =
-                                            !empty($product->shape) ||
-                                            !empty($product->rim) ||
-                                            !empty($product->material) ||
-                                            !empty($product->color) ||
-                                            !empty($product->size) ||
-                                            ($product->colors && $product->colors->isNotEmpty());
+                                            $hasShape || $hasRim || $hasMaterial || $hasColor || $hasSize;
                                     @endphp
 
                                     @if ($hasAdditionalInfo)
                                         <h3 class="section-title style-1 mb-30">Additional info</h3>
                                         <table class="font-md mb-30">
                                             <tbody>
-                                                @if (!empty($product->shape))
+                                                @if ($hasShape)
                                                     <tr>
                                                         <th>Shape</th>
                                                         <td>
@@ -310,7 +314,7 @@
                                                         </td>
                                                     </tr>
                                                 @endif
-                                                @if (!empty($product->rim))
+                                                @if ($hasRim)
                                                     <tr>
                                                         <th>Rim</th>
                                                         <td>
@@ -318,7 +322,7 @@
                                                         </td>
                                                     </tr>
                                                 @endif
-                                                @if (!empty($product->material))
+                                                @if ($hasMaterial)
                                                     <tr>
                                                         <th>Material</th>
                                                         <td>
@@ -326,7 +330,7 @@
                                                         </td>
                                                     </tr>
                                                 @endif
-                                                @if (!empty($product->color))
+                                                @if ($hasColor)
                                                     <tr>
                                                         <th>Product Color</th>
                                                         <td>
@@ -334,7 +338,7 @@
                                                         </td>
                                                     </tr>
                                                 @endif
-                                                @if (!empty($product->size))
+                                                @if ($hasSize)
                                                     <tr>
                                                         <th>Size</th>
                                                         <td>
@@ -345,6 +349,7 @@
                                             </tbody>
                                         </table>
                                     @endif
+
 
                                     <h3 class="section-title style-1 mb-30 mt-30">Reviews
                                         ({{ $product->approvedReviews->count() }})</h3>

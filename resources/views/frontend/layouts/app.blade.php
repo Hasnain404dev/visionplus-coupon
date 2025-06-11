@@ -226,7 +226,7 @@
                                     placeholder="Search for products..." autocomplete="off"
                                     value="{{ request('query') }}" />
                             </form>
-                            
+
                             <!-- Search results dropdown container -->
                             <div id="search-results-dropdown" class="search-results-dropdown" style="display: none;"></div>
                         </div>
@@ -571,18 +571,18 @@
                                         <a href="{{ route('frontend.shop', ['category' => $category->slug]) }}">
                                             {{ $category->name }}
                                         </a>
-                                        
+
                                         @if ($category->children->count())
                                             <ul class="dropdown">
                                                 @foreach ($category->children as $subcategory)
                                                     <li class="@if($subcategory->children->count()) menu-item-has-children @endif">
-                                                        @if($subcategory->children->count()) 
-                                                            <span class="menu-expand"></span> 
+                                                        @if($subcategory->children->count())
+                                                            <span class="menu-expand"></span>
                                                         @endif
                                                         <a href="{{ route('frontend.shop', ['category' => $category->slug, 'type' => $subcategory->slug]) }}">
                                                             {{ $subcategory->name }}
                                                         </a>
-                                                        
+
                                                         @if($subcategory->children->count())
                                                             <ul class="dropdown">
                                                                 @foreach ($subcategory->children as $child)
@@ -675,7 +675,7 @@
                     <div class="col-lg-4 col-md-6">
                         <div class="widget-about font-md mb-md-5 mb-lg-0">
                             <div class="logo logo-width-1 wow fadeIn animated">
-                                <a href="index.html"><img src="{{ asset('frontend/assets/imgs/theme/logo.svg') }}"
+                                <a href="{{ route('frontend.home') }}"><img src="{{ asset('frontend/assets/imgs/theme/logo.svg') }}"
                                         alt="logo" /></a>
                             </div>
                             <h5 class="mt-20 mb-10 fw-600 text-grey-4 wow fadeIn animated">
@@ -1112,7 +1112,7 @@ setTimeout(() => {
     <script>
             $(document).ready(function () {
             let searchTimeout;
-            
+
             // Handle both desktop and mobile search inputs
             $('.search-style-2 #search-input, .mobile-search #search-input').on('input', function() {
                 const query = $(this).val().trim();
