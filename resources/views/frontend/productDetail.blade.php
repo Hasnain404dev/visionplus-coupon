@@ -124,7 +124,8 @@
                                                 @if ($color->image)
                                                     <div>
                                                         <img src="{{ asset('uploads/products/colors/' . $color->image) }}"
-                                                            alt="{{ $product->name }} - {{ $color->color_name }}" class="thumbnail"
+                                                            alt="{{ $product->name }} - {{ $color->color_name }}"
+                                                            class="thumbnail"
                                                             data-image="{{ asset('uploads/products/colors/' . $color->image) }}">
                                                     </div>
                                                 @endif
@@ -158,36 +159,47 @@
                                                     Pakistan</li>
                                             </ul>
                                         </div>
-                                        @if ($product->colors->isNotEmpty())
+                                        @php
+                                            $validColors = $product->colors->filter(function ($color) {
+                                                return $color->image &&
+                                                    !empty($color->color_name) &&
+                                                    strtolower($color->color_name) !== 'custom';
+                                            });
+                                        @endphp
+
+                                        @if ($validColors->isNotEmpty())
                                             <div class="attr-detail attr-color mb-15">
                                                 <strong class="mr-10">Color</strong>
                                                 <div class="color-radio-group">
-                                                    @foreach ($product->colors as $color)
-                                                        @if ($color->image && !empty($color->color_name) && strtolower($color->color_name) !== 'custom')
-                                                            <div class="color-radio-option">
-                                                                <input type="radio" id="color-{{ $color->id }}" name="color_name"
-                                                                    value="{{ $color->color_name }}" @if($loop->first) checked @endif
-                                                                    data-image="{{ asset('uploads/products/colors/' . $color->image) }}">
-                                                                <label for="color-{{ $color->id }}"
-                                                                    style="background-color: {{ strtolower($color->color_name) }};"
-                                                                    title="{{ ucfirst($color->color_name) }}">
-                                                                    <span class="color-name">{{ ucfirst($color->color_name) }}</span>
-                                                                </label>
-                                                            </div>
-                                                        @endif
+                                                    @foreach ($validColors as $color)
+                                                        <div class="color-radio-option">
+                                                            <input type="radio" id="color-{{ $color->id }}"
+                                                                name="color_name" value="{{ $color->color_name }}"
+                                                                @if ($loop->first) checked @endif
+                                                                data-image="{{ asset('uploads/products/colors/' . $color->image) }}">
+                                                            <label for="color-{{ $color->id }}"
+                                                                style="background-color: {{ strtolower($color->color_name) }};"
+                                                                title="{{ ucfirst($color->color_name) }}">
+                                                                <span
+                                                                    class="color-name">{{ ucfirst($color->color_name) }}</span>
+                                                            </label>
+                                                        </div>
                                                     @endforeach
                                                 </div>
                                             </div>
                                         @endif
 
 
+
                                         <div class="bt-1 border-color-1 mt-30 mb-30"></div>
                                         <div class="detail-extralink" style="display: flex;">
                                             @if (!$product->categories->contains('name', 'Eyeglasses') && !$product->categories->contains('name', 'Contact Lenses'))
                                                 <div class="detail-qty border radius">
-                                                    <a href="#" class="qty-down"><i class="fi-rs-angle-small-down"></i></a>
+                                                    <a href="#" class="qty-down"><i
+                                                            class="fi-rs-angle-small-down"></i></a>
                                                     <span class="qty-val">1</span>
-                                                    <a href="#" class="qty-up"><i class="fi-rs-angle-small-up"></i></a>
+                                                    <a href="#" class="qty-up"><i
+                                                            class="fi-rs-angle-small-up"></i></a>
                                                 </div>
                                             @endif
 
@@ -196,9 +208,11 @@
                                                     style="display: inline;">
                                                     @csrf
                                                     <input type="hidden" name="product_id" value="{{ $product->id }}">
-                                                    <input type="hidden" name="quantity" value="1" class="quantity-input">
+                                                    <input type="hidden" name="quantity" value="1"
+                                                        class="quantity-input">
                                                     <!-- This will be updated by the JavaScript -->
-                                                    <input type="hidden" name="color_name" id="selected-color" value="">
+                                                    <input type="hidden" name="color_name" id="selected-color"
+                                                        value="">
                                                     <button type="submit" class="button button-add-to-cart ">Add to
                                                         cart</button>
                                                 </form>
@@ -274,52 +288,54 @@
                                         {!! $product->longDescription !!}
                                     </div>
 
-                                    @unless(empty($product->shape) && empty($product->rim) && empty($product->material) && empty($product->color) && (empty($product->colors) || $product->colors->isEmpty()) && empty($product->size))
+                                    @php
+                                        $hasAdditionalInfo =
+                                            !empty($product->shape) ||
+                                            !empty($product->rim) ||
+                                            !empty($product->material) ||
+                                            !empty($product->color) ||
+                                            !empty($product->size) ||
+                                            ($product->colors && $product->colors->isNotEmpty());
+                                    @endphp
+
+                                    @if ($hasAdditionalInfo)
                                         <h3 class="section-title style-1 mb-30">Additional info</h3>
                                         <table class="font-md mb-30">
                                             <tbody>
-                                                @if($product->shape)
-                                                    <tr class="weight-wo-wheels">
+                                                @if (!empty($product->shape))
+                                                    <tr>
                                                         <th>Shape</th>
                                                         <td>
                                                             <p>{{ $product->shape }}</p>
                                                         </td>
                                                     </tr>
                                                 @endif
-                                                @if($product->rim)
-                                                    <tr class="weight-capacity">
+                                                @if (!empty($product->rim))
+                                                    <tr>
                                                         <th>Rim</th>
                                                         <td>
                                                             <p>{{ $product->rim }}</p>
                                                         </td>
                                                     </tr>
                                                 @endif
-                                                @if($product->material)
-                                                    <tr class="width">
+                                                @if (!empty($product->material))
+                                                    <tr>
                                                         <th>Material</th>
                                                         <td>
                                                             <p>{{ $product->material }}</p>
                                                         </td>
                                                     </tr>
                                                 @endif
-                                                @if($product->color)
-                                                    <tr class="pa_color">
+                                                @if (!empty($product->color))
+                                                    <tr>
                                                         <th>Product Color</th>
                                                         <td>
                                                             <p>{{ $product->color }}</p>
                                                         </td>
                                                     </tr>
                                                 @endif
-                                                {{-- @if($product->colors && $product->colors->isNotEmpty())
-                                                    <tr class="pa_color">
-                                                        <th>Product Colors</th>
-                                                        <td>
-                                                            <p>{{ $product->colors->pluck('color_name')->implode(', ') }}</p>
-                                                        </td>
-                                                    </tr>
-                                                @endif --}}
-                                                @if($product->size)
-                                                    <tr class="pa_size">
+                                                @if (!empty($product->size))
+                                                    <tr>
                                                         <th>Size</th>
                                                         <td>
                                                             <p>{{ $product->size }}</p>
@@ -328,7 +344,8 @@
                                                 @endif
                                             </tbody>
                                         </table>
-                                    @endunless
+                                    @endif
+
                                     <h3 class="section-title style-1 mb-30 mt-30">Reviews
                                         ({{ $product->approvedReviews->count() }})</h3>
                                     <!--Comments-->
@@ -361,7 +378,8 @@
                                                                         <div class="review-images mt-2">
                                                                             <div class="row">
                                                                                 @foreach ($review->images as $image)
-                                                                                    <div class="col-md-3 col-sm-4 col-6 mb-2">
+                                                                                    <div
+                                                                                        class="col-md-3 col-sm-4 col-6 mb-2">
                                                                                         <a href="{{ asset('uploads/reviews/' . $image->image) }}"
                                                                                             target="_blank">
                                                                                             <img src="{{ asset('uploads/reviews/' . $image->image) }}"
@@ -400,14 +418,13 @@
                                         <div class="row">
                                             <div class="col-lg-8 col-md-12">
                                                 <form class="form-contact comment_form"
-                                                    action="{{ route('frontend.review.store', $product) }}" method="POST"
-                                                    enctype="multipart/form-data">
+                                                    action="{{ route('frontend.review.store', $product) }}"
+                                                    method="POST" enctype="multipart/form-data">
                                                     @csrf
                                                     <div class="row">
                                                         <div class="col-12">
                                                             <div class="form-group">
-                                                                <textarea class="form-control w-100" name="comment"
-                                                                    id="comment" cols="30" rows="9"
+                                                                <textarea class="form-control w-100" name="comment" id="comment" cols="30" rows="9"
                                                                     placeholder="Write Comment" required></textarea>
                                                             </div>
                                                         </div>
@@ -426,8 +443,8 @@
                                                         <div class="col-12">
                                                             <div class="form-group">
                                                                 <label for="rating">Rating</label>
-                                                                <select class="form-control" name="rating" id="rating"
-                                                                    required>
+                                                                <select class="form-control" name="rating"
+                                                                    id="rating" required>
                                                                     <option value="">Select Rating</option>
                                                                     <option value="5">5 Stars - Excellent</option>
                                                                     <option value="4">4 Stars - Very Good</option>
@@ -486,11 +503,13 @@
                                                                 href="{{ route('frontend.quick-view', $relatedProduct) }}"
                                                                 data-bs-toggle="modal" data-bs-target="#quickViewModal"><i
                                                                     class="fi-rs-search"></i></a>
-                                                            <a aria-label="Add To Wishlist" class="action-btn small hover-up"
+                                                            <a aria-label="Add To Wishlist"
+                                                                class="action-btn small hover-up"
                                                                 href="shop-wishlist.html" tabindex="0"><i
                                                                     class="fi-rs-heart"></i></a>
                                                         </div>
-                                                        <div class="product-badges product-badges-position product-badges-mrg">
+                                                        <div
+                                                            class="product-badges product-badges-position product-badges-mrg">
                                                             @if ($relatedProduct->status == 'featured')
                                                                 <span class="hot">Featured</span>
                                                             @elseif($relatedProduct->status == 'new')
@@ -526,16 +545,16 @@
     </main>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', function() {
             // Quantity buttons
-            $('.qty-up').on('click', function (e) {
+            $('.qty-up').on('click', function(e) {
                 e.preventDefault();
                 let val = parseInt($('.qty-val').text());
                 $('.qty-val').text(val + 1);
                 $('.quantity-input').val(val + 1);
             });
 
-            $('.qty-down').on('click', function (e) {
+            $('.qty-down').on('click', function(e) {
                 e.preventDefault();
                 let val = parseInt($('.qty-val').text());
                 if (val > 1) {
@@ -547,14 +566,14 @@
     </script>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', function() {
             // Get all color radio inputs
             const colorRadios = document.querySelectorAll('input[name="color_name"]');
             const selectedColorInput = document.getElementById('selected-color');
 
             // Add change event to each radio input
             colorRadios.forEach(radio => {
-                radio.addEventListener('change', function () {
+                radio.addEventListener('change', function() {
                     // Set the selected color value
                     selectedColorInput.value = this.value;
 
