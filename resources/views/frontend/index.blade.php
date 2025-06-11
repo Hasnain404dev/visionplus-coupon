@@ -179,7 +179,7 @@
                                                 </a>
                                             </div>
                                             <div class="product-action-1">
-                                                <a aria-label="Quick view" class="action-btn hover-up quick-view-btn"
+                                                <a aria-label="Quick view" class="action-btn hover-up quick-view-btn "
                                                     href="{{ route('frontend.quick-view', $product) }}"
                                                     data-bs-toggle="modal" data-bs-target="#quickViewModal"
                                                     data-product-id="{{ $product->id }}">
@@ -477,7 +477,7 @@
                                     <h3 class="easysight-card-title-text text-center">Men</h3>
                                 </div>
                                 <div>
-                                    <a href="{{ route('frontend.shop', ['categories' => ['menss-eyeglasses', 'mens-sunglasses']]) }}"
+                                    <a href="{{ url('/shop') }}?category=eyeglasses&type=menss-eyeglasses"
                                         class="easysight-shop-btn">
                                         Shop Now
                                     </a>
@@ -526,7 +526,7 @@
                                     <!-- <p class="easysight-card-subtitle">The Premium Feel</p> -->
                                 </div>
                                 <div>
-                                    <a href="{{ route('frontend.shop', ['categories' => ['womens-eyeglasses', 'womens-sunglasses']]) }}"
+                                    <a href="{{ url('/shop') }}?category=eyeglasses&type=womens-eyeglasses"
                                         class="easysight-shop-btn">
                                         Shop Now
                                     </a>
@@ -575,7 +575,7 @@
                                     <!-- <p class="easysight-card-subtitle">The Premium Feel</p> -->
                                 </div>
                                 <div>
-                                    <a href="{{ route('frontend.shop', ['categories' => ['kids-eyeglasses', 'kids-sunglasses']]) }}"
+                                    <a href="{{ url('/shop') }}?category=eyeglasses&type=kids-eyeglasses"
                                         class="easysight-shop-btn">
                                         Shop Now
                                     </a>
@@ -625,7 +625,7 @@
                                     </h3>
                                 </div>
                                 <div>
-                                    <a href="{{ route('frontend.shop', ['category' => 'contact-lenses']) }}"
+                                    <a href="{{ url('/shop') }}?category=contact-lenses"
                                         class="easysight-shop-btn">Shop Now</a>
                                 </div>
                             </div>
@@ -658,7 +658,6 @@
                 </div>
             </div>
         </section>
-
 
         <section class="section-padding">
             <div class="container wow fadeIn animated">
@@ -742,7 +741,7 @@
                             <div class="deal-bottom  text-center">
                                 <h1 class="sunglass-heading">Men Sunglasses</h1>
                                 <!-- <div class="deals-countdown" data-countdown="2025/03/25 00:00:00"></div> -->
-                                <a href="{{ route('frontend.shop') }}" class="sunglass-btn">Shop Now</a>
+                                <a href="{{ url('/shop') }}?category=sunglasses&type=mens-sunglasses" class="sunglass-btn">Shop Now</a>
                             </div>
                         </div>
                     </div>
@@ -752,7 +751,7 @@
                             <div class="deal-bottom  text-center">
                                 <h1 class="sunglass-heading">Women Sunglasses</h1>
                                 <!-- <div class="deals-countdown" data-countdown="2025/03/25 00:00:00"></div> -->
-                                <a href="{{ route('frontend.shop') }}" class="sunglass-btn">Shop Now</a>
+                                <a href="{{ url('/shop') }}?category=sunglasses&type=womens-sunglasses" class="sunglass-btn">Shop Now</a>
                             </div>
                         </div>
                     </div>
@@ -927,6 +926,7 @@
                 </div>
             </div>
         </section>
+
         <section class="new-card-section">
             <div class="prod-grid">
                 <!-- Card 1 -->
@@ -938,7 +938,7 @@
                     <div class="prod-shine"></div>
                     <!-- <div class="prod-badge">Trending</div> -->
                     <div class="prod-btn-wrap">
-                        <a href="{{ route('frontend.shop') }}" class="prod-btn">Shop Now</a>
+                        <a href="{{ url('/shop') }}?category=sunglasses&type=mens-sunglasses" class="prod-btn">Shop Now</a>
                     </div>
                 </div>
                 <!-- Card 2 -->
@@ -950,7 +950,7 @@
                     <div class="prod-shine"></div>
                     <!-- <div class="prod-badge">New Arrival</div> -->
                     <div class="prod-btn-wrap">
-                        <a href="{{ route('frontend.shop') }}" class="prod-btn">Shop Now</a>
+                        <a href="{{ url('/shop') }}?category=eyeglasses&type=womens-eyeglasses" class="prod-btn">Shop Now</a>
                     </div>
                 </div>
 
@@ -963,7 +963,7 @@
                     <div class="prod-shine"></div>
                     <!-- <div class="prod-badge">Premium</div> -->
                     <div class="prod-btn-wrap">
-                        <a href="{{ route('frontend.shop') }}" class="prod-btn">Shop Now</a>
+                        <a href="{{ url('/shop') }}?category=eyeglasses&type=mens-eyeglasses" class="prod-btn">Shop Now</a>
                     </div>
                 </div>
                 <!-- Card 4 -->
@@ -975,7 +975,7 @@
                     <div class="prod-shine"></div>
                     <!-- <div class="prod-badge">Best Seller</div> -->
                     <div class="prod-btn-wrap">
-                        <a href="{{ route('frontend.shop') }}" class="prod-btn">Shop Now</a>
+                        <a href="{{ url('/shop') }}?category=sunglasses&type=womens-sunglasses" class="prod-btn">Shop Now</a>
                     </div>
                 </div>
             </div>

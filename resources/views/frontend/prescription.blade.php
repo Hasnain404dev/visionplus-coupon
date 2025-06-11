@@ -1060,7 +1060,7 @@
                             <label>PD (mm)</label>
                             <div class="combobox">
                                 <input id="pd" placeholder="63" type="number" min="40"
-                                    max="80" required />
+                                    max="80"/>
                                 <div class="combobox-dropdown pd-width">
                                     <ul>
                                         <li data-value="40">40</li>
@@ -1237,9 +1237,12 @@
                         <div class="upload-icon">📁</div>
                         <div class="upload-text">
                             <h3>Upload Prescription Image</h3>
-                            <p>JPEG or PNG, max 5MB</p>
+                            <p>JPEG,jpg or PNG, max 5MB</p>
+                              <p style="color: #d9534f; font-weight: 500; font-size:12px;">
+                 If your image doesn't upload on first attempt, please try again.
+              </p>
                         </div>
-                        <input accept="image/png, image/jpeg" id="imageUpload" type="file" />
+                        <input accept=".jpg,.jpeg,.png,image/jpeg,image/png,image/jpg" id="imageUpload" type="file"/>
                         <img class="image-preview" id="imagePreview" />
                     </div>
                     <div class="error" id="uploadError">
