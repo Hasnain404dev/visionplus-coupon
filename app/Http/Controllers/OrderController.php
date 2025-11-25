@@ -212,14 +212,62 @@ class OrderController extends Controller
                 $orderNumber = 'ORD-' . strtoupper(uniqid());
             } while (Order::where('order_number', $orderNumber)->exists());
 
+            // Calculate base total
+            $baseTotal = $cartItems->sum('total_price')
+                + optional($prescription)->total_price
+                + optional($lensPrescription)->total_price;
+
+            // Handle coupon if provided
+            $couponCode = $request->input('coupon_code');
+            $couponDiscount = 0;
+            $coupon = null;
+
+            if ($couponCode) {
+                try {
+                    \Log::info('PlaceOrder: coupon received', ['coupon_code' => $couponCode]);
+                    $couponService = new \App\Services\CouponService();
+                    
+                    // Prepare cart items for coupon validation
+                    $cartItemsForCoupon = $cartItems->map(function($item) {
+                        return [
+                            'product' => $item->product,
+                            'price' => $item->total_price / $item->quantity,
+                            'quantity' => $item->quantity,
+                            'total_price' => $item->total_price,
+                        ];
+                    })->toArray();
+
+                    $user = Auth::user();
+                    $validation = $couponService->validate($couponCode, $cartItemsForCoupon, $user);
+
+                    \Log::info('PlaceOrder: coupon validation result', [
+                        'coupon_code' => $couponCode,
+                        'validation' => $validation,
+                        'cart_items_count' => count($cartItemsForCoupon),
+                        'cart_items' => array_map(function($it) { return ['product_id' => $it['product']->id ?? null, 'total_price' => $it['total_price'] ?? null]; }, $cartItemsForCoupon)
+                    ]);
+                    
+                    if ($validation['valid']) {
+                        $coupon = \App\Models\Coupon::where('code', strtoupper(trim($couponCode)))->first();
+                        $couponDiscount = $validation['discount_amount'];
+                        \Log::info('PlaceOrder: coupon discount applied', ['coupon_code' => $couponCode, 'discount' => $couponDiscount]);
+                    }
+                } catch (\Exception $e) {
+                    // Coupon validation failed, continue without coupon
+                    \Log::warning("Coupon validation failed for order: " . $e->getMessage());
+                }
+            }
+
+            $finalTotal = max(0, $baseTotal - $couponDiscount);
+
             // Create new order
             $order = Order::create([
                 'user_id' => $userId,
                 'order_number' => $orderNumber,
                 'session_id' => $userId ? null : $sessionId,
-                'total_amount' => $cartItems->sum('total_price')
-                    + optional($prescription)->total_price
-                    + optional($lensPrescription)->total_price,
+                'total_amount' => $finalTotal,
+                'coupon_code' => $couponCode,
+                'discount_amount' => $couponDiscount,
                 'status' => 'pending',
                 'payment_method' => $request->payment_option,
                 'first_name' => $validated['fname'],
@@ -275,6 +323,21 @@ class OrderController extends Controller
                     'total' => $lensPrescription->total_price,
                     'lenses_prescription_id' => $lensPrescription->id,
                 ]);
+            }
+
+            // Apply coupon if valid
+            if ($coupon && $couponDiscount > 0) {
+                $couponService = new \App\Services\CouponService();
+                $cartItemsForCoupon = $cartItems->map(function($item) {
+                    return [
+                        'product' => $item->product,
+                        'price' => $item->total_price / $item->quantity,
+                        'quantity' => $item->quantity,
+                        'total_price' => $item->total_price,
+                    ];
+                })->toArray();
+                
+                $couponService->apply($coupon, $cartItemsForCoupon, Auth::user(), $order->order_number);
             }
 
             // Clear cart and sessions

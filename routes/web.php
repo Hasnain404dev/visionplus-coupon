@@ -15,6 +15,8 @@ use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\PrescriptionController;
 use App\Http\Controllers\BlogController;
+use App\Http\Controllers\CouponController;
+use App\Http\Controllers\BulkDiscountController;
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
@@ -67,8 +69,7 @@ Route::post('/wishlist/add/{product}', [CartController::class, 'addToWishList'])
 Route::delete('/wishlist/{wishlist}', [CartController::class, 'removeFromWishList'])->name('frontend.removeFromWishList');
 Route::post('/wishlist/move-to-cart/{wishlistItem}', [CartController::class, 'moveToCart'])->name('frontend.wishlist.moveToCart');
 Route::get('/wishlist/count', [CartController::class, 'getWishlistCount'])->name('frontend.getWishlistCount');
-Route::get('/cart', [CartController::class, 'cart'])->name('frontend.cart');
-Route::get('/prescription', [CartController::class, 'prescription'])->name('frontend.prescription');
+// Single cart route pointing to existing method viewCart (removed duplicate + non-existent methods)
 Route::get('/cart', [CartController::class, 'viewCart'])->name('frontend.cart');
 Route::post('/remove-from-cart', [CartController::class, 'removeFromCart'])->name('frontend.removeFromCart');
 Route::post('/update-cart', [CartController::class, 'updateCart'])->name('frontend.updateCart');
@@ -104,11 +105,11 @@ Route::post('/product/{product}/review', [App\Http\Controllers\ReviewController:
 All Normal Users Routes List
 --------------------------------------------
 --------------------------------------------*/
-Route::middleware(['auth', 'user-access:user'])->group(function () {
+ Route::middleware(['auth', 'user-access:user'])->group(function () {
 
     // Route::get('/home', [HomeController::class, 'index'])->name('home');
     Route::get('/home', [FrontendController::class, 'account'])->name('home');
-});
+ });
 
 /*------------------------------------------
 --------------------------------------------
@@ -183,6 +184,26 @@ Route::middleware(['auth', 'user-access:admin'])->group(function () {
     Route::delete('/admin/blogs/{blog}', [BlogController::class, 'destroy'])->name('admin.blog.destroy');
 
     Route::get('/admin/orders/{id}/print', [OrderController::class, 'print'])->name('admin.orders.print');
+
+    // Coupon Management Routes
+    Route::get('/admin/coupons', [CouponController::class, 'index'])->name('admin.coupons.index');
+    Route::get('/admin/coupons/create', [CouponController::class, 'create'])->name('admin.coupons.create');
+    Route::post('/admin/coupons/store', [CouponController::class, 'store'])->name('admin.coupons.store');
+    Route::post('/admin/coupons/bulk-generate', [CouponController::class, 'bulkGenerate'])->name('admin.coupons.bulk-generate');
+    Route::get('/admin/coupons/{id}/analytics', [CouponController::class, 'analytics'])->name('admin.coupons.analytics');
+    Route::get('/admin/coupons/{id}/edit', [CouponController::class, 'edit'])->name('admin.coupons.edit');
+    Route::put('/admin/coupons/{id}', [CouponController::class, 'update'])->name('admin.coupons.update');
+    Route::post('/admin/coupons/{id}/toggle-status', [CouponController::class, 'toggleStatus'])->name('admin.coupons.toggle-status');
+    Route::delete('/admin/coupons/{id}', [CouponController::class, 'destroy'])->name('admin.coupons.destroy');
+
+    // Bulk Discount Routes
+    Route::get('/admin/bulk-discounts', [BulkDiscountController::class, 'index'])->name('admin.bulk-discounts.index');
+    Route::get('/admin/bulk-discounts/create', [BulkDiscountController::class, 'create'])->name('admin.bulk-discounts.create');
+    Route::post('/admin/bulk-discounts/store', [BulkDiscountController::class, 'store'])->name('admin.bulk-discounts.store');
+    Route::get('/admin/bulk-discounts/{id}/edit', [BulkDiscountController::class, 'edit'])->name('admin.bulk-discounts.edit');
+    Route::put('/admin/bulk-discounts/{id}', [BulkDiscountController::class, 'update'])->name('admin.bulk-discounts.update');
+    Route::post('/admin/bulk-discounts/{id}/toggle-status', [BulkDiscountController::class, 'toggleStatus'])->name('admin.bulk-discounts.toggle-status');
+    Route::delete('/admin/bulk-discounts/{id}', [BulkDiscountController::class, 'destroy'])->name('admin.bulk-discounts.destroy');
 });
 
 Route::get('/virtual-try-on/{product:slug}', [VirtualTryOnController::class, 'index'])->name('virtual.try.on');
@@ -191,3 +212,7 @@ Route::get('/3d-try-on/{product:slug}', [VirtualTryOnController::class, 'threeDT
 
 // Popup route - make sure this is outside any middleware groups
 Route::get('/get-active-popup', [PopupProductController::class, 'getActivePopup'])->name('get-active-popup');
+
+// Frontend Coupon Validation API
+Route::post('/api/validate-coupon', [CouponController::class, 'validateCoupon'])->name('api.validate-coupon');
+Route::post('/api/remove-coupon', [CouponController::class, 'removeCoupon'])->name('api.remove-coupon');

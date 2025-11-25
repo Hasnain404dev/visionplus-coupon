@@ -205,7 +205,7 @@
 
                                             <div class="product-extra-link2">
                                                 <form action="{{ route('frontend.addToCart') }}" method="POST"
-                                                    style="display: inline;">
+                                                    style="display: inline;" id="add-to-cart-form-{{ $product->id }}">
                                                     @csrf
                                                     <input type="hidden" name="product_id" value="{{ $product->id }}">
                                                     <input type="hidden" name="quantity" value="1"
@@ -213,7 +213,7 @@
                                                     <!-- This will be updated by the JavaScript -->
                                                     <input type="hidden" name="color_name" id="selected-color"
                                                         value="">
-                                                    <button type="submit" class="button button-add-to-cart ">Add to
+                                                    <button type="submit" class="button button-add-to-cart add-to-cart-btn" data-product-id="{{ $product->id }}" id="add-to-cart-btn-{{ $product->id }}">Add to
                                                         cart</button>
                                                 </form>
 

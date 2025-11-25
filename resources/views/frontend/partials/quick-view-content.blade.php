@@ -110,7 +110,7 @@
                             <input type="hidden" name="quantity" value="1" class="quantity-input">
                             <!-- This will be updated by the JavaScript -->
                             <input type="hidden" name="color_name" id="selected-color" value="">
-                            <button type="submit" class="button button-add-to-cart">Add to
+                            <button type="submit" class="button button-add-to-cart add-to-cart-btn" data-product-id="{{ $product->id }}">Add to
                                 cart</button>
                         </form>
                         <a aria-label="Add To Wishlist" class="action-btn hover-up" href="javascript:void(0);"

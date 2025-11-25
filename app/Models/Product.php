@@ -13,6 +13,7 @@ class Product extends Model
         'price',
         'discountprice',
         'discount',
+        'bulk_discount_id',
         'size',
         'color',
         'material',

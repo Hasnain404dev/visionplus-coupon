@@ -47,6 +47,7 @@
 
 
     <script type="application/ld+json">
+@verbatim
         {
             "@context": "https://schema.org/",
             "@type": "Organization",
@@ -58,14 +59,16 @@
             "https://www.instagram.com/visionplusopticianspk/"
             ]
         }
+@endverbatim
     </script>
     <!-- Product Schema  (for glasses): -->
     <script type="application/ld+json">
+@verbatim
         {
         "@context": "https://schema.org/",
         "@type": "Product",
         "name": "Classic Black Frame",
-        "image": "https://visionplus.pk/evara-frontend/assets/imgs/cards/new-card-img-1.jpg,
+        "image": "https://visionplus.pk/evara-frontend/assets/imgs/cards/new-card-img-1.jpg",
         "description": "Stylish black frame with premium lenses.",
         "brand": {
             "@type": "Brand",
@@ -81,6 +84,7 @@
             "availability": "https://schema.org/InStock"
         }
         }
+@endverbatim
     </script>
 
 </head>
